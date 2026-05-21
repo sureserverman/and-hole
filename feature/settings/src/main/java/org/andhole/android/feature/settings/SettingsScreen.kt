@@ -89,6 +89,12 @@ fun SettingsScreen(
         }
     }
     val bindAllIfaces by vm.bindAllIfaces.collectAsStateWithLifecycle()
+    val blockingMode by vm.blockingMode.collectAsStateWithLifecycle()
+    val blockingIpv4 by vm.blockingIpv4.collectAsStateWithLifecycle()
+    val blockingIpv6 by vm.blockingIpv6.collectAsStateWithLifecycle()
+    val cacheMaxEntries by vm.cacheMaxEntries.collectAsStateWithLifecycle()
+    val cacheTtlSeconds by vm.cacheTtlSeconds.collectAsStateWithLifecycle()
+    val dnssecEnabled by vm.dnssecEnabled.collectAsStateWithLifecycle()
     val autoStart by vm.autoStart.collectAsStateWithLifecycle()
     val retentionDays by vm.retentionDays.collectAsStateWithLifecycle()
     val maxRows by vm.maxRows.collectAsStateWithLifecycle()
@@ -301,6 +307,120 @@ fun SettingsScreen(
                 Switch(
                     checked = bindAllIfaces,
                     onCheckedChange = vm::setBindAllInterfaces,
+                )
+            }
+
+            Text("DNS engine", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Pi-hole-aligned engine settings — blocking response shape, in-memory cache, " +
+                    "and DNSSEC opt-in. Changes apply on the next listener rebuild (within ~2 s).",
+                style = MaterialTheme.typography.bodySmall,
+            )
+
+            Text("Blocking response mode", style = MaterialTheme.typography.bodyMedium)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                listOf(
+                    "NULL" to "NOERROR · 0.0.0.0 / :: (default)",
+                    "NXDOMAIN" to "NXDOMAIN · no answer",
+                    "NODATA" to "NOERROR · no answer",
+                    "IP" to "NOERROR · configured A / AAAA literal",
+                ).forEach { (mode, body) ->
+                    Row(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .testTag("settings_blocking_mode_$mode"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Switch(
+                            checked = blockingMode == mode,
+                            onCheckedChange = { if (it) vm.setBlockingMode(mode) },
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(mode, style = MaterialTheme.typography.bodySmall)
+                            Text(body, style = MaterialTheme.typography.bodySmall, color = AhTheme.colors.textMute)
+                        }
+                    }
+                }
+            }
+            if (blockingMode == "IP") {
+                OutlinedTextField(
+                    value = blockingIpv4,
+                    onValueChange = vm::setBlockingIpv4,
+                    label = { Text("IPv4 literal (e.g. 10.0.0.1)") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_blocking_ipv4"),
+                )
+                OutlinedTextField(
+                    value = blockingIpv6,
+                    onValueChange = vm::setBlockingIpv6,
+                    label = { Text("IPv6 literal (e.g. fd00::1)") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_blocking_ipv6"),
+                )
+            }
+
+            Text("DNS cache", style = MaterialTheme.typography.bodyMedium)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = { vm.setCacheMaxEntries((cacheMaxEntries - 64).coerceAtLeast(0)) },
+                    modifier = Modifier.testTag("settings_cache_size_minus"),
+                ) { Text("−") }
+                Text(
+                    "Max entries: $cacheMaxEntries (0 = disabled)",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Button(
+                    onClick = { vm.setCacheMaxEntries(cacheMaxEntries + 64) },
+                    modifier = Modifier.testTag("settings_cache_size_plus"),
+                ) { Text("+") }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = { vm.setCacheTtlSeconds((cacheTtlSeconds - 30).coerceAtLeast(0)) },
+                    modifier = Modifier.testTag("settings_cache_ttl_minus"),
+                ) { Text("−") }
+                Text(
+                    "TTL ceiling: ${cacheTtlSeconds}s (0 = pass-through)",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Button(
+                    onClick = { vm.setCacheTtlSeconds(cacheTtlSeconds + 30) },
+                    modifier = Modifier.testTag("settings_cache_ttl_plus"),
+                ) { Text("+") }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("DNSSEC", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        "Request DNSSEC-validated answers from upstream resolvers. Best-effort: " +
+                            "the on-device engine forwards the AD/DO bits but does not re-validate. " +
+                            "Trust depends on the upstream.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(
+                    checked = dnssecEnabled,
+                    onCheckedChange = vm::setDnssecEnabled,
+                    modifier = Modifier.testTag("settings_dnssec_toggle"),
                 )
             }
 

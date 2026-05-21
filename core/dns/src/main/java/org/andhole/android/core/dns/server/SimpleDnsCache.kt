@@ -27,6 +27,11 @@ class SimpleDnsCache(
     }
 
     @Synchronized
+    fun clear() {
+        map.clear()
+    }
+
+    @Synchronized
     fun putIfNoError(qname: String, qtype: Int, response: ByteArray, nowEpochMs: Long) {
         if (response.size < 4) return
         val flags = DnsCodec.readUInt16(response, 2)

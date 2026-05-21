@@ -129,6 +129,11 @@ class DnsForegroundService : Service() {
                 prefs.dnsListenPort,
                 prefs.dnsBindAllInterfaces,
                 db.upstreamResolverDao().observeAllOrdered(),
+                prefs.blockingMode,
+                prefs.blockingIpv4,
+                prefs.blockingIpv6,
+                prefs.cacheMaxEntries,
+                prefs.cacheTtlSeconds,
             ) { values: Array<Any?> ->
                 val latest = values[0] as CompiledSnapshotEntity?
                 @Suppress("UNCHECKED_CAST")
@@ -157,6 +162,11 @@ class DnsForegroundService : Service() {
                                 sortOrder = it.sortOrder,
                             )
                         },
+                    blockingModeName = values[6] as String,
+                    blockingIpv4Literal = values[7] as String,
+                    blockingIpv6Literal = values[8] as String,
+                    cacheMaxEntries = values[9] as Int,
+                    cacheTtlSeconds = values[10] as Int,
                 )
             }
                 .map { inputs ->
@@ -168,6 +178,11 @@ class DnsForegroundService : Service() {
                             inputs.port,
                             inputs.bindAllInterfaces,
                             inputs.upstreamResolvers,
+                            inputs.blockingModeName,
+                            inputs.blockingIpv4Literal,
+                            inputs.blockingIpv6Literal,
+                            inputs.cacheMaxEntries,
+                            inputs.cacheTtlSeconds,
                         )
                 }
                 .distinctUntilChanged { a, b -> a.second == b.second }
@@ -202,6 +217,15 @@ class DnsForegroundService : Service() {
                         } else {
                             InetAddress.getByName("127.0.0.1")
                         }
+                    val blockingMode = runCatching {
+                        org.andhole.android.core.dns.server.BlockingMode.valueOf(inputs.blockingModeName)
+                    }.getOrDefault(org.andhole.android.core.dns.server.BlockingMode.NULL)
+                    val blockingV4 = org.andhole.android.core.dns.server.BlockedResponseBuilder
+                        .parseIpv4(inputs.blockingIpv4Literal)
+                    val blockingV6 = org.andhole.android.core.dns.server.BlockedResponseBuilder
+                        .parseIpv6(inputs.blockingIpv6Literal)
+                    val cacheMax = inputs.cacheMaxEntries.coerceAtLeast(0)
+                    val cacheTtlMs = inputs.cacheTtlSeconds.coerceAtLeast(0).toLong() * 1000L
                     val controller =
                         DnsServerController(
                             serviceScope,
@@ -210,6 +234,11 @@ class DnsForegroundService : Service() {
                             upstream = dnsUpstream,
                             localRecords = staticLocal,
                             onQueryLog = { e -> persistQueryLog(db, e) },
+                            blockingMode = blockingMode,
+                            blockingIpv4 = blockingV4,
+                            blockingIpv6 = blockingV6,
+                            cacheMaxEntries = cacheMax,
+                            cacheTtlMs = cacheTtlMs,
                         )
                     dns = controller
                     try {
@@ -317,6 +346,11 @@ private data class DnsInputs(
     val port: Int,
     val bindAllInterfaces: Boolean,
     val upstreamResolvers: List<UpstreamResolver>,
+    val blockingModeName: String,
+    val blockingIpv4Literal: String,
+    val blockingIpv6Literal: String,
+    val cacheMaxEntries: Int,
+    val cacheTtlSeconds: Int,
 )
 
 private data class MatcherReloadKey(
@@ -327,6 +361,11 @@ private data class MatcherReloadKey(
     val port: Int,
     val bindAllInterfaces: Boolean,
     val upstreamSig: String,
+    val blockingMode: String,
+    val blockingIpv4: String,
+    val blockingIpv6: String,
+    val cacheMaxEntries: Int,
+    val cacheTtlSeconds: Int,
 )
 
 private fun matcherReloadKey(
@@ -336,6 +375,11 @@ private fun matcherReloadKey(
     port: Int,
     bindAllInterfaces: Boolean,
     upstreamResolvers: List<UpstreamResolver>,
+    blockingMode: String,
+    blockingIpv4: String,
+    blockingIpv6: String,
+    cacheMaxEntries: Int,
+    cacheTtlSeconds: Int,
 ): MatcherReloadKey =
     MatcherReloadKey(
         snapshotId = latest?.id ?: -1L,
@@ -351,4 +395,9 @@ private fun matcherReloadKey(
             upstreamResolvers.joinToString(" ") {
                 "${it.id}|${it.enabled}|${it.sortOrder}|${it.host}|${it.port}|${it.tlsServerName.orEmpty()}"
             },
+        blockingMode = blockingMode,
+        blockingIpv4 = blockingIpv4,
+        blockingIpv6 = blockingIpv6,
+        cacheMaxEntries = cacheMaxEntries,
+        cacheTtlSeconds = cacheTtlSeconds,
     )

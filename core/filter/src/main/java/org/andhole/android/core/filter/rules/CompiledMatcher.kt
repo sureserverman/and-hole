@@ -4,6 +4,20 @@ import org.andhole.android.core.filter.normalize.DomainNormalizer
 import org.andhole.android.core.filter.trie.SuffixTrie
 import java.util.regex.Pattern
 
+/**
+ * Decides Allow / Block(reason) / Pass for a qname.
+ *
+ * Precedence (highest first):
+ *  1. `exactAllow` — exact-match allowlist
+ *  2. `regexAllow` — regex allowlist
+ *  3. `exactDeny` — exact-match denylist (returns `Block(EXACT_DENY)`)
+ *  4. `subscribedTrie` — suffix-trie deny from compiled adlists (returns `Block(SUBSCRIBED_DENY)`)
+ *  5. `regexDeny` — regex denylist (returns `Block(REGEX_DENY)`)
+ *  6. otherwise — `Pass`
+ *
+ * The frozen contract is checked by `PrecedenceSnapshotTest` in `core/filter` tests;
+ * reordering or adding a rung must update that snapshot.
+ */
 class CompiledMatcher(
     private val exactAllow: Set<String>,
     private val exactDeny: Set<String>,

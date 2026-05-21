@@ -24,6 +24,12 @@ class AppPreferences(private val context: Context) {
     private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed")
     private val setupClientModeKey = stringPreferencesKey("setup_client_mode")
     private val setupBindAllInterfacesDismissedKey = booleanPreferencesKey("setup_bind_all_interfaces_dismissed")
+    private val blockingModeKey = stringPreferencesKey("dns_blocking_mode")
+    private val blockingIpv4Key = stringPreferencesKey("dns_blocking_ipv4")
+    private val blockingIpv6Key = stringPreferencesKey("dns_blocking_ipv6")
+    private val cacheMaxEntriesKey = intPreferencesKey("dns_cache_max_entries")
+    private val cacheTtlSecondsKey = intPreferencesKey("dns_cache_ttl_seconds")
+    private val dnssecEnabledKey = booleanPreferencesKey("dns_dnssec_enabled")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -55,6 +61,34 @@ class AppPreferences(private val context: Context) {
 
     val setupBindAllInterfacesDismissed: Flow<Boolean> = context.dataStore.data.map { prefs ->
         prefs[setupBindAllInterfacesDismissedKey] ?: false
+    }
+
+    /** Pi-hole-aligned blocking mode: NULL (default) / NXDOMAIN / NODATA / IP. */
+    val blockingMode: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[blockingModeKey] ?: DEFAULT_BLOCKING_MODE
+    }
+
+    /** Optional A literal used when [blockingMode] is `IP`; blank disables IPv4 IP-mode. */
+    val blockingIpv4: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[blockingIpv4Key] ?: ""
+    }
+
+    /** Optional AAAA literal used when [blockingMode] is `IP`; blank disables IPv6 IP-mode. */
+    val blockingIpv6: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[blockingIpv6Key] ?: ""
+    }
+
+    val cacheMaxEntries: Flow<Int> = context.dataStore.data.map { prefs ->
+        prefs[cacheMaxEntriesKey] ?: DEFAULT_CACHE_MAX_ENTRIES
+    }
+
+    val cacheTtlSeconds: Flow<Int> = context.dataStore.data.map { prefs ->
+        prefs[cacheTtlSecondsKey] ?: DEFAULT_CACHE_TTL_SECONDS
+    }
+
+    /** Opt-in DNSSEC flag; surfaced for parity with Pi-hole. Validation is best-effort. */
+    val dnssecEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[dnssecEnabledKey] ?: false
     }
 
     suspend fun setDnsListenPort(port: Int) {
@@ -89,9 +123,36 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[setupBindAllInterfacesDismissedKey] = dismissed }
     }
 
+    suspend fun setBlockingMode(mode: String) {
+        context.dataStore.edit { it[blockingModeKey] = mode }
+    }
+
+    suspend fun setBlockingIpv4(literal: String) {
+        context.dataStore.edit { it[blockingIpv4Key] = literal }
+    }
+
+    suspend fun setBlockingIpv6(literal: String) {
+        context.dataStore.edit { it[blockingIpv6Key] = literal }
+    }
+
+    suspend fun setCacheMaxEntries(entries: Int) {
+        context.dataStore.edit { it[cacheMaxEntriesKey] = entries.coerceIn(0, 100_000) }
+    }
+
+    suspend fun setCacheTtlSeconds(seconds: Int) {
+        context.dataStore.edit { it[cacheTtlSecondsKey] = seconds.coerceIn(0, 86_400) }
+    }
+
+    suspend fun setDnssecEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[dnssecEnabledKey] = enabled }
+    }
+
     companion object {
         const val DEFAULT_DNS_PORT: Int = 53_535
         const val DEFAULT_LOG_RETENTION_DAYS: Int = 7
         const val DEFAULT_LOG_MAX_ROWS: Int = 10_000
+        const val DEFAULT_BLOCKING_MODE: String = "NULL"
+        const val DEFAULT_CACHE_MAX_ENTRIES: Int = 256
+        const val DEFAULT_CACHE_TTL_SECONDS: Int = 120
     }
 }

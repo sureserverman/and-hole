@@ -22,12 +22,22 @@ class DnsServerController(
     private val upstream: DnsUpstream? = null,
     private val localRecords: List<StaticDnsRr> = emptyList(),
     private val onQueryLog: (suspend (DnsQueryLogEvent) -> Unit)? = null,
+    private val blockingMode: BlockingMode = BlockingMode.NULL,
+    private val blockingIpv4: ByteArray? = null,
+    private val blockingIpv6: ByteArray? = null,
+    cacheMaxEntries: Int = 256,
+    cacheTtlMs: Long = 120_000L,
 ) {
     private val bindLock = Any()
 
     private var udp: UdpDnsServer? = null
     private var tcp: TcpDnsServer? = null
-    private val cache = SimpleDnsCache()
+    private val cache = SimpleDnsCache(cacheMaxEntries, cacheTtlMs)
+
+    /** Drop every cached entry; used by Settings "Flush cache" action. */
+    fun flushCache() {
+        cache.clear()
+    }
 
     var port: Int = 53_535
         private set
@@ -147,49 +157,26 @@ class DnsServerController(
                             matchedRuleId = MATCHED_CUSTOM_RULE_SENTINEL
                         else -> Unit
                     }
-                    when (q.qtype) {
-                        DnsConstants.QTYPE_A -> {
-                            val answer = DnsCodec.buildARecordAnswer(
-                                q.qname,
-                                60,
-                                DnsCodec.nullIpv4(),
-                            )
-                            val resp = DnsCodec.buildResponseQuery(queryId, q, answer)
-                            emitQueryLogIfNeeded(
-                                startedAt,
-                                q.qname,
-                                q.qtype,
-                                decisionStr,
-                                matchedRuleId,
-                                matchedSourceId,
-                                responseCode,
-                                resp,
-                                fromCache = false,
-                            )
-                            return resp
-                        }
-                        DnsConstants.QTYPE_AAAA -> {
-                            val answer = DnsCodec.buildAaaaRecordAnswer(
-                                q.qname,
-                                60,
-                                DnsCodec.nullIpv6(),
-                            )
-                            val resp = DnsCodec.buildResponseQuery(queryId, q, answer)
-                            emitQueryLogIfNeeded(
-                                startedAt,
-                                q.qname,
-                                q.qtype,
-                                decisionStr,
-                                matchedRuleId,
-                                matchedSourceId,
-                                responseCode,
-                                resp,
-                                fromCache = false,
-                            )
-                            return resp
-                        }
-                        else -> return null
-                    }
+                    val resp = BlockedResponseBuilder.build(
+                        queryId,
+                        q,
+                        blockingMode,
+                        configuredIpv4 = blockingIpv4,
+                        configuredIpv6 = blockingIpv6,
+                    ) ?: return null
+                    responseCode = readRcode(resp)
+                    emitQueryLogIfNeeded(
+                        startedAt,
+                        q.qname,
+                        q.qtype,
+                        decisionStr,
+                        matchedRuleId,
+                        matchedSourceId,
+                        responseCode,
+                        resp,
+                        fromCache = false,
+                    )
+                    return resp
                 }
                 FilterDecision.Allow,
                 FilterDecision.Pass,
@@ -230,19 +217,15 @@ class DnsServerController(
                 if (m != null && responseContainsBlockedCnameTarget(resp, m)) {
                     decisionStr = "blocked"
                     matchedSourceId = matchedSourceId ?: MATCHED_SUBSCRIBED_LIST_SENTINEL
-                    val blockResp =
-                        when (q.qtype) {
-                            DnsConstants.QTYPE_A -> {
-                                val answer = DnsCodec.buildARecordAnswer(q.qname, 60, DnsCodec.nullIpv4())
-                                DnsCodec.buildResponseQuery(queryId, q, answer)
-                            }
-                            DnsConstants.QTYPE_AAAA -> {
-                                val answer = DnsCodec.buildAaaaRecordAnswer(q.qname, 60, DnsCodec.nullIpv6())
-                                DnsCodec.buildResponseQuery(queryId, q, answer)
-                            }
-                            else -> null
-                        }
+                    val blockResp = BlockedResponseBuilder.build(
+                        queryId,
+                        q,
+                        blockingMode,
+                        configuredIpv4 = blockingIpv4,
+                        configuredIpv6 = blockingIpv6,
+                    )
                     if (blockResp != null) {
+                        responseCode = readRcode(blockResp)
                         emitQueryLogIfNeeded(
                             startedAt,
                             q.qname,

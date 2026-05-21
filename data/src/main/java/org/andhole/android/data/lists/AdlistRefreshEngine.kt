@@ -60,6 +60,8 @@ object AdlistRefreshEngine {
         val customRules = db.customRuleDao().getAll()
         val exactAllow = customRules.count { it.enabled && it.kind == "exact_allow" }
         val exactDeny = customRules.count { it.enabled && it.kind == "exact_deny" }
+        val regexAllow = customRules.count { it.enabled && it.kind == "regex_allow" }
+        val regexDeny = customRules.count { it.enabled && it.kind == "regex_deny" }
         val manifest = AdlistSnapshotManifest.serializeSuffixDenyDomains(merged)
         val checksum = SnapshotChecksum.sha256Hex(merged)
         CompiledSnapshotManifestStore.write(context, manifest)
@@ -69,8 +71,8 @@ object AdlistRefreshEngine {
                 ruleCountExactAllow = exactAllow,
                 ruleCountExactDeny = exactDeny,
                 ruleCountSuffixDeny = merged.size,
-                ruleCountRegexAllow = 0,
-                ruleCountRegexDeny = 0,
+                ruleCountRegexAllow = regexAllow,
+                ruleCountRegexDeny = regexDeny,
                 checksum = checksum,
             ),
         )

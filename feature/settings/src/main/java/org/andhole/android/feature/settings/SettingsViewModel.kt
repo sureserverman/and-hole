@@ -29,6 +29,36 @@ class SettingsViewModel(
             AppPreferences.DEFAULT_LOG_MAX_ROWS,
         )
 
+    val blockingMode: StateFlow<String> =
+        prefs.blockingMode.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_BLOCKING_MODE,
+        )
+
+    val blockingIpv4: StateFlow<String> =
+        prefs.blockingIpv4.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+
+    val blockingIpv6: StateFlow<String> =
+        prefs.blockingIpv6.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+
+    val cacheMaxEntries: StateFlow<Int> =
+        prefs.cacheMaxEntries.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_CACHE_MAX_ENTRIES,
+        )
+
+    val cacheTtlSeconds: StateFlow<Int> =
+        prefs.cacheTtlSeconds.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_CACHE_TTL_SECONDS,
+        )
+
+    val dnssecEnabled: StateFlow<Boolean> =
+        prefs.dnssecEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     fun setBindAllInterfaces(enabled: Boolean) {
         viewModelScope.launch { prefs.setDnsBindAllInterfaces(enabled) }
     }
@@ -43,6 +73,30 @@ class SettingsViewModel(
 
     fun setMaxRows(rows: Int) {
         viewModelScope.launch { prefs.setLogMaxRows(rows.coerceIn(0, 200_000)) }
+    }
+
+    fun setBlockingMode(mode: String) {
+        viewModelScope.launch { prefs.setBlockingMode(mode) }
+    }
+
+    fun setBlockingIpv4(literal: String) {
+        viewModelScope.launch { prefs.setBlockingIpv4(literal.trim()) }
+    }
+
+    fun setBlockingIpv6(literal: String) {
+        viewModelScope.launch { prefs.setBlockingIpv6(literal.trim()) }
+    }
+
+    fun setCacheMaxEntries(entries: Int) {
+        viewModelScope.launch { prefs.setCacheMaxEntries(entries) }
+    }
+
+    fun setCacheTtlSeconds(seconds: Int) {
+        viewModelScope.launch { prefs.setCacheTtlSeconds(seconds) }
+    }
+
+    fun setDnssecEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefs.setDnssecEnabled(enabled) }
     }
 }
 
