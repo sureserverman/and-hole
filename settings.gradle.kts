@@ -14,18 +14,16 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "pihole-android"
+rootProject.name = "and-hole"
 
 include(":app")
 include(":core:designsystem")
 include(":core:dns")
 include(":core:filter")
 include(":core:upstream")
-include(":core:tor")
 include(":data")
 include(":feature:home")
 include(":feature:lists")
 include(":feature:rules")
 include(":feature:logs")
 include(":feature:settings")
-include(":feature:diagnostics")

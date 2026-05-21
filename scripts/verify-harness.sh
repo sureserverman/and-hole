@@ -29,13 +29,13 @@ cd "$ROOT"
 ADB="${ADB:-adb}"
 APK="${APK:-$ROOT/app/build/outputs/apk/debug/app-debug.apk}"
 DNS_PORT="${DNS_PORT:-53535}"
-PKG="org.pihole.android"
+PKG="org.andhole.android"
 MAIN_COMPONENT="${PKG}/.MainActivity"
 FGS_COMPONENT="${PKG}/.service.DnsForegroundService"
 # Debug APK only: FGS from broadcast is denied on API 34+; use exported debug activity.
 DEBUG_START_DNS_ACTIVITY="${PKG}/.debug.DebugStartDnsActivity"
 DEBUG_STOP_DNS_RECEIVER="${PKG}/.debug.DebugDnsReceiver"
-DEBUG_QUERY_LOG_STATS_ACTION="org.pihole.android.debug.QUERY_LOG_STATS"
+DEBUG_QUERY_LOG_STATS_ACTION="org.andhole.android.debug.QUERY_LOG_STATS"
 
 TIER1_ONLY=0
 NO_CONNECTED=0
@@ -122,7 +122,7 @@ run_tier2() {
   if [[ "$NAV_SMOKE" -eq 1 ]]; then
     log "=== Tier 2: FeatureScreensNavTest only (--nav-smoke) ==="
     ./gradlew :app:connectedDebugAndroidTest \
-      -Pandroid.testInstrumentationRunnerArguments.class=org.pihole.android.FeatureScreensNavTest \
+      -Pandroid.testInstrumentationRunnerArguments.class=org.andhole.android.FeatureScreensNavTest \
       || fail "FeatureScreensNavTest failed"
     return 0
   fi
@@ -184,7 +184,7 @@ run_dns_probe() {
     --port "$DNS_PORT" \
     --adb "$ADB" \
     || fail "dns_tcp_probe.py failed (adb udp: forward required; otherwise use DnsUdpLoopbackInstrumentedTest)"
-  adb shell am broadcast -a org.pihole.android.debug.STOP_DNS -n "$DEBUG_STOP_DNS_RECEIVER" 2>/dev/null || true
+  adb shell am broadcast -a org.andhole.android.debug.STOP_DNS -n "$DEBUG_STOP_DNS_RECEIVER" 2>/dev/null || true
   adb shell am stopservice "$FGS_COMPONENT" 2>/dev/null || true
   adb shell am force-stop "$PKG" 2>/dev/null || true
   log "DNS probe: OK"
@@ -212,7 +212,7 @@ run_dns_probe_suite() {
   python3 "$ROOT/scripts/blocklist_probe_suite.py" --port "$DNS_PORT" --adb "$ADB" --transport udp \
     || fail "blocklist_probe_suite.py failed (empty manifest: Refresh lists on device first; see MANUAL-VERIFICATION.md)"
   log "DNS probe suite: OK"
-  adb shell am broadcast -a org.pihole.android.debug.STOP_DNS -n "$DEBUG_STOP_DNS_RECEIVER" 2>/dev/null || true
+  adb shell am broadcast -a org.andhole.android.debug.STOP_DNS -n "$DEBUG_STOP_DNS_RECEIVER" 2>/dev/null || true
   adb shell am stopservice "$FGS_COMPONENT" 2>/dev/null || true
   adb shell am force-stop "$PKG" 2>/dev/null || true
 }
@@ -229,7 +229,7 @@ run_dns_e2e() {
   fi
   log "=== DNS E2E: DnsEndToEndInstrumentedTest (on-device UDP; Tor + manifest) ==="
   ./gradlew :app:connectedDebugAndroidTest \
-    -Pandroid.testInstrumentationRunnerArguments.class=org.pihole.android.service.DnsEndToEndInstrumentedTest \
+    -Pandroid.testInstrumentationRunnerArguments.class=org.andhole.android.service.DnsEndToEndInstrumentedTest \
     || fail "DnsEndToEndInstrumentedTest failed (refresh lists, network, Tor; see MANUAL-VERIFICATION.md)"
   log "DNS E2E: OK"
 }

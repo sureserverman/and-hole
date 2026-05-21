@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android"
+    namespace = "org.andhole.android"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "org.pihole.android"
+        applicationId = "org.andhole.android"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
@@ -53,13 +53,11 @@ dependencies {
     implementation(project(":feature:rules"))
     implementation(project(":feature:logs"))
     implementation(project(":feature:settings"))
-    implementation(project(":feature:diagnostics"))
     implementation(project(":data"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:dns"))
     implementation(project(":core:filter"))
     implementation(project(":core:upstream"))
-    implementation(project(":core:tor"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

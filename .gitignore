@@ -20,6 +20,7 @@ __pycache__/
 **/target/
 *.keystore
 !debug.keystore
+keystore.properties
 2026-04-08-android-loopback-dns-architecture-plan.md
 2026-04-08-repo-bootstrap-plan.md
 2026-04-08-sing-box-test-notes.md

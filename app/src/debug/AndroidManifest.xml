@@ -11,7 +11,7 @@
         <activity
             android:name=".ComposeHostActivity"
             android:exported="true"
-            android:theme="@style/Theme.PiholeAndroid" />
+            android:theme="@style/Theme.AndHole" />
 
         <activity
             android:name=".debug.DebugStartDnsActivity"
@@ -22,9 +22,9 @@
             android:name=".debug.DebugDnsReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="org.pihole.android.debug.START_DNS" />
-                <action android:name="org.pihole.android.debug.STOP_DNS" />
-                <action android:name="org.pihole.android.debug.OPEN_MAIN" />
+                <action android:name="org.andhole.android.debug.START_DNS" />
+                <action android:name="org.andhole.android.debug.STOP_DNS" />
+                <action android:name="org.andhole.android.debug.OPEN_MAIN" />
             </intent-filter>
         </receiver>
 
@@ -32,7 +32,7 @@
             android:name=".debug.DebugQueryLogReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="org.pihole.android.debug.QUERY_LOG_STATS" />
+                <action android:name="org.andhole.android.debug.QUERY_LOG_STATS" />
             </intent-filter>
         </receiver>
     </application>

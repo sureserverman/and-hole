@@ -23,7 +23,6 @@ espresso = "3.6.1"
 espressoIdling = "3.6.1"
 turbine = "1.1.0"
 truth = "1.4.4"
-torAndroid = "0.4.8.17.2"
 robolectric = "4.14"
 androidxTestCore = "1.6.1"
 uiautomator = "2.3.0"
@@ -56,8 +55,6 @@ work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version
 
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
-
-tor-android = { group = "info.guardianproject", name = "tor-android", version.ref = "torAndroid" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }

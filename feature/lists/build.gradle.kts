@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.feature.lists"
+    namespace = "org.andhole.android.feature.lists"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

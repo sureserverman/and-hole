@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.core.designsystem"
+    namespace = "org.andhole.android.core.designsystem"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

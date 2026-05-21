@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.core.dns"
+    namespace = "org.andhole.android.core.dns"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

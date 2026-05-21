@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.data"
+    namespace = "org.andhole.android.data"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

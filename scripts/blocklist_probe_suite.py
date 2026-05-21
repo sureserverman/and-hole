@@ -86,7 +86,7 @@ def fetch_manifest(adb: str, serial: Optional[str]) -> dict:
         [
             "shell",
             "run-as",
-            "org.pihole.android",
+            "org.andhole.android",
             "cat",
             "files/compiled-snapshot/manifest.json",
         ],
@@ -120,7 +120,7 @@ def resolve_protocols(transport: str, adb: str, serial: Optional[str]) -> List[P
             "WARN: adb has no udp forward; running TCP probes only. "
             "For UDP loopback without adb udp:, run instrumented test: "
             "./gradlew :app:connectedDebugAndroidTest "
-            "--tests org.pihole.android.service.DnsUdpLoopbackInstrumentedTest",
+            "--tests org.andhole.android.service.DnsUdpLoopbackInstrumentedTest",
             file=sys.stderr,
         )
         return ["tcp"]

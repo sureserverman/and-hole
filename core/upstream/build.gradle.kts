@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.core.upstream"
+    namespace = "org.andhole.android.core.upstream"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

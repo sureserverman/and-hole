@@ -84,7 +84,7 @@ def main() -> int:
             if args.protocol == "udp" and ("udp" in err or "unknown socket" in err):
                 hint = (
                     " (for UDP without adb udp: forward, run: ./gradlew :app:connectedDebugAndroidTest "
-                    "--tests org.pihole.android.service.DnsUdpLoopbackInstrumentedTest)"
+                    "--tests org.andhole.android.service.DnsUdpLoopbackInstrumentedTest)"
                 )
             print(f"ERROR: adb forward failed: {e.stderr or e}{hint}", file=sys.stderr)
             return 2

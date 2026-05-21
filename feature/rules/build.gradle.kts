@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.feature.rules"
+    namespace = "org.andhole.android.feature.rules"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {

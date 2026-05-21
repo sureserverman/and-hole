@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "org.pihole.android.feature.home"
+    namespace = "org.andhole.android.feature.home"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
@@ -32,7 +32,6 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:dns"))
-    implementation(project(":core:tor"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
