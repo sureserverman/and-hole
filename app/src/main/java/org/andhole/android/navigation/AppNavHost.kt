@@ -28,6 +28,7 @@ import org.andhole.android.data.runtime.DefaultDnsControlRepository
 import org.andhole.android.feature.home.HomeScreen
 import org.andhole.android.feature.home.HomeDashboardViewModelFactory
 import org.andhole.android.feature.home.HomeViewModelFactory
+import org.andhole.android.feature.home.ProfilesViewModelFactory
 import org.andhole.android.feature.home.setup.SetupViewModelFactory
 import org.andhole.android.feature.lists.ListsScreen
 import org.andhole.android.feature.lists.ListsViewModelFactory
@@ -131,6 +132,9 @@ fun AppNavHost() {
                         viewModel = viewModel(factory = HomeViewModelFactory(controlRepository)),
                         setupViewModel = viewModel(factory = SetupViewModelFactory(controlRepository, container.preferences)),
                         dashboardViewModel = viewModel(factory = HomeDashboardViewModelFactory(container.database)),
+                        profilesViewModel = viewModel(
+                            factory = ProfilesViewModelFactory(container.database, container.preferences),
+                        ),
                     )
                 }
                 composable(TopLevelDestination.Rules.route) {

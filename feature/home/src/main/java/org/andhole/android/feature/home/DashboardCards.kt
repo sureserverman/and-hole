@@ -181,6 +181,60 @@ private fun TopDomainCard(
 }
 
 @Composable
+fun TopAppsCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
+    val peak = state.topApps.maxOfOrNull { it.hits } ?: 1
+    AhCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("home_top_apps_card"),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = "Top apps",
+                style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
+                color = AhTheme.colors.text,
+            )
+            if (state.topApps.isEmpty()) {
+                Text(
+                    text = "No per-app attribution recorded yet. Most queries route through " +
+                        "Android's system resolver and are labeled \"system\".",
+                    style = AhTheme.text.monoCaption,
+                    color = AhTheme.colors.textDim,
+                )
+            } else {
+                state.topApps.forEach { app ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = app.packageName,
+                                style = AhTheme.text.monoData,
+                                color = AhTheme.colors.text,
+                                maxLines = 1,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                text = "${app.hits} · ${app.blocked} blocked",
+                                style = AhTheme.text.monoCaption,
+                                color = AhTheme.colors.textMute,
+                            )
+                        }
+                        HBar(
+                            fraction = app.hits.toFloat() / peak.coerceAtLeast(1),
+                            fillColor = AhTheme.colors.accent,
+                            modifier = Modifier.padding(bottom = 2.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun QtypeBreakdownCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
     val total = state.qtypeBreakdown.sumOf { it.hits }.coerceAtLeast(1)
     AhCard(

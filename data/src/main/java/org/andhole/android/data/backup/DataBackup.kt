@@ -8,6 +8,7 @@ import org.andhole.android.data.db.AppDatabase
 import org.andhole.android.data.db.entity.AdlistSourceEntity
 import org.andhole.android.data.db.entity.CustomRuleEntity
 import org.andhole.android.data.db.entity.LocalDnsRecordEntity
+import org.andhole.android.data.db.entity.ProfileEntity
 import org.andhole.android.data.db.entity.UpstreamResolverEntity
 import org.andhole.android.data.prefs.AppPreferences
 
@@ -19,12 +20,13 @@ import org.andhole.android.data.prefs.AppPreferences
  */
 object DataBackup {
 
-    const val FORMAT_VERSION: Int = 2
+    const val FORMAT_VERSION: Int = 3
 
     suspend fun exportJson(db: AppDatabase): String =
         exportJson(db, prefs = null)
 
     suspend fun exportJson(db: AppDatabase, prefs: AppPreferences?): String {
+        val profiles = db.profileDao().listAll()
         val adlists = db.adlistSourceDao().getAll()
         val rules = db.customRuleDao().getAll()
         val locals = db.localDnsRecordDao().getAll()
@@ -45,6 +47,21 @@ object DataBackup {
                             put("lastSuccessAt", a.lastSuccessAt ?: JSONObject.NULL)
                             put("lastResult", a.lastResult ?: JSONObject.NULL)
                             put("lastError", a.lastError ?: JSONObject.NULL)
+                            put("profileId", a.profileId ?: JSONObject.NULL)
+                        },
+                    )
+                }
+            },
+        )
+        root.put(
+            "profiles",
+            JSONArray().apply {
+                for (p in profiles) {
+                    put(
+                        JSONObject().apply {
+                            put("id", p.id)
+                            put("name", p.name)
+                            put("createdAt", p.createdAt)
                         },
                     )
                 }
@@ -60,6 +77,7 @@ object DataBackup {
                             put("value", r.value)
                             put("enabled", r.enabled)
                             put("comment", r.comment ?: JSONObject.NULL)
+                            put("profileId", r.profileId ?: JSONObject.NULL)
                         },
                     )
                 }
@@ -76,6 +94,7 @@ object DataBackup {
                             put("value", l.value)
                             put("ttl", l.ttl)
                             put("enabled", l.enabled)
+                            put("profileId", l.profileId ?: JSONObject.NULL)
                         },
                     )
                 }
@@ -95,6 +114,7 @@ object DataBackup {
                             put("sortOrder", u.sortOrder)
                             put("kind", u.kind)
                             put("dohPath", u.dohPath)
+                            put("profileId", u.profileId ?: JSONObject.NULL)
                         },
                     )
                 }
@@ -130,9 +150,32 @@ object DataBackup {
         runCatching {
             val root = JSONObject(json)
             val version = root.optInt("formatVersion", 0)
-            require(version == 1 || version == 2) { "Unsupported backup formatVersion: $version" }
+            require(version in 1..3) { "Unsupported backup formatVersion: $version" }
             db.withTransaction {
                 db.clearAllTables()
+                // Restore profiles first so referential intent is clear; for v1/v2 inputs we
+                // recreate the default profile so post-import behavior matches a fresh install.
+                val profileArr = root.optJSONArray("profiles")
+                if (profileArr != null && profileArr.length() > 0) {
+                    for (i in 0 until profileArr.length()) {
+                        val o = profileArr.getJSONObject(i)
+                        db.profileDao().insert(
+                            ProfileEntity(
+                                id = o.optLong("id", 0L),
+                                name = o.getString("name"),
+                                createdAt = o.optLong("createdAt", System.currentTimeMillis()),
+                            ),
+                        )
+                    }
+                } else {
+                    db.profileDao().insert(
+                        ProfileEntity(
+                            id = AppPreferences.DEFAULT_PROFILE_ID,
+                            name = "Default",
+                            createdAt = System.currentTimeMillis(),
+                        ),
+                    )
+                }
                 val adArr = root.getJSONArray("adlist_sources")
                 for (i in 0 until adArr.length()) {
                     val o = adArr.getJSONObject(i)
@@ -147,6 +190,7 @@ object DataBackup {
                             lastSuccessAt = o.optLongOrNull("lastSuccessAt"),
                             lastResult = if (o.isNull("lastResult")) null else o.getString("lastResult"),
                             lastError = if (o.isNull("lastError")) null else o.getString("lastError"),
+                            profileId = o.optLongOrNull("profileId"),
                         ),
                     )
                 }
@@ -163,6 +207,7 @@ object DataBackup {
                             comment = if (o.isNull("comment")) null else o.getString("comment"),
                             createdAt = now,
                             updatedAt = now,
+                            profileId = o.optLongOrNull("profileId"),
                         ),
                     )
                 }
@@ -177,6 +222,7 @@ object DataBackup {
                             value = o.getString("value"),
                             ttl = o.getInt("ttl"),
                             enabled = o.getBoolean("enabled"),
+                            profileId = o.optLongOrNull("profileId"),
                         ),
                     )
                 }
@@ -194,6 +240,7 @@ object DataBackup {
                             sortOrder = o.optInt("sortOrder", i),
                             kind = o.optString("kind", "DOT").ifBlank { "DOT" },
                             dohPath = o.optString("dohPath", "/dns-query").ifBlank { "/dns-query" },
+                            profileId = o.optLongOrNull("profileId"),
                         ),
                     )
                 }

@@ -17,7 +17,7 @@ class UdpDnsServer(
     private val scope: CoroutineScope,
     private val listenAddress: InetAddress,
     private val port: Int,
-    private val handler: suspend (ByteArray) -> ByteArray?,
+    private val handler: suspend (ByteArray, QueryOrigin?) -> ByteArray?,
 ) {
     private var socket: DatagramSocket? = null
     private var job: Job? = null
@@ -48,7 +48,12 @@ class UdpDnsServer(
                         val pkt = DatagramPacket(buf, buf.size)
                         ds.receive(pkt)
                         val data = buf.copyOf(pkt.length)
-                        val response = handler(data) ?: continue
+                        val origin = QueryOrigin(
+                            protocol = 17, // IPPROTO_UDP
+                            local = InetSocketAddress(listenAddress, port),
+                            remote = pkt.socketAddress as InetSocketAddress,
+                        )
+                        val response = handler(data, origin) ?: continue
                         val out = DatagramPacket(response, response.size, pkt.socketAddress)
                         ds.send(out)
                     } catch (_: SocketException) {

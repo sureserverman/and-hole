@@ -36,7 +36,7 @@ class TcpDnsServerTest {
                 scope = scope,
                 listenAddress = InetAddress.getByName("127.0.0.1"),
                 port = port,
-            ) { packet ->
+            ) { packet, _ ->
                 val (queryId, questions) = DnsCodec.parseQuestions(packet)
                 val q = questions.single()
                 val answer = DnsCodec.buildARecordAnswer(q.qname, 60, DnsCodec.ipv4Bytes(192, 0, 2, 1))

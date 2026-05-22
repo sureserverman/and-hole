@@ -12,4 +12,6 @@ data class CustomRuleEntity(
     val comment: String?,
     val createdAt: Long,
     val updatedAt: Long,
+    /** Profile this rule belongs to. NULL = global. v7 schema. */
+    val profileId: Long? = null,
 )

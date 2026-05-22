@@ -68,6 +68,9 @@ class DnsForegroundService : Service() {
         AppPreferences.DEFAULT_PRIVACY_LEVEL,
     )
 
+    /** UID/package resolver shared across controller rebuilds; cache survives the rebuild. */
+    private val uidResolver by lazy { UidResolver(this) }
+
     private lateinit var dnsUpstream: MultiUpstreamFanout
 
     private val _state = MutableStateFlow<ServiceState>(ServiceState.Idle)
@@ -159,6 +162,7 @@ class DnsForegroundService : Service() {
                 prefs.cacheTtlSeconds,
                 prefs.rateLimitMax,
                 prefs.rateLimitWindowSeconds,
+                prefs.activeProfileId,
             ) { values: Array<Any?> ->
                 val latest = values[0] as CompiledSnapshotEntity?
                 @Suppress("UNCHECKED_CAST")
@@ -169,14 +173,20 @@ class DnsForegroundService : Service() {
                 val bindAll = values[4] as Boolean
                 @Suppress("UNCHECKED_CAST")
                 val upstreamRows = values[5] as List<org.andhole.android.data.db.entity.UpstreamResolverEntity>
+                val activeProfileId = values[13] as Long
+                // Profile filtering: NULL profileId = global (visible to every profile). Matcher
+                // inputs are the union of active-profile + global rows.
+                val rulesForProfile = rules.filter { it.profileId == null || it.profileId == activeProfileId }
+                val localsForProfile = localRows.filter { it.profileId == null || it.profileId == activeProfileId }
+                val upstreamsForProfile = upstreamRows.filter { it.profileId == null || it.profileId == activeProfileId }
                 DnsInputs(
                     snapshot = latest,
-                    rules = rules,
-                    localRecords = localRows,
+                    rules = rulesForProfile,
+                    localRecords = localsForProfile,
                     port = port,
                     bindAllInterfaces = bindAll,
                     upstreamResolvers =
-                        upstreamRows.map {
+                        upstreamsForProfile.map {
                             UpstreamResolver(
                                 id = it.id,
                                 label = it.label,
@@ -185,6 +195,8 @@ class DnsForegroundService : Service() {
                                 tlsServerName = it.tlsServerName,
                                 enabled = it.enabled,
                                 sortOrder = it.sortOrder,
+                                kind = it.kind,
+                                dohPath = it.dohPath,
                             )
                         },
                     blockingModeName = values[6] as String,
@@ -194,6 +206,7 @@ class DnsForegroundService : Service() {
                     cacheTtlSeconds = values[10] as Int,
                     rateLimitMax = values[11] as Int,
                     rateLimitWindowSeconds = values[12] as Int,
+                    activeProfileId = activeProfileId,
                 )
             }
                 .map { inputs ->
@@ -212,6 +225,7 @@ class DnsForegroundService : Service() {
                             inputs.cacheTtlSeconds,
                             inputs.rateLimitMax,
                             inputs.rateLimitWindowSeconds,
+                            inputs.activeProfileId,
                         )
                 }
                 .distinctUntilChanged { a, b -> a.second == b.second }
@@ -278,6 +292,15 @@ class DnsForegroundService : Service() {
                             cacheTtlMs = cacheTtlMs,
                             pauseUntilSupplier = { pauseUntilEpochMs.get() },
                             rateLimiter = rateLimiter,
+                            originResolver = { origin ->
+                                val uid = uidResolver.ownerUid(
+                                    protocol = origin.protocol,
+                                    local = origin.local,
+                                    remote = origin.remote,
+                                )
+                                val label = uid?.let(uidResolver::packageLabel)
+                                uid to label
+                            },
                         )
                     dns = controller
                     try {
@@ -380,6 +403,8 @@ private suspend fun persistQueryLog(
                     responseCode = e.responseCode,
                     latencyMs = e.latencyMs,
                     answeredFromCache = e.answeredFromCache,
+                    originUid = e.originUid,
+                    originPackage = e.originPackage,
                 ),
             )
         }
@@ -395,6 +420,8 @@ private suspend fun persistQueryLog(
                     responseCode = e.responseCode,
                     latencyMs = e.latencyMs,
                     answeredFromCache = e.answeredFromCache,
+                    originUid = e.originUid,
+                    originPackage = e.originPackage,
                 ),
             )
         }
@@ -417,6 +444,7 @@ private data class DnsInputs(
     val cacheTtlSeconds: Int,
     val rateLimitMax: Int,
     val rateLimitWindowSeconds: Int,
+    val activeProfileId: Long,
 )
 
 private data class MatcherReloadKey(
@@ -434,6 +462,7 @@ private data class MatcherReloadKey(
     val cacheTtlSeconds: Int,
     val rateLimitMaxKey: Int,
     val rateLimitWindowSecondsKey: Int,
+    val activeProfileId: Long,
 )
 
 private fun matcherReloadKey(
@@ -450,6 +479,7 @@ private fun matcherReloadKey(
     cacheTtlSeconds: Int,
     rateLimitMax: Int,
     rateLimitWindowSeconds: Int,
+    activeProfileId: Long,
 ): MatcherReloadKey =
     MatcherReloadKey(
         snapshotId = latest?.id ?: -1L,
@@ -472,4 +502,5 @@ private fun matcherReloadKey(
         cacheTtlSeconds = cacheTtlSeconds,
         rateLimitMaxKey = rateLimitMax,
         rateLimitWindowSecondsKey = rateLimitWindowSeconds,
+        activeProfileId = activeProfileId,
     )

@@ -14,4 +14,6 @@ data class AdlistSourceEntity(
     val lastSuccessAt: Long?,
     val lastResult: String?,
     val lastError: String?,
+    /** Profile this source belongs to. NULL = global (visible to every profile). v7 schema. */
+    val profileId: Long? = null,
 )

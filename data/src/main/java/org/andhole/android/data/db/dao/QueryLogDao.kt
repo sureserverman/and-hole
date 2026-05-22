@@ -28,6 +28,12 @@ data class TimeBucketStat(
     val blocked: Int,
 )
 
+data class AppHitStat(
+    val originPackage: String,
+    val hits: Int,
+    val blocked: Int,
+)
+
 @Dao
 interface QueryLogDao {
     @Query("SELECT COUNT(*) FROM query_log")
@@ -132,6 +138,25 @@ interface QueryLogDao {
         """,
     )
     suspend fun timeBucketed(sinceEpochMs: Long, bucketMs: Long): List<TimeBucketStat>
+
+    /**
+     * Per-app hit counts for the dashboard's Top Apps card. Filters out rows where the resolver
+     * couldn't attribute the query (originPackage NULL or empty). Coverage is documented as a
+     * known limitation — many queries route through netd and end up labeled `"system"`.
+     */
+    @Query(
+        """
+        SELECT originPackage, COUNT(*) AS hits,
+               SUM(CASE WHEN decision = 'blocked' THEN 1 ELSE 0 END) AS blocked
+        FROM query_log
+        WHERE timestamp >= :sinceEpochMs
+          AND originPackage IS NOT NULL AND originPackage != ''
+        GROUP BY originPackage
+        ORDER BY hits DESC
+        LIMIT :limit
+        """,
+    )
+    suspend fun topApps(sinceEpochMs: Long, limit: Int): List<AppHitStat>
 
     @Query(
         """

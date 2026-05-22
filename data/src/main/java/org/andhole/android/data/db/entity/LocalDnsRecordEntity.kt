@@ -11,4 +11,6 @@ data class LocalDnsRecordEntity(
     val value: String,
     val ttl: Int,
     val enabled: Boolean,
+    /** Profile this record belongs to. NULL = global. v7 schema. */
+    val profileId: Long? = null,
 )

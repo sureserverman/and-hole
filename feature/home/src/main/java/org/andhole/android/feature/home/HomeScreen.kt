@@ -45,10 +45,13 @@ fun HomeScreen(
     viewModel: HomeViewModel,
     setupViewModel: SetupViewModel,
     dashboardViewModel: HomeDashboardViewModel? = null,
+    profilesViewModel: ProfilesViewModel? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val setupState by setupViewModel.uiState.collectAsStateWithLifecycle()
     val dashboardState by (dashboardViewModel?.state ?: kotlinx.coroutines.flow.MutableStateFlow(HomeDashboardState()))
+        .collectAsStateWithLifecycle()
+    val profilesState by (profilesViewModel?.uiState ?: kotlinx.coroutines.flow.MutableStateFlow(ProfilesUiState()))
         .collectAsStateWithLifecycle()
 
     val protectedNow = uiState.listenerState == DnsForegroundRuntimeState.Running
@@ -112,10 +115,19 @@ fun HomeScreen(
                     onPauseFor = viewModel::pauseBlockingFor,
                     onResume = viewModel::resumeBlocking,
                 )
+                profilesViewModel?.let { pvm ->
+                    ProfileSwitcher(
+                        profiles = profilesState.profiles,
+                        activeProfileId = profilesState.activeProfileId,
+                        onSelect = pvm::selectProfile,
+                        onCreate = pvm::createProfile,
+                    )
+                }
                 DashboardTilesRow(state = dashboardState)
                 QueriesOverTimeChartCard(state = dashboardState)
                 TopBlockedCard(state = dashboardState)
                 TopAllowedCard(state = dashboardState)
+                TopAppsCard(state = dashboardState)
                 QtypeBreakdownCard(state = dashboardState)
                 DatasetSummaryCard(uiState)
                 RuntimeSummaryCard(uiState)

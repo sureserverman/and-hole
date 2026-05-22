@@ -36,6 +36,7 @@ class AppPreferences(private val context: Context) {
     private val rateLimitMaxKey = intPreferencesKey("rate_limit_max")
     private val rateLimitWindowSecondsKey = intPreferencesKey("rate_limit_window_seconds")
     private val appLockEnabledKey = booleanPreferencesKey("app_lock_enabled")
+    private val activeProfileIdKey = longPreferencesKey("active_profile_id")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -129,6 +130,11 @@ class AppPreferences(private val context: Context) {
         prefs[appLockEnabledKey] ?: false
     }
 
+    /** Currently active profile id; default 1 (the "Default" profile created by MIGRATION_6_7). */
+    val activeProfileId: Flow<Long> = context.dataStore.data.map { prefs ->
+        prefs[activeProfileIdKey] ?: DEFAULT_PROFILE_ID
+    }
+
     suspend fun setDnsListenPort(port: Int) {
         context.dataStore.edit { it[dnsPort] = port }
     }
@@ -205,6 +211,10 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[appLockEnabledKey] = enabled }
     }
 
+    suspend fun setActiveProfileId(id: Long) {
+        context.dataStore.edit { it[activeProfileIdKey] = id.coerceAtLeast(1L) }
+    }
+
     companion object {
         const val DEFAULT_DNS_PORT: Int = 53_535
         const val DEFAULT_LOG_RETENTION_DAYS: Int = 7
@@ -219,5 +229,7 @@ class AppPreferences(private val context: Context) {
         /** Off by default — single-device app rarely needs this; Pi-hole default 1000. */
         const val DEFAULT_RATE_LIMIT_MAX: Int = 0
         const val DEFAULT_RATE_LIMIT_WINDOW_SECONDS: Int = 60
+        /** Matches the id inserted by MIGRATION_6_7. */
+        const val DEFAULT_PROFILE_ID: Long = 1L
     }
 }

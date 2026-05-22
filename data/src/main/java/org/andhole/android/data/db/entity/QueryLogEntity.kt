@@ -23,4 +23,8 @@ data class QueryLogEntity(
     val responseCode: Int,
     val latencyMs: Long,
     val answeredFromCache: Boolean,
+    /** UID of the local app that originated this query, when resolvable; null otherwise. v7. */
+    val originUid: Int? = null,
+    /** Package label resolved from [originUid] when available; "system" / null for unresolvable. */
+    val originPackage: String? = null,
 )

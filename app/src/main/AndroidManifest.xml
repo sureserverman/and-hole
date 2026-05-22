@@ -6,6 +6,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Needed by UidResolver to label per-app attribution rows in the query log.
+         F-Droid: declared use is per-app DNS attribution on-device only; no telemetry.
+         Play Store: a "Personal & sensitive information" declaration is required before
+         release (BL: track via Stage 8 polish or release-prep checklist). -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <application
         android:name=".App"

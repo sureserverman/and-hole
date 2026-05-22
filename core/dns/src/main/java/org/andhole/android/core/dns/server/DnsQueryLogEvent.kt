@@ -16,5 +16,9 @@ data class DnsQueryLogEvent(
     val answeredFromCache: Boolean,
     val matchedRuleId: Long? = null,
     val matchedSourceId: Long? = null,
+    /** Local UID that owned the inbound socket; null when unresolvable. */
+    val originUid: Int? = null,
+    /** Package label resolved from [originUid]; null when unresolvable. */
+    val originPackage: String? = null,
 )
 

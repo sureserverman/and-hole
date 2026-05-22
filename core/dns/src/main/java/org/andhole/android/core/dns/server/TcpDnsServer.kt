@@ -18,7 +18,7 @@ class TcpDnsServer(
     private val scope: CoroutineScope,
     private val listenAddress: InetAddress,
     private val port: Int,
-    private val handler: suspend (ByteArray) -> ByteArray?,
+    private val handler: suspend (ByteArray, QueryOrigin?) -> ByteArray?,
 ) {
     private var server: ServerSocketChannel? = null
     private var job: Job? = null
@@ -71,7 +71,17 @@ class TcpDnsServer(
         val msgBuf = ByteBuffer.allocate(msgLen)
         if (!readFully(client, msgBuf)) return
         val query = msgBuf.array()
-        val response = handler(query) ?: return
+        val remote = client.remoteAddress as? InetSocketAddress
+        val origin = if (remote != null) {
+            QueryOrigin(
+                protocol = 6, // IPPROTO_TCP
+                local = InetSocketAddress(listenAddress, port),
+                remote = remote,
+            )
+        } else {
+            null
+        }
+        val response = handler(query, origin) ?: return
         val outLen = ByteBuffer.allocate(2 + response.size).order(ByteOrder.BIG_ENDIAN)
         outLen.putShort(response.size.toShort())
         outLen.put(response)

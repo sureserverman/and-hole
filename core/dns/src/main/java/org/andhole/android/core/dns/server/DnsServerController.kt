@@ -38,6 +38,12 @@ class DnsServerController(
      * upstream. Pi-hole default is 1000 queries / 60 s per client (here: global).
      */
     private val rateLimiter: QueryRateLimiter? = null,
+    /**
+     * Resolves the local UID + package label for a query origin. Returns null when the platform
+     * can't supply attribution (API < 29) or the lookup fails; the controller stores nulls in the
+     * log row in that case so the dashboard simply won't show that query in the per-app card.
+     */
+    private val originResolver: (QueryOrigin) -> Pair<Int?, String?> = { _ -> null to null },
 ) {
     private val bindLock = Any()
 
@@ -62,7 +68,9 @@ class DnsServerController(
         lateinit var tcpBound: CompletableDeferred<Unit>
         lateinit var udpSrv: UdpDnsServer
         lateinit var tcpSrv: TcpDnsServer
-        val handler: suspend (ByteArray) -> ByteArray? = { packet -> handleQuery(packet) }
+        val handler: suspend (ByteArray, QueryOrigin?) -> ByteArray? = { packet, origin ->
+            handleQuery(packet, origin)
+        }
         synchronized(bindLock) {
             stop()
             this.port = port
@@ -103,12 +111,13 @@ class DnsServerController(
         }
     }
 
-    private suspend fun handleQuery(packet: ByteArray): ByteArray? {
+    private suspend fun handleQuery(packet: ByteArray, origin: QueryOrigin? = null): ByteArray? {
         val startedAt = System.currentTimeMillis()
         var responseCode = 0
         var decisionStr = "pass"
         var matchedRuleId: Long? = null
         var matchedSourceId: Long? = null
+        val (originUid, originPackage) = origin?.let(originResolver) ?: (null to null)
         val (queryId, questions) = DnsCodec.parseQuestions(packet)
         if (questions.size != 1) return null
         val q = questions.first()
@@ -132,6 +141,8 @@ class DnsServerController(
                 responseCode,
                 resp,
                 fromCache = false,
+                originUid = originUid,
+                originPackage = originPackage,
             )
             return resp
         }
@@ -149,6 +160,8 @@ class DnsServerController(
                 responseCode,
                 resp,
                 fromCache = false,
+                originUid = originUid,
+                originPackage = originPackage,
             )
             return resp
         }
@@ -167,6 +180,8 @@ class DnsServerController(
                 responseCode,
                 refused,
                 fromCache = false,
+                originUid = originUid,
+                originPackage = originPackage,
             )
             return refused
         }
@@ -232,6 +247,8 @@ class DnsServerController(
                         responseCode,
                         cached,
                         fromCache = true,
+                        originUid = originUid,
+                        originPackage = originPackage,
                     )
                     return cached
                 }
@@ -346,6 +363,8 @@ class DnsServerController(
         responseCode: Int,
         response: ByteArray?,
         fromCache: Boolean,
+        originUid: Int? = null,
+        originPackage: String? = null,
     ) {
         val cb = onQueryLog ?: return
         val now = System.currentTimeMillis()
@@ -361,6 +380,8 @@ class DnsServerController(
                 responseCode = responseCode,
                 latencyMs = latency,
                 answeredFromCache = fromCache,
+                originUid = originUid,
+                originPackage = originPackage,
             ),
         )
     }

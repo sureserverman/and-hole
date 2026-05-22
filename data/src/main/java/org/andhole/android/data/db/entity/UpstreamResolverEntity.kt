@@ -16,4 +16,6 @@ data class UpstreamResolverEntity(
     val kind: String = "DOT",
     /** For DOH only: path under host (default "/dns-query"). Ignored for DOT/UDP. */
     val dohPath: String = "/dns-query",
+    /** Profile this resolver belongs to. NULL = global. v7 schema. */
+    val profileId: Long? = null,
 )

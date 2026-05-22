@@ -55,6 +55,9 @@ class HomeDashboardViewModel(
                 HomeDashboardState.QtypeShare(it.qtype, qtypeLabel(it.qtype), it.hits)
             }
             val buckets = bucketSeries(dao.timeBucketed(sinceMs, BUCKET_MS), sinceMs, nowMs)
+            val topApps = dao.topApps(sinceMs, TOP_N).map {
+                HomeDashboardState.AppHit(it.originPackage, it.hits, it.blocked)
+            }
             HomeDashboardState(
                 totalLast24h = total,
                 blockedLast24h = blocked,
@@ -63,6 +66,7 @@ class HomeDashboardViewModel(
                 topAllowed = topAllowed,
                 qtypeBreakdown = qtypeRows,
                 chartBuckets = buckets,
+                topApps = topApps,
             )
         }
         _state.value = computed
