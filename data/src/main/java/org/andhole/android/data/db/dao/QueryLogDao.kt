@@ -17,6 +17,17 @@ data class DecisionCountStat(
     val hits: Int,
 )
 
+data class QtypeCountStat(
+    val qtype: Int,
+    val hits: Int,
+)
+
+data class TimeBucketStat(
+    val bucket: Long,
+    val total: Int,
+    val blocked: Int,
+)
+
 @Dao
 interface QueryLogDao {
     @Query("SELECT COUNT(*) FROM query_log")
@@ -72,6 +83,35 @@ interface QueryLogDao {
         """,
     )
     suspend fun decisionCounts(sinceEpochMs: Long): List<DecisionCountStat>
+
+    @Query(
+        """
+        SELECT qtype, COUNT(*) AS hits
+        FROM query_log
+        WHERE timestamp >= :sinceEpochMs
+        GROUP BY qtype
+        ORDER BY hits DESC
+        """,
+    )
+    suspend fun qtypeCounts(sinceEpochMs: Long): List<QtypeCountStat>
+
+    /**
+     * Buckets queries into fixed-size windows for the Home chart. [bucketMs] is the bucket width
+     * (e.g. 600_000 for 10-min slots); [sinceEpochMs] anchors the start of the window. Returns
+     * one row per non-empty bucket so the renderer can pad zero-rows on its side.
+     */
+    @Query(
+        """
+        SELECT (timestamp / :bucketMs) * :bucketMs AS bucket,
+               COUNT(*) AS total,
+               SUM(CASE WHEN decision = 'blocked' THEN 1 ELSE 0 END) AS blocked
+        FROM query_log
+        WHERE timestamp >= :sinceEpochMs
+        GROUP BY bucket
+        ORDER BY bucket ASC
+        """,
+    )
+    suspend fun timeBucketed(sinceEpochMs: Long, bucketMs: Long): List<TimeBucketStat>
 
     @Query(
         """

@@ -213,7 +213,7 @@ private val sampleActivity = listOf(
 )
 
 @Composable
-private fun StatTile(
+internal fun StatTile(
     title: String,
     value: String,
     sub: String,

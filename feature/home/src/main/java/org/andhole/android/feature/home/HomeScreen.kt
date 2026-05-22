@@ -44,9 +44,12 @@ import org.andhole.android.feature.home.setup.SetupWizardCard
 fun HomeScreen(
     viewModel: HomeViewModel,
     setupViewModel: SetupViewModel,
+    dashboardViewModel: HomeDashboardViewModel? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val setupState by setupViewModel.uiState.collectAsStateWithLifecycle()
+    val dashboardState by (dashboardViewModel?.state ?: kotlinx.coroutines.flow.MutableStateFlow(HomeDashboardState()))
+        .collectAsStateWithLifecycle()
 
     val protectedNow = uiState.listenerState == DnsForegroundRuntimeState.Running
     val sub = remember(uiState.adlistCount) {
@@ -109,6 +112,11 @@ fun HomeScreen(
                     onPauseFor = viewModel::pauseBlockingFor,
                     onResume = viewModel::resumeBlocking,
                 )
+                DashboardTilesRow(state = dashboardState)
+                QueriesOverTimeChartCard(state = dashboardState)
+                TopBlockedCard(state = dashboardState)
+                TopAllowedCard(state = dashboardState)
+                QtypeBreakdownCard(state = dashboardState)
                 DatasetSummaryCard(uiState)
                 RuntimeSummaryCard(uiState)
                 RecentBlockedCard(uiState)

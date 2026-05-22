@@ -26,6 +26,7 @@ import org.andhole.android.core.designsystem.components.AhNavItem
 import org.andhole.android.core.designsystem.icons.AhIcons
 import org.andhole.android.data.runtime.DefaultDnsControlRepository
 import org.andhole.android.feature.home.HomeScreen
+import org.andhole.android.feature.home.HomeDashboardViewModelFactory
 import org.andhole.android.feature.home.HomeViewModelFactory
 import org.andhole.android.feature.home.setup.SetupViewModelFactory
 import org.andhole.android.feature.lists.ListsScreen
@@ -129,6 +130,7 @@ fun AppNavHost() {
                     HomeScreen(
                         viewModel = viewModel(factory = HomeViewModelFactory(controlRepository)),
                         setupViewModel = viewModel(factory = SetupViewModelFactory(controlRepository, container.preferences)),
+                        dashboardViewModel = viewModel(factory = HomeDashboardViewModelFactory(container.database)),
                     )
                 }
                 composable(TopLevelDestination.Rules.route) {
