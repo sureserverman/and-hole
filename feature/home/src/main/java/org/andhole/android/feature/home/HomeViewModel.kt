@@ -31,6 +31,7 @@ class HomeViewModel(
                 localDnsCount = snapshot.localDnsCount,
                 recentBlockedDomains = snapshot.recentBlockedDomains,
                 refreshing = refreshing,
+                pauseUntilEpochMs = snapshot.pauseUntilEpochMs,
             )
         }.stateIn(
             viewModelScope,
@@ -55,5 +56,13 @@ class HomeViewModel(
                 _refreshing.value = false
             }
         }
+    }
+
+    fun pauseBlockingFor(durationMs: Long) {
+        viewModelScope.launch { repository.pauseBlocking(durationMs) }
+    }
+
+    fun resumeBlocking() {
+        viewModelScope.launch { repository.resumeBlocking() }
     }
 }

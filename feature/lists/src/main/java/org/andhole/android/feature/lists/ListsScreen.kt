@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -110,13 +111,30 @@ fun ListsScreen(
                     .padding(innerPadding)
                     .fillMaxSize()
                     .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 AhCard(modifier = Modifier.fillMaxWidth().testTag("lists_empty_state")) {
-                    Text(
-                        text = stringResource(R.string.lists_empty),
-                        style = AhTheme.text.body,
-                        color = AhTheme.colors.textMute,
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.lists_empty),
+                            style = AhTheme.text.body,
+                            color = AhTheme.colors.textMute,
+                        )
+                        Text(
+                            text = "Tap the + above to add a custom list URL, or restore the " +
+                                "bundled defaults (StevenBlack + curated catalog).",
+                            style = AhTheme.text.monoCaption,
+                            color = AhTheme.colors.textDim,
+                        )
+                    }
+                }
+                Button(
+                    onClick = { viewModel.restoreDefaultCatalog() },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("lists_restore_defaults"),
+                ) {
+                    Text(text = "Restore default catalog")
                 }
             }
         } else {

@@ -27,6 +27,11 @@ class DnsServerController(
     private val blockingIpv6: ByteArray? = null,
     cacheMaxEntries: Int = 256,
     cacheTtlMs: Long = 120_000L,
+    /**
+     * Returns the epoch-ms at which blocking resumes (or 0 if not paused). Evaluated on every
+     * query so changes take effect without a controller rebuild. `Long.MAX_VALUE` = indefinite.
+     */
+    private val pauseUntilSupplier: () -> Long = { 0L },
 ) {
     private val bindLock = Any()
 
@@ -142,8 +147,11 @@ class DnsServerController(
             return resp
         }
 
+        val pauseUntil = pauseUntilSupplier()
+        val pausedNow = pauseUntil > 0L && startedAt < pauseUntil
+
         val m = matcher
-        if (m != null) {
+        if (m != null && !pausedNow) {
             val matchDecision = m.match(q.qname)
             when (matchDecision) {
                 is FilterDecision.Block -> {
@@ -214,7 +222,7 @@ class DnsServerController(
             }
             if (resp != null && DnsCodec.isValidResponseForQuery(queryId, resp)) {
                 responseCode = readRcode(resp)
-                if (m != null && responseContainsBlockedCnameTarget(resp, m)) {
+                if (m != null && !pausedNow && responseContainsBlockedCnameTarget(resp, m)) {
                     decisionStr = "blocked"
                     matchedSourceId = matchedSourceId ?: MATCHED_SUBSCRIBED_LIST_SENTINEL
                     val blockResp = BlockedResponseBuilder.build(

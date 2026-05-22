@@ -104,6 +104,11 @@ fun HomeScreen(
                     onStopListener = viewModel::stopListener,
                     onRefreshLists = viewModel::refreshLists,
                 )
+                PauseBlockingCard(
+                    pauseUntilEpochMs = uiState.pauseUntilEpochMs,
+                    onPauseFor = viewModel::pauseBlockingFor,
+                    onResume = viewModel::resumeBlocking,
+                )
                 DatasetSummaryCard(uiState)
                 RuntimeSummaryCard(uiState)
                 RecentBlockedCard(uiState)

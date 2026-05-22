@@ -60,6 +60,7 @@ fun RulesScreen(vm: RulesViewModel) {
     var draftValue by remember { mutableStateOf("") }
     var draftIsAllow by remember { mutableStateOf(false) }
     var draftIsRegex by remember { mutableStateOf(false) }
+    var draftWildcard by remember { mutableStateOf(false) }
 
     var showLocalDialog by remember { mutableStateOf(false) }
     var draftLocalName by remember { mutableStateOf("") }
@@ -199,14 +200,50 @@ fun RulesScreen(vm: RulesViewModel) {
                             .fillMaxWidth()
                             .testTag("rules_add_domain_field"),
                     )
+                    if (draftIsRegex) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            FilterChip(
+                                selected = draftWildcard,
+                                onClick = { draftWildcard = !draftWildcard },
+                                label = { Text("Wildcard helper") },
+                                modifier = Modifier.testTag("rules_add_wildcard"),
+                            )
+                            Text(
+                                text = if (draftWildcard) {
+                                    "Wraps your input so it matches the apex and any subdomain"
+                                } else {
+                                    "Raw regex — must match a normalized FQDN ending in '.'"
+                                },
+                                style = AhTheme.text.monoCaption,
+                                color = AhTheme.colors.textMute,
+                                modifier = Modifier.testTag("rules_add_wildcard_hint"),
+                            )
+                        }
+                        if (draftWildcard && draftValue.trim().isNotEmpty()) {
+                            Text(
+                                text = "Saved as: ${wildcardWrap(draftValue.trim())}",
+                                style = AhTheme.text.monoCaption,
+                                color = AhTheme.colors.textDim,
+                                modifier = Modifier.testTag("rules_add_wildcard_preview"),
+                            )
+                        }
+                    }
                 }
             },
             confirmButton = {
+                val multiLine = !draftIsRegex && draftValue.contains('\n')
                 TextButton(
                     onClick = {
                         showAddDialog = false
                         if (draftIsRegex) {
-                            vm.addRegexRule(isAllow = draftIsAllow, pattern = draftValue)
+                            val pattern = if (draftWildcard) wildcardWrap(draftValue.trim()) else draftValue
+                            vm.addRegexRule(isAllow = draftIsAllow, pattern = pattern)
+                        } else if (multiLine) {
+                            vm.addExactRulesBulk(isAllow = draftIsAllow, rawText = draftValue)
                         } else {
                             vm.addExactRule(isAllow = draftIsAllow, rawDomain = draftValue)
                         }
@@ -214,7 +251,7 @@ fun RulesScreen(vm: RulesViewModel) {
                     enabled = draftValue.trim().isNotEmpty(),
                     modifier = Modifier.testTag("rules_add_confirm"),
                 ) {
-                    Text(stringResource(R.string.rules_save))
+                    Text(if (multiLine) "Bulk add" else stringResource(R.string.rules_save))
                 }
             },
             dismissButton = {

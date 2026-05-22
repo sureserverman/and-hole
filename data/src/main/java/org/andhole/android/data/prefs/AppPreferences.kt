@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -30,6 +31,7 @@ class AppPreferences(private val context: Context) {
     private val cacheMaxEntriesKey = intPreferencesKey("dns_cache_max_entries")
     private val cacheTtlSecondsKey = intPreferencesKey("dns_cache_ttl_seconds")
     private val dnssecEnabledKey = booleanPreferencesKey("dns_dnssec_enabled")
+    private val pauseUntilEpochMsKey = longPreferencesKey("dns_pause_until_epoch_ms")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -91,6 +93,15 @@ class AppPreferences(private val context: Context) {
         prefs[dnssecEnabledKey] ?: false
     }
 
+    /**
+     * Epoch-ms at which blocking resumes. `0` (default) = not paused. `Long.MAX_VALUE` = paused
+     * indefinitely. Any positive value in the future = paused with countdown. Persists across
+     * restarts so a 30-min pause survives an OOM kill or reboot.
+     */
+    val pauseUntilEpochMs: Flow<Long> = context.dataStore.data.map { prefs ->
+        prefs[pauseUntilEpochMsKey] ?: 0L
+    }
+
     suspend fun setDnsListenPort(port: Int) {
         context.dataStore.edit { it[dnsPort] = port }
     }
@@ -145,6 +156,10 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setDnssecEnabled(enabled: Boolean) {
         context.dataStore.edit { it[dnssecEnabledKey] = enabled }
+    }
+
+    suspend fun setPauseUntilEpochMs(epochMs: Long) {
+        context.dataStore.edit { it[pauseUntilEpochMsKey] = epochMs.coerceAtLeast(0L) }
     }
 
     companion object {

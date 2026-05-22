@@ -39,6 +39,25 @@ class RulesViewModel(
         )
     }
 
+    /**
+     * Fire-and-forget bulk add. Accepts a free-form text blob (paste from a desktop Pi-hole export,
+     * hosts file, etc.) and upserts one exact rule per parsed domain. See [BulkRulesParser] for
+     * parsing rules. UI feedback today is via the rules list re-render; a future task can surface
+     * the rejected-line count to a snackbar.
+     */
+    fun addExactRulesBulk(isAllow: Boolean, rawText: String) = viewModelScope.launch {
+        val kind = if (isAllow) "exact_allow" else "exact_deny"
+        val result = BulkRulesParser.parse(rawText)
+        result.accepted.forEach { domain ->
+            CustomRuleUpsert.upsertExactKind(
+                db.customRuleDao(),
+                kind = kind,
+                rawValue = domain,
+                comment = "bulk import",
+            )
+        }
+    }
+
     fun addRegexRule(isAllow: Boolean, pattern: String) = viewModelScope.launch {
         val kind = if (isAllow) "regex_allow" else "regex_deny"
         CustomRuleUpsert.upsertRegexKind(

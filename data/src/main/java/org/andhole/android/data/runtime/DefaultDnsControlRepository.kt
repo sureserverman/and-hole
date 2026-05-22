@@ -32,6 +32,7 @@ class DefaultDnsControlRepository(
             db.customRuleDao().observeCount(),
             db.localDnsRecordDao().observeCount(),
             db.queryLogDao().observeRecentBlockedDomains(5),
+            prefs.pauseUntilEpochMs,
         ) { values: Array<Any?> ->
             val runtime = values[0] as DebugRuntimeSnapshot
             val listenerPort = values[1] as Int
@@ -42,6 +43,7 @@ class DefaultDnsControlRepository(
             val localDnsCount = values[6] as Int
             @Suppress("UNCHECKED_CAST")
             val recentBlockedDomains = values[7] as List<String>
+            val pauseUntilMs = values[8] as Long
             DnsControlSnapshot(
                 listenerState = runtime.dnsForegroundServiceState,
                 listenerPort = listenerPort,
@@ -52,6 +54,7 @@ class DefaultDnsControlRepository(
                 customRuleCount = customRuleCount,
                 localDnsCount = localDnsCount,
                 recentBlockedDomains = recentBlockedDomains,
+                pauseUntilEpochMs = pauseUntilMs,
             )
         }
 
@@ -71,5 +74,18 @@ class DefaultDnsControlRepository(
         withContext(Dispatchers.IO) {
             refreshAction(context.applicationContext, db)
         }
+    }
+
+    override suspend fun pauseBlocking(durationMs: Long) {
+        val expiry = if (durationMs == Long.MAX_VALUE) {
+            Long.MAX_VALUE
+        } else {
+            (System.currentTimeMillis() + durationMs).coerceAtLeast(0L)
+        }
+        prefs.setPauseUntilEpochMs(expiry)
+    }
+
+    override suspend fun resumeBlocking() {
+        prefs.setPauseUntilEpochMs(0L)
     }
 }

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 import org.andhole.android.data.backup.DataBackup
 import org.andhole.android.data.db.AppDatabase
+import org.andhole.android.data.prefs.AppPreferences
 
 sealed interface SettingsBackupEvent {
     data class ShareUri(val uri: Uri) : SettingsBackupEvent
@@ -23,6 +24,7 @@ sealed interface SettingsBackupEvent {
 class SettingsBackupViewModel(
     app: Application,
     private val db: AppDatabase,
+    private val prefs: AppPreferences = AppPreferences(app),
 ) : AndroidViewModel(app) {
     private val _events = MutableSharedFlow<SettingsBackupEvent>(extraBufferCapacity = 4)
     val backupEvents = _events.asSharedFlow()
@@ -31,7 +33,7 @@ class SettingsBackupViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val result =
                 runCatching {
-                    val json = DataBackup.exportJson(db)
+                    val json = DataBackup.exportJson(db, prefs)
                     val dir = File(getApplication<Application>().cacheDir, "exports").apply { mkdirs() }
                     val file = File(dir, "andhole-backup.json")
                     file.writeText(json)
@@ -59,7 +61,7 @@ class SettingsBackupViewModel(
                 _events.emit(SettingsBackupEvent.Message("Could not read backup file"))
                 return@launch
             }
-            val result = DataBackup.importJson(db, text)
+            val result = DataBackup.importJson(db, prefs, text)
             result.fold(
                 onSuccess = {
                     _events.emit(

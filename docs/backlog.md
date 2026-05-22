@@ -4,6 +4,13 @@ Deferred items kept here so they survive across sessions. Add on defer, remove o
 
 ## Open
 
+### BL-004 — Per-list domain count column
+- **Where:** `AdlistSourceEntity` + `ListsScreen` source rows
+- **Why deferred:** the existing status pill (Off/Failed/Stale/New/Healthy), last-error, last-result, and last-success timestamp are already surfaced — that satisfies the "fully surfaced" half of Stage 2 task 2.4. Adding a per-list domain count requires a v6 schema migration (`domainCount INTEGER NOT NULL DEFAULT -1`) and a write at the end of `AdlistRefreshEngine.refreshAll` per source. Skipping to stay within the parity-quick-wins budget.
+- **What to do:** add `domainCount` to `AdlistSourceEntity`, write a v5→v6 migration, populate the count from `AdlistDomainCacheStore.read(...).size` (or the parser output before write), and surface as a chip in the source row.
+- **When:** Stage 8 (Polish) or when the next adlist-related task brings the DAO into focus.
+- **Origin:** Pi-hole harmonization, Stage 2 task 2.4.
+
 ### BL-002 — "Flush DNS cache" Settings button
 - **Where:** Settings screen DNS engine section
 - **Why deferred:** The flush operation has to call `DnsServerController.flushCache()` on the live foreground service, which needs a service binding or a debug broadcast — out of scope for the engine-completeness stage. Cache size and TTL settings already shipped; flushing is a usability nice-to-have.

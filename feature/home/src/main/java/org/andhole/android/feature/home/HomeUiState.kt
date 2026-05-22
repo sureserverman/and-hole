@@ -13,4 +13,5 @@ data class HomeUiState(
     val localDnsCount: Int = 0,
     val recentBlockedDomains: List<String> = emptyList(),
     val refreshing: Boolean = false,
+    val pauseUntilEpochMs: Long = 0L,
 )

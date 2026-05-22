@@ -57,6 +57,12 @@ class DnsForegroundService : Service() {
     private var dns: DnsServerController? = null
     private var upstreamWarmupLaunched = false
 
+    /**
+     * Live pause-expiry; updated by the prefs flow without rebuilding the controller, so a 10 s
+     * pause does not require a debounced restart of the loopback listener.
+     */
+    private val pauseUntilEpochMs = java.util.concurrent.atomic.AtomicLong(0L)
+
     private lateinit var dnsUpstream: DotDnsUpstream
 
     private val _state = MutableStateFlow<ServiceState>(ServiceState.Idle)
@@ -110,6 +116,11 @@ class DnsForegroundService : Service() {
         }
         serviceScope.launch(Dispatchers.IO) {
             runCatching { pruneQueryLogOnStart() }
+        }
+        serviceScope.launch {
+            AppPreferences(this@DnsForegroundService).pauseUntilEpochMs.collect {
+                pauseUntilEpochMs.set(it)
+            }
         }
         startReactiveDnsLoop()
     }
@@ -239,6 +250,7 @@ class DnsForegroundService : Service() {
                             blockingIpv6 = blockingV6,
                             cacheMaxEntries = cacheMax,
                             cacheTtlMs = cacheTtlMs,
+                            pauseUntilSupplier = { pauseUntilEpochMs.get() },
                         )
                     dns = controller
                     try {

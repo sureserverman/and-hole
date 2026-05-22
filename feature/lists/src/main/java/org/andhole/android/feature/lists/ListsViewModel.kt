@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.andhole.android.data.db.AppDatabase
 import org.andhole.android.data.db.entity.AdlistSourceEntity
+import org.andhole.android.data.lists.AdlistDefaultCatalog
 import org.andhole.android.data.lists.AdlistRefreshEngine
 import org.andhole.android.data.lists.storage.AdlistDomainCacheStore
 
@@ -91,6 +92,19 @@ class ListsViewModel(
             withContext(Dispatchers.IO) {
                 AdlistDomainCacheStore.delete(getApplication(), entity.id)
                 db.adlistSourceDao().delete(entity)
+            }
+        }
+    }
+
+    /**
+     * Re-seeds the default adlist catalog from the bundled assets. Idempotent: only URLs not
+     * already in the table are inserted; existing rows (including disabled or user-edited ones)
+     * are untouched.
+     */
+    fun restoreDefaultCatalog() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                AdlistDefaultCatalog.mergeDefaultAdlistsFromAssets(getApplication(), db)
             }
         }
     }

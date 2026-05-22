@@ -1,6 +1,7 @@
 package org.andhole.android.data.backup
 
 import androidx.room.withTransaction
+import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
 import org.andhole.android.data.db.AppDatabase
@@ -8,16 +9,22 @@ import org.andhole.android.data.db.entity.AdlistSourceEntity
 import org.andhole.android.data.db.entity.CustomRuleEntity
 import org.andhole.android.data.db.entity.LocalDnsRecordEntity
 import org.andhole.android.data.db.entity.UpstreamResolverEntity
+import org.andhole.android.data.prefs.AppPreferences
 
 /**
- * Explicit user-managed JSON backup of ad list sources, custom rules, and local DNS records.
- * Runtime/volatile data (query logs, compiled snapshots, caches) is intentionally excluded.
+ * Explicit user-managed JSON backup of ad list sources, custom rules, local DNS records, upstream
+ * resolvers, and AppPreferences. Runtime/volatile data (query logs, compiled snapshots, caches)
+ * is intentionally excluded. Format version bumped to 2 when AppPreferences were added; v1
+ * imports still work (preferences default to current values).
  */
 object DataBackup {
 
-    const val FORMAT_VERSION: Int = 1
+    const val FORMAT_VERSION: Int = 2
 
-    suspend fun exportJson(db: AppDatabase): String {
+    suspend fun exportJson(db: AppDatabase): String =
+        exportJson(db, prefs = null)
+
+    suspend fun exportJson(db: AppDatabase, prefs: AppPreferences?): String {
         val adlists = db.adlistSourceDao().getAll()
         val rules = db.customRuleDao().getAll()
         val locals = db.localDnsRecordDao().getAll()
@@ -91,13 +98,34 @@ object DataBackup {
                 }
             },
         )
+        if (prefs != null) {
+            root.put("preferences", buildPreferencesJson(prefs))
+        }
         return root.toString(2)
     }
 
+    private suspend fun buildPreferencesJson(prefs: AppPreferences): JSONObject = JSONObject().apply {
+        put("dnsListenPort", prefs.dnsListenPort.first())
+        put("logRetentionDays", prefs.logRetentionDaysFlow.first())
+        put("logMaxRows", prefs.logMaxRowsFlow.first())
+        put("autoStartEnabled", prefs.autoStartEnabled.first())
+        put("dnsBindAllInterfaces", prefs.dnsBindAllInterfaces.first())
+        put("blockingMode", prefs.blockingMode.first())
+        put("blockingIpv4", prefs.blockingIpv4.first())
+        put("blockingIpv6", prefs.blockingIpv6.first())
+        put("cacheMaxEntries", prefs.cacheMaxEntries.first())
+        put("cacheTtlSeconds", prefs.cacheTtlSeconds.first())
+        put("dnssecEnabled", prefs.dnssecEnabled.first())
+    }
+
     suspend fun importJson(db: AppDatabase, json: String): Result<Unit> =
+        importJson(db, prefs = null, json = json)
+
+    suspend fun importJson(db: AppDatabase, prefs: AppPreferences?, json: String): Result<Unit> =
         runCatching {
             val root = JSONObject(json)
-            require(root.optInt("formatVersion", 0) == FORMAT_VERSION) { "Unsupported backup formatVersion" }
+            val version = root.optInt("formatVersion", 0)
+            require(version == 1 || version == 2) { "Unsupported backup formatVersion: $version" }
             db.withTransaction {
                 db.clearAllTables()
                 val adArr = root.getJSONArray("adlist_sources")
@@ -163,7 +191,24 @@ object DataBackup {
                     )
                 }
             }
+            if (prefs != null) {
+                root.optJSONObject("preferences")?.let { applyPreferences(prefs, it) }
+            }
         }
+
+    private suspend fun applyPreferences(prefs: AppPreferences, o: JSONObject) {
+        if (o.has("dnsListenPort")) prefs.setDnsListenPort(o.getInt("dnsListenPort"))
+        if (o.has("logRetentionDays")) prefs.setLogRetentionDays(o.getInt("logRetentionDays"))
+        if (o.has("logMaxRows")) prefs.setLogMaxRows(o.getInt("logMaxRows"))
+        if (o.has("autoStartEnabled")) prefs.setAutoStartEnabled(o.getBoolean("autoStartEnabled"))
+        if (o.has("dnsBindAllInterfaces")) prefs.setDnsBindAllInterfaces(o.getBoolean("dnsBindAllInterfaces"))
+        if (o.has("blockingMode")) prefs.setBlockingMode(o.getString("blockingMode"))
+        if (o.has("blockingIpv4")) prefs.setBlockingIpv4(o.getString("blockingIpv4"))
+        if (o.has("blockingIpv6")) prefs.setBlockingIpv6(o.getString("blockingIpv6"))
+        if (o.has("cacheMaxEntries")) prefs.setCacheMaxEntries(o.getInt("cacheMaxEntries"))
+        if (o.has("cacheTtlSeconds")) prefs.setCacheTtlSeconds(o.getInt("cacheTtlSeconds"))
+        if (o.has("dnssecEnabled")) prefs.setDnssecEnabled(o.getBoolean("dnssecEnabled"))
+    }
 }
 
 private fun JSONObject.optLongOrNull(key: String): Long? =
