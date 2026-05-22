@@ -63,6 +63,11 @@ class DnsForegroundService : Service() {
      */
     private val pauseUntilEpochMs = java.util.concurrent.atomic.AtomicLong(0L)
 
+    /** Live privacy level; updated from the prefs flow without rebuilding the controller. */
+    private val privacyLevel = java.util.concurrent.atomic.AtomicReference(
+        AppPreferences.DEFAULT_PRIVACY_LEVEL,
+    )
+
     private lateinit var dnsUpstream: DotDnsUpstream
 
     private val _state = MutableStateFlow<ServiceState>(ServiceState.Idle)
@@ -120,6 +125,11 @@ class DnsForegroundService : Service() {
         serviceScope.launch {
             AppPreferences(this@DnsForegroundService).pauseUntilEpochMs.collect {
                 pauseUntilEpochMs.set(it)
+            }
+        }
+        serviceScope.launch {
+            AppPreferences(this@DnsForegroundService).privacyLevel.collect {
+                privacyLevel.set(it)
             }
         }
         startReactiveDnsLoop()
@@ -244,7 +254,7 @@ class DnsForegroundService : Service() {
                             matcher = matcher,
                             upstream = dnsUpstream,
                             localRecords = staticLocal,
-                            onQueryLog = { e -> persistQueryLog(db, e) },
+                            onQueryLog = { e -> persistQueryLog(db, e, privacyLevel.get()) },
                             blockingMode = blockingMode,
                             blockingIpv4 = blockingV4,
                             blockingIpv6 = blockingV6,
@@ -335,21 +345,47 @@ private suspend fun DnsForegroundService.pruneQueryLogOnStart() {
     }
 }
 
-private suspend fun persistQueryLog(db: org.andhole.android.data.db.AppDatabase, e: DnsQueryLogEvent) {
-    db.queryLogDao().insert(
-        QueryLogEntity(
-            timestamp = e.timestampEpochMs,
-            qname = e.qname,
-            qtype = e.qtype,
-            decision = e.decision,
-            matchedRuleId = e.matchedRuleId,
-            matchedSourceId = e.matchedSourceId,
-            responseCode = e.responseCode,
-            latencyMs = e.latencyMs,
-            answeredFromCache = e.answeredFromCache,
-        ),
-    )
+private suspend fun persistQueryLog(
+    db: org.andhole.android.data.db.AppDatabase,
+    e: DnsQueryLogEvent,
+    privacyLevel: String,
+) {
+    when (privacyLevel) {
+        AppPreferences.PRIVACY_ANONYMOUS -> return
+        AppPreferences.PRIVACY_HIDE_DOMAINS -> {
+            db.queryLogDao().insert(
+                QueryLogEntity(
+                    timestamp = e.timestampEpochMs,
+                    qname = MASKED_QNAME,
+                    qtype = e.qtype,
+                    decision = e.decision,
+                    matchedRuleId = e.matchedRuleId,
+                    matchedSourceId = e.matchedSourceId,
+                    responseCode = e.responseCode,
+                    latencyMs = e.latencyMs,
+                    answeredFromCache = e.answeredFromCache,
+                ),
+            )
+        }
+        else /* OFF */ -> {
+            db.queryLogDao().insert(
+                QueryLogEntity(
+                    timestamp = e.timestampEpochMs,
+                    qname = e.qname,
+                    qtype = e.qtype,
+                    decision = e.decision,
+                    matchedRuleId = e.matchedRuleId,
+                    matchedSourceId = e.matchedSourceId,
+                    responseCode = e.responseCode,
+                    latencyMs = e.latencyMs,
+                    answeredFromCache = e.answeredFromCache,
+                ),
+            )
+        }
+    }
 }
+
+private const val MASKED_QNAME: String = "***"
 
 private data class DnsInputs(
     val snapshot: CompiledSnapshotEntity?,

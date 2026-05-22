@@ -59,6 +59,13 @@ class SettingsViewModel(
     val dnssecEnabled: StateFlow<Boolean> =
         prefs.dnssecEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    val privacyLevel: StateFlow<String> =
+        prefs.privacyLevel.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_PRIVACY_LEVEL,
+        )
+
     fun setBindAllInterfaces(enabled: Boolean) {
         viewModelScope.launch { prefs.setDnsBindAllInterfaces(enabled) }
     }
@@ -97,6 +104,10 @@ class SettingsViewModel(
 
     fun setDnssecEnabled(enabled: Boolean) {
         viewModelScope.launch { prefs.setDnssecEnabled(enabled) }
+    }
+
+    fun setPrivacyLevel(level: String) {
+        viewModelScope.launch { prefs.setPrivacyLevel(level) }
     }
 }
 

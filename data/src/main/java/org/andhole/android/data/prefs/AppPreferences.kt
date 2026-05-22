@@ -32,6 +32,7 @@ class AppPreferences(private val context: Context) {
     private val cacheTtlSecondsKey = intPreferencesKey("dns_cache_ttl_seconds")
     private val dnssecEnabledKey = booleanPreferencesKey("dns_dnssec_enabled")
     private val pauseUntilEpochMsKey = longPreferencesKey("dns_pause_until_epoch_ms")
+    private val privacyLevelKey = stringPreferencesKey("privacy_level")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -102,6 +103,15 @@ class AppPreferences(private val context: Context) {
         prefs[pauseUntilEpochMsKey] ?: 0L
     }
 
+    /**
+     * Privacy level applied to the query log. One of `OFF` (default — record everything),
+     * `HIDE_DOMAINS` (record qname masked as `***`), or `ANONYMOUS` (do not record at all).
+     * Mirrors Pi-hole privacy levels 0 / 1 / 3 (level 2 hides clients — single-device app, moot).
+     */
+    val privacyLevel: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[privacyLevelKey] ?: DEFAULT_PRIVACY_LEVEL
+    }
+
     suspend fun setDnsListenPort(port: Int) {
         context.dataStore.edit { it[dnsPort] = port }
     }
@@ -162,6 +172,10 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[pauseUntilEpochMsKey] = epochMs.coerceAtLeast(0L) }
     }
 
+    suspend fun setPrivacyLevel(level: String) {
+        context.dataStore.edit { it[privacyLevelKey] = level }
+    }
+
     companion object {
         const val DEFAULT_DNS_PORT: Int = 53_535
         const val DEFAULT_LOG_RETENTION_DAYS: Int = 7
@@ -169,5 +183,9 @@ class AppPreferences(private val context: Context) {
         const val DEFAULT_BLOCKING_MODE: String = "NULL"
         const val DEFAULT_CACHE_MAX_ENTRIES: Int = 256
         const val DEFAULT_CACHE_TTL_SECONDS: Int = 120
+        const val DEFAULT_PRIVACY_LEVEL: String = "OFF"
+        const val PRIVACY_OFF: String = "OFF"
+        const val PRIVACY_HIDE_DOMAINS: String = "HIDE_DOMAINS"
+        const val PRIVACY_ANONYMOUS: String = "ANONYMOUS"
     }
 }

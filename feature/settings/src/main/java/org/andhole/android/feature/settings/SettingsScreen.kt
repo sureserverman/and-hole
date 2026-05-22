@@ -95,6 +95,7 @@ fun SettingsScreen(
     val cacheMaxEntries by vm.cacheMaxEntries.collectAsStateWithLifecycle()
     val cacheTtlSeconds by vm.cacheTtlSeconds.collectAsStateWithLifecycle()
     val dnssecEnabled by vm.dnssecEnabled.collectAsStateWithLifecycle()
+    val privacyLevel by vm.privacyLevel.collectAsStateWithLifecycle()
     val autoStart by vm.autoStart.collectAsStateWithLifecycle()
     val retentionDays by vm.retentionDays.collectAsStateWithLifecycle()
     val maxRows by vm.maxRows.collectAsStateWithLifecycle()
@@ -422,6 +423,38 @@ fun SettingsScreen(
                     onCheckedChange = vm::setDnssecEnabled,
                     modifier = Modifier.testTag("settings_dnssec_toggle"),
                 )
+            }
+
+            Text("Privacy", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Control what the query log records. Pi-hole-aligned levels: OFF records " +
+                    "everything; HIDE_DOMAINS records every query but masks the qname as ***; " +
+                    "ANONYMOUS records nothing. Dashboard top-N also respects the level.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                listOf(
+                    "OFF" to "Record everything (default)",
+                    "HIDE_DOMAINS" to "Mask qname; counts and timing still recorded",
+                    "ANONYMOUS" to "Do not record any queries",
+                ).forEach { (level, body) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_privacy_$level"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Switch(
+                            checked = privacyLevel == level,
+                            onCheckedChange = { if (it) vm.setPrivacyLevel(level) },
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(level, style = MaterialTheme.typography.bodySmall)
+                            Text(body, style = MaterialTheme.typography.bodySmall, color = AhTheme.colors.textMute)
+                        }
+                    }
+                }
             }
 
             Text("Boot", style = MaterialTheme.typography.titleSmall)

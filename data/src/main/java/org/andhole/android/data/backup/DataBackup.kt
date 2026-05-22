@@ -116,6 +116,7 @@ object DataBackup {
         put("cacheMaxEntries", prefs.cacheMaxEntries.first())
         put("cacheTtlSeconds", prefs.cacheTtlSeconds.first())
         put("dnssecEnabled", prefs.dnssecEnabled.first())
+        put("privacyLevel", prefs.privacyLevel.first())
     }
 
     suspend fun importJson(db: AppDatabase, json: String): Result<Unit> =
@@ -208,6 +209,7 @@ object DataBackup {
         if (o.has("cacheMaxEntries")) prefs.setCacheMaxEntries(o.getInt("cacheMaxEntries"))
         if (o.has("cacheTtlSeconds")) prefs.setCacheTtlSeconds(o.getInt("cacheTtlSeconds"))
         if (o.has("dnssecEnabled")) prefs.setDnssecEnabled(o.getBoolean("dnssecEnabled"))
+        if (o.has("privacyLevel")) prefs.setPrivacyLevel(o.getString("privacyLevel"))
     }
 }
 
