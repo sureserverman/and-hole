@@ -10,11 +10,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.andhole.android.core.designsystem.theme.AhThemeMode
 import org.andhole.android.data.prefs.AppPreferences
 import org.andhole.android.navigation.AppNavHost
 import org.andhole.android.ui.theme.PiholeTheme
@@ -40,7 +44,12 @@ class MainActivity : FragmentActivity() {
             promptForUnlock()
         }
         setContent {
-            PiholeTheme {
+            val ctx = LocalContext.current
+            val prefs = remember { AppPreferences(ctx.applicationContext) }
+            val themeMode by prefs.themeMode.collectAsState(initial = AppPreferences.DEFAULT_THEME_MODE)
+            val mode = runCatching { AhThemeMode.valueOf(themeMode) }
+                .getOrDefault(AhThemeMode.AUTO)
+            PiholeTheme(mode = mode) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,

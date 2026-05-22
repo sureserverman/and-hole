@@ -37,6 +37,7 @@ class AppPreferences(private val context: Context) {
     private val rateLimitWindowSecondsKey = intPreferencesKey("rate_limit_window_seconds")
     private val appLockEnabledKey = booleanPreferencesKey("app_lock_enabled")
     private val activeProfileIdKey = longPreferencesKey("active_profile_id")
+    private val themeModeKey = stringPreferencesKey("theme_mode")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -135,6 +136,11 @@ class AppPreferences(private val context: Context) {
         prefs[activeProfileIdKey] ?: DEFAULT_PROFILE_ID
     }
 
+    /** Pi-hole-aligned theme picker. One of LIGHT / DARK / AUTO / HIGH_CONTRAST. */
+    val themeMode: Flow<String> = context.dataStore.data.map { prefs ->
+        prefs[themeModeKey] ?: DEFAULT_THEME_MODE
+    }
+
     suspend fun setDnsListenPort(port: Int) {
         context.dataStore.edit { it[dnsPort] = port }
     }
@@ -215,6 +221,10 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[activeProfileIdKey] = id.coerceAtLeast(1L) }
     }
 
+    suspend fun setThemeMode(mode: String) {
+        context.dataStore.edit { it[themeModeKey] = mode }
+    }
+
     companion object {
         const val DEFAULT_DNS_PORT: Int = 53_535
         const val DEFAULT_LOG_RETENTION_DAYS: Int = 7
@@ -231,5 +241,6 @@ class AppPreferences(private val context: Context) {
         const val DEFAULT_RATE_LIMIT_WINDOW_SECONDS: Int = 60
         /** Matches the id inserted by MIGRATION_6_7. */
         const val DEFAULT_PROFILE_ID: Long = 1L
+        const val DEFAULT_THEME_MODE: String = "AUTO"
     }
 }

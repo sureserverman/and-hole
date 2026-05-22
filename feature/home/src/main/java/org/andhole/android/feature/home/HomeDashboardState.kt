@@ -9,6 +9,7 @@ data class HomeDashboardState(
     val qtypeBreakdown: List<QtypeShare> = emptyList(),
     val chartBuckets: List<ChartBucket> = emptyList(),
     val topApps: List<AppHit> = emptyList(),
+    val suggestedRules: List<DomainHit> = emptyList(),
 ) {
     data class DomainHit(val qname: String, val hits: Int)
     data class QtypeShare(val qtype: Int, val label: String, val hits: Int)

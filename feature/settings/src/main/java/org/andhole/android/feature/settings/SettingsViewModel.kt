@@ -83,6 +83,13 @@ class SettingsViewModel(
     val appLockEnabled: StateFlow<Boolean> =
         prefs.appLockEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    val themeMode: StateFlow<String> =
+        prefs.themeMode.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_THEME_MODE,
+        )
+
     fun setBindAllInterfaces(enabled: Boolean) {
         viewModelScope.launch { prefs.setDnsBindAllInterfaces(enabled) }
     }
@@ -137,6 +144,10 @@ class SettingsViewModel(
 
     fun setAppLockEnabled(enabled: Boolean) {
         viewModelScope.launch { prefs.setAppLockEnabled(enabled) }
+    }
+
+    fun setThemeMode(mode: String) {
+        viewModelScope.launch { prefs.setThemeMode(mode) }
     }
 }
 

@@ -158,6 +158,26 @@ interface QueryLogDao {
     )
     suspend fun topApps(sinceEpochMs: Long, limit: Int): List<AppHitStat>
 
+    /**
+     * Suggested-rules audit: domains that the user has been resolving frequently but is not yet
+     * blocking. Returns qnames where decision='pass' (forwarded) at least [minHits] times in the
+     * window, excluding hidden/masked names. The user can one-tap-block from the home dashboard.
+     */
+    @Query(
+        """
+        SELECT qname, COUNT(*) AS hits
+        FROM query_log
+        WHERE decision = 'pass'
+          AND timestamp >= :sinceEpochMs
+          AND qname != '***'
+        GROUP BY qname
+        HAVING COUNT(*) >= :minHits
+        ORDER BY hits DESC
+        LIMIT :limit
+        """,
+    )
+    suspend fun frequentUnknowns(sinceEpochMs: Long, minHits: Int, limit: Int): List<DomainHitStat>
+
     @Query(
         """
         SELECT *

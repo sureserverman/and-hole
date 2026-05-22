@@ -308,12 +308,20 @@ class DnsForegroundService : Service() {
                         DebugRuntimeStatus.setDnsServiceDetail("")
                         DebugRuntimeStatus.recordDnsListenerRestart(inputs.port)
                         _state.value = ServiceState.Running
+                        org.andhole.android.data.runtime.DiagnosticLog.info(
+                            "DnsService",
+                            "Listener bound on :${inputs.port} (${if (inputs.bindAllInterfaces) "all" else "loopback"})",
+                        )
                         maybePrewarmUpstream()
                     } catch (e: Exception) {
                         controller.stop()
                         dns = null
                         DebugRuntimeStatus.setDnsServiceDetail("DNS listener failed: ${e.message}")
                         _state.value = ServiceState.Idle
+                        org.andhole.android.data.runtime.DiagnosticLog.error(
+                            "DnsService",
+                            "Listener bind failed: ${e.message}",
+                        )
                     }
                 }
         }

@@ -141,6 +141,7 @@ object DataBackup {
         put("privacyLevel", prefs.privacyLevel.first())
         put("rateLimitMax", prefs.rateLimitMax.first())
         put("rateLimitWindowSeconds", prefs.rateLimitWindowSeconds.first())
+        put("themeMode", prefs.themeMode.first())
     }
 
     suspend fun importJson(db: AppDatabase, json: String): Result<Unit> =
@@ -265,6 +266,7 @@ object DataBackup {
         if (o.has("privacyLevel")) prefs.setPrivacyLevel(o.getString("privacyLevel"))
         if (o.has("rateLimitMax")) prefs.setRateLimitMax(o.getInt("rateLimitMax"))
         if (o.has("rateLimitWindowSeconds")) prefs.setRateLimitWindowSeconds(o.getInt("rateLimitWindowSeconds"))
+        if (o.has("themeMode")) prefs.setThemeMode(o.getString("themeMode"))
     }
 }
 

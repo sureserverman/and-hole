@@ -5,6 +5,7 @@ import org.andhole.android.data.db.AppDatabase
 import org.andhole.android.data.db.entity.CompiledSnapshotEntity
 import org.andhole.android.data.lists.storage.AdlistDomainCacheStore
 import org.andhole.android.data.lists.storage.CompiledSnapshotManifestStore
+import org.andhole.android.data.runtime.DiagnosticLog
 
 object AdlistRefreshEngine {
 
@@ -14,6 +15,7 @@ object AdlistRefreshEngine {
         val merged = LinkedHashSet<String>()
         val downloader = AdlistDownloader()
         val now = System.currentTimeMillis()
+        DiagnosticLog.info("AdlistRefresh", "Refreshing ${sources.size} adlist source(s)")
 
         for (src in sources) {
             try {
@@ -50,10 +52,12 @@ object AdlistRefreshEngine {
                         lastResult = "error",
                     ),
                 )
+                DiagnosticLog.warn("AdlistRefresh", "Source ${src.url} failed: ${e.message ?: e.javaClass.simpleName}")
             }
         }
 
         persistCompiledSnapshot(context, db, merged)
+        DiagnosticLog.info("AdlistRefresh", "Refresh complete: ${merged.size} domains across ${sources.size} source(s)")
     }
 
     private suspend fun persistCompiledSnapshot(context: Context, db: AppDatabase, merged: Set<String>) {

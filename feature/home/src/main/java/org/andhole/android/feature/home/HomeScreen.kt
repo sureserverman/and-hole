@@ -128,6 +128,12 @@ fun HomeScreen(
                 TopBlockedCard(state = dashboardState)
                 TopAllowedCard(state = dashboardState)
                 TopAppsCard(state = dashboardState)
+                if (dashboardViewModel != null) {
+                    SuggestedRulesCard(
+                        state = dashboardState,
+                        onDeny = dashboardViewModel::denySuggestion,
+                    )
+                }
                 QtypeBreakdownCard(state = dashboardState)
                 DatasetSummaryCard(uiState)
                 RuntimeSummaryCard(uiState)

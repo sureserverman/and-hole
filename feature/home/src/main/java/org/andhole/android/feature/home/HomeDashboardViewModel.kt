@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.andhole.android.data.db.AppDatabase
+import org.andhole.android.data.rules.CustomRuleUpsert
 
 /**
  * Aggregates query-log stats over the last 24 hours for the Home dashboard. Refreshes on each
@@ -58,6 +59,9 @@ class HomeDashboardViewModel(
             val topApps = dao.topApps(sinceMs, TOP_N).map {
                 HomeDashboardState.AppHit(it.originPackage, it.hits, it.blocked)
             }
+            val suggestedRules = dao.frequentUnknowns(sinceMs, SUGGESTED_MIN_HITS, TOP_N).map {
+                HomeDashboardState.DomainHit(it.qname, it.hits)
+            }
             HomeDashboardState(
                 totalLast24h = total,
                 blockedLast24h = blocked,
@@ -67,6 +71,7 @@ class HomeDashboardViewModel(
                 qtypeBreakdown = qtypeRows,
                 chartBuckets = buckets,
                 topApps = topApps,
+                suggestedRules = suggestedRules,
             )
         }
         _state.value = computed
@@ -104,11 +109,31 @@ class HomeDashboardViewModel(
         else -> "type $qtype"
     }
 
+    /**
+     * One-tap deny for a suggested unknown. Adds an `exact_deny` custom rule attributed to the
+     * dashboard so the user can find it later in Rules.
+     */
+    fun denySuggestion(qname: String) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                CustomRuleUpsert.upsertExactKind(
+                    db.customRuleDao(),
+                    kind = "exact_deny",
+                    rawValue = qname,
+                    comment = "from suggested rules",
+                )
+            }
+            // Trigger a refresh so the card updates without waiting for the next debounce.
+            refresh()
+        }
+    }
+
     private companion object {
         const val LAST_24H_MS: Long = 24 * 60 * 60_000L
         const val BUCKET_MS: Long = 30 * 60_000L // 30-min buckets → 48 bars across 24h
         const val TOP_N = 5
         const val QTYPE_TOP_N = 6
+        const val SUGGESTED_MIN_HITS = 20
     }
 }
 

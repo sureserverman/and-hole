@@ -80,4 +80,32 @@ val AhColorsLight = AhColors(
     isDark = false,
 )
 
+/**
+ * High-contrast variant — flatter palette, no glow, pure-black/white text. Mirrors Pi-hole's
+ * `high-contrast` and `high-contrast-dark` themes (collapsed to dark-only here; the picker
+ * follows the auto/dark vs light intent for the base).
+ */
+val AhColorsHighContrast = AhColors(
+    bg = Color(0xFF000000),
+    bg2 = Color(0xFF000000),
+    surface = Color(0xFF111111),
+    surface2 = Color(0xFF1A1A1A),
+    surface3 = Color(0xFF222222),
+    border = Color(0xFFFFFFFF),
+    border2 = Color(0xFFFFFFFF),
+    text = Color(0xFFFFFFFF),
+    textMute = Color(0xFFE0E0E0),
+    textDim = Color(0xFFB0B0B0),
+    accent = Color(0xFFFFFF00),
+    accent2 = Color(0xFFFFFF66),
+    accentInk = Color(0xFF000000),
+    glow = Color(0x00000000),
+    warn = Color(0xFFFFC000),
+    danger = Color(0xFFFF4060),
+    blocked = Color(0xFFFF4060),
+    allowed = Color(0xFFFFFF00),
+    pass = Color(0xFFE0E0E0),
+    isDark = true,
+)
+
 val LocalAhColors = compositionLocalOf { AhColorsDark }

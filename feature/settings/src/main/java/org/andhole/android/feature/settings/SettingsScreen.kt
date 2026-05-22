@@ -46,6 +46,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.andhole.android.data.db.DatabaseProvider
 import org.andhole.android.data.prefs.AppPreferences
+import org.andhole.android.data.runtime.DiagnosticLog
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 private val SettingsContentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 private val SettingsSectionGap = 8.dp
@@ -99,6 +103,8 @@ fun SettingsScreen(
     val rateLimitMax by vm.rateLimitMax.collectAsStateWithLifecycle()
     val rateLimitWindowSeconds by vm.rateLimitWindowSeconds.collectAsStateWithLifecycle()
     val appLockEnabled by vm.appLockEnabled.collectAsStateWithLifecycle()
+    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
+    val diagnosticEvents by DiagnosticLog.events.collectAsStateWithLifecycle()
     val autoStart by vm.autoStart.collectAsStateWithLifecycle()
     val retentionDays by vm.retentionDays.collectAsStateWithLifecycle()
     val maxRows by vm.maxRows.collectAsStateWithLifecycle()
@@ -565,6 +571,30 @@ fun SettingsScreen(
                 }
             }
 
+            Text("Theme", style = MaterialTheme.typography.titleSmall)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                listOf(
+                    "AUTO" to "Follow system",
+                    "LIGHT" to "Light",
+                    "DARK" to "Dark",
+                    "HIGH_CONTRAST" to "High contrast",
+                ).forEach { (mode, body) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_theme_$mode"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Switch(
+                            checked = themeMode == mode,
+                            onCheckedChange = { if (it) vm.setThemeMode(mode) },
+                        )
+                        Text(body, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+
             Text("App lock", style = MaterialTheme.typography.titleSmall)
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -650,6 +680,45 @@ fun SettingsScreen(
                         onClick = { vm.setMaxRows(maxRows + 1000) },
                         modifier = Modifier.testTag("settings_log_max_rows_plus"),
                     ) { Text("+") }
+                }
+            }
+
+            Text("Diagnostics", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Live tail of the foreground DNS service and refresh engine. Cleared on app " +
+                    "restart. ${diagnosticEvents.size} event(s).",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { DiagnosticLog.clear() },
+                    modifier = Modifier.testTag("settings_diagnostics_clear"),
+                ) { Text("Clear tail") }
+            }
+            val timeFormat = remember { SimpleDateFormat("HH:mm:ss", Locale.US) }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("settings_diagnostics_list"),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                diagnosticEvents.takeLast(30).asReversed().forEach { e ->
+                    Text(
+                        text = "${timeFormat.format(Date(e.timestampMs))} ${e.level.name} ${e.tag}: ${e.message}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = when (e.level) {
+                            DiagnosticLog.Level.ERROR -> AhTheme.colors.danger
+                            DiagnosticLog.Level.WARN -> AhTheme.colors.warn
+                            DiagnosticLog.Level.INFO -> AhTheme.colors.textMute
+                        },
+                    )
+                }
+                if (diagnosticEvents.isEmpty()) {
+                    Text(
+                        "No events yet — the DNS service and refresh engine will emit here as they run.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AhTheme.colors.textDim,
+                    )
                 }
             }
 

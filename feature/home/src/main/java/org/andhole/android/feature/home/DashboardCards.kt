@@ -235,6 +235,65 @@ fun TopAppsCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun SuggestedRulesCard(
+    state: HomeDashboardState,
+    onDeny: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    AhCard(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("home_suggested_rules_card"),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = "Suggested rules",
+                style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
+                color = AhTheme.colors.text,
+            )
+            if (state.suggestedRules.isEmpty()) {
+                Text(
+                    text = "Nothing suggested yet — domains forwarded ≥ 20 times in the last " +
+                        "24h that aren't already blocked will appear here.",
+                    style = AhTheme.text.monoCaption,
+                    color = AhTheme.colors.textDim,
+                )
+            } else {
+                state.suggestedRules.forEach { hit ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("home_suggested_row_${hit.qname}"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = hit.qname,
+                                style = AhTheme.text.monoData,
+                                color = AhTheme.colors.text,
+                                maxLines = 1,
+                            )
+                            Text(
+                                text = "${hit.hits} hits in 24h",
+                                style = AhTheme.text.monoCaption,
+                                color = AhTheme.colors.textMute,
+                            )
+                        }
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = { onDeny(hit.qname) },
+                            modifier = Modifier.testTag("home_suggested_deny_${hit.qname}"),
+                        ) {
+                            Text(text = "Block", style = AhTheme.text.pill)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun QtypeBreakdownCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
     val total = state.qtypeBreakdown.sumOf { it.hits }.coerceAtLeast(1)
     AhCard(

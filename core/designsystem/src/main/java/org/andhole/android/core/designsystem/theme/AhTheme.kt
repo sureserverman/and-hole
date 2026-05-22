@@ -24,19 +24,37 @@ object AhTheme {
 }
 
 /**
+ * Pi-hole-aligned theme modes. `AUTO` follows the system dark setting; `HIGH_CONTRAST` overrides
+ * both light/dark variants with the [AhColorsHighContrast] palette. String values are stable in
+ * preferences and backup.
+ */
+enum class AhThemeMode { LIGHT, DARK, AUTO, HIGH_CONTRAST }
+
+/**
  * Brand theme wrapper. Builds an M3 ColorScheme from the AH palette so default
  * Material widgets (Switch, Button, TextField, …) pick up the right ink, while
  * primitives in this module use the richer `AhTheme.colors` set directly.
+ *
+ * [mode] takes precedence over [forceDark]. Callers that don't want the picker can pass `AUTO`
+ * and the theme behaves as it did before the picker landed.
  */
 @Composable
 fun AhTheme(
     forceDark: Boolean? = null,
+    mode: AhThemeMode = AhThemeMode.AUTO,
     content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
-    val isDark = forceDark ?: systemDark
-    val ah = if (isDark) AhColorsDark else AhColorsLight
-    val m3 = if (isDark) ah.toDarkM3() else ah.toLightM3()
+    val ah = when (mode) {
+        AhThemeMode.LIGHT -> AhColorsLight
+        AhThemeMode.DARK -> AhColorsDark
+        AhThemeMode.HIGH_CONTRAST -> AhColorsHighContrast
+        AhThemeMode.AUTO -> {
+            val isDark = forceDark ?: systemDark
+            if (isDark) AhColorsDark else AhColorsLight
+        }
+    }
+    val m3 = if (ah.isDark) ah.toDarkM3() else ah.toLightM3()
 
     CompositionLocalProvider(
         LocalAhColors provides ah,
