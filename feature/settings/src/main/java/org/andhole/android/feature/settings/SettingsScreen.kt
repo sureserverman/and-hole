@@ -98,6 +98,7 @@ fun SettingsScreen(
     val privacyLevel by vm.privacyLevel.collectAsStateWithLifecycle()
     val rateLimitMax by vm.rateLimitMax.collectAsStateWithLifecycle()
     val rateLimitWindowSeconds by vm.rateLimitWindowSeconds.collectAsStateWithLifecycle()
+    val appLockEnabled by vm.appLockEnabled.collectAsStateWithLifecycle()
     val autoStart by vm.autoStart.collectAsStateWithLifecycle()
     val retentionDays by vm.retentionDays.collectAsStateWithLifecycle()
     val maxRows by vm.maxRows.collectAsStateWithLifecycle()
@@ -562,6 +563,30 @@ fun SettingsScreen(
                         }
                     }
                 }
+            }
+
+            Text("App lock", style = MaterialTheme.typography.titleSmall)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "Require unlock to open app",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        "Prompts for biometric (or device PIN/pattern) before showing any " +
+                            "screen. Single-device analog of Pi-hole's web admin password.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(
+                    checked = appLockEnabled,
+                    onCheckedChange = vm::setAppLockEnabled,
+                    modifier = Modifier.testTag("settings_app_lock_toggle"),
+                )
             }
 
             Text("Boot", style = MaterialTheme.typography.titleSmall)

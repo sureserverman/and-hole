@@ -80,6 +80,9 @@ class SettingsViewModel(
             AppPreferences.DEFAULT_RATE_LIMIT_WINDOW_SECONDS,
         )
 
+    val appLockEnabled: StateFlow<Boolean> =
+        prefs.appLockEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     fun setBindAllInterfaces(enabled: Boolean) {
         viewModelScope.launch { prefs.setDnsBindAllInterfaces(enabled) }
     }
@@ -130,6 +133,10 @@ class SettingsViewModel(
 
     fun setRateLimitWindowSeconds(seconds: Int) {
         viewModelScope.launch { prefs.setRateLimitWindowSeconds(seconds) }
+    }
+
+    fun setAppLockEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefs.setAppLockEnabled(enabled) }
     }
 }
 

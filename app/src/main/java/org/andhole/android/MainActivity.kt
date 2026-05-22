@@ -1,29 +1,92 @@
 package org.andhole.android
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
+import androidx.fragment.app.FragmentActivity
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.andhole.android.data.prefs.AppPreferences
 import org.andhole.android.navigation.AppNavHost
 import org.andhole.android.ui.theme.PiholeTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
+
+    /**
+     * Whether the app contents are currently allowed to show. Starts true unless the user opted
+     * into biometric lock; in that case it flips to true after a successful BiometricPrompt.
+     */
+    private val unlocked = mutableStateOf(true)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Read once on launch — the lock prompt only gates initial show; an unlocked session stays
+        // unlocked until the activity is destroyed (matching every other Android app pattern).
+        val lockRequired = runBlocking {
+            AppPreferences(applicationContext).appLockEnabled.first()
+        }
+        if (lockRequired && canAuthenticate()) {
+            unlocked.value = false
+            promptForUnlock()
+        }
         setContent {
             PiholeTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
                 ) {
-                    AppNavHost()
+                    if (unlocked.value) {
+                        AppNavHost()
+                    } else {
+                        Text(text = "Unlock required.", modifier = Modifier.fillMaxSize())
+                    }
                 }
             }
         }
+    }
+
+    private fun canAuthenticate(): Boolean {
+        val mgr = BiometricManager.from(this)
+        val auth = BiometricManager.Authenticators.BIOMETRIC_STRONG or
+            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        return mgr.canAuthenticate(auth) == BiometricManager.BIOMETRIC_SUCCESS
+    }
+
+    private fun promptForUnlock() {
+        val executor = mainExecutor
+        val prompt = BiometricPrompt(
+            this,
+            executor,
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                    unlocked.value = true
+                }
+
+                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                    // Lock stays engaged; finishing the activity is the safest option so the
+                    // user can retry on next launch.
+                    finish()
+                }
+            },
+        )
+        val info = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(getString(R.string.app_name))
+            .setSubtitle("Unlock to manage on-device DNS")
+            .setAllowedAuthenticators(
+                BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                    BiometricManager.Authenticators.DEVICE_CREDENTIAL,
+            )
+            .build()
+        prompt.authenticate(info)
     }
 }

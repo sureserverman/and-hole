@@ -35,6 +35,7 @@ class AppPreferences(private val context: Context) {
     private val privacyLevelKey = stringPreferencesKey("privacy_level")
     private val rateLimitMaxKey = intPreferencesKey("rate_limit_max")
     private val rateLimitWindowSecondsKey = intPreferencesKey("rate_limit_window_seconds")
+    private val appLockEnabledKey = booleanPreferencesKey("app_lock_enabled")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -123,6 +124,11 @@ class AppPreferences(private val context: Context) {
         prefs[rateLimitWindowSecondsKey] ?: DEFAULT_RATE_LIMIT_WINDOW_SECONDS
     }
 
+    /** Require biometric / device-credential auth before showing the app UI. Off by default. */
+    val appLockEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[appLockEnabledKey] ?: false
+    }
+
     suspend fun setDnsListenPort(port: Int) {
         context.dataStore.edit { it[dnsPort] = port }
     }
@@ -193,6 +199,10 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setRateLimitWindowSeconds(seconds: Int) {
         context.dataStore.edit { it[rateLimitWindowSecondsKey] = seconds.coerceIn(0, 3_600) }
+    }
+
+    suspend fun setAppLockEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[appLockEnabledKey] = enabled }
     }
 
     companion object {
