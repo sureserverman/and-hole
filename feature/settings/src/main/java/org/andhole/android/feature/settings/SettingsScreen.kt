@@ -96,6 +96,8 @@ fun SettingsScreen(
     val cacheTtlSeconds by vm.cacheTtlSeconds.collectAsStateWithLifecycle()
     val dnssecEnabled by vm.dnssecEnabled.collectAsStateWithLifecycle()
     val privacyLevel by vm.privacyLevel.collectAsStateWithLifecycle()
+    val rateLimitMax by vm.rateLimitMax.collectAsStateWithLifecycle()
+    val rateLimitWindowSeconds by vm.rateLimitWindowSeconds.collectAsStateWithLifecycle()
     val autoStart by vm.autoStart.collectAsStateWithLifecycle()
     val retentionDays by vm.retentionDays.collectAsStateWithLifecycle()
     val maxRows by vm.maxRows.collectAsStateWithLifecycle()
@@ -107,6 +109,8 @@ fun SettingsScreen(
     var draftPort by remember { mutableStateOf("853") }
     var draftTlsName by remember { mutableStateOf("") }
     var draftEnabled by remember { mutableStateOf(true) }
+    var draftKind by remember { mutableStateOf("DOT") }
+    var draftDohPath by remember { mutableStateOf("/dns-query") }
     var resolverError by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
@@ -171,7 +175,7 @@ fun SettingsScreen(
                 upstreamState.resolvers.forEachIndexed { index, resolver ->
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            "${index + 1}. ${resolver.label} — ${resolver.host}:${resolver.port}",
+                            "${index + 1}. ${resolver.label} — ${resolver.kind} · ${resolver.host}:${resolver.port}",
                             style = MaterialTheme.typography.bodySmall,
                         )
                         Row(
@@ -186,6 +190,8 @@ fun SettingsScreen(
                                 draftPort = resolver.port.toString()
                                 draftTlsName = resolver.tlsServerName.orEmpty()
                                 draftEnabled = resolver.enabled
+                                draftKind = resolver.kind
+                                draftDohPath = resolver.dohPath
                                 resolverError = null
                             }) { Text("Edit") }
                             OutlinedIconButton(
@@ -221,6 +227,45 @@ fun SettingsScreen(
                 }
             }
             Text(if (draftId == null) "Add resolver" else "Edit resolver", style = MaterialTheme.typography.labelLarge)
+            Text("Transport kind", style = MaterialTheme.typography.bodySmall)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                listOf(
+                    "DOT" to "DNS-over-TLS",
+                    "DOH" to "DNS-over-HTTPS",
+                    "UDP" to "Plain UDP",
+                ).forEach { (kind, body) ->
+                    OutlinedButton(
+                        onClick = {
+                            draftKind = kind
+                            // Reset port defaults to whatever the transport usually uses.
+                            if (draftId == null) {
+                                draftPort = when (kind) {
+                                    "DOH" -> "443"
+                                    "UDP" -> "53"
+                                    else -> "853"
+                                }
+                            }
+                        },
+                        enabled = draftKind != kind,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("settings_resolver_kind_$kind"),
+                    ) {
+                        Text(text = if (draftKind == kind) "● $kind" else kind, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            if (draftKind == "UDP") {
+                Text(
+                    "⚠ Plain UDP DNS is unencrypted. Use only on a trusted network.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = AhTheme.colors.danger,
+                )
+            }
             OutlinedTextField(
                 value = draftLabel,
                 onValueChange = { draftLabel = it },
@@ -242,13 +287,26 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
-            OutlinedTextField(
-                value = draftTlsName,
-                onValueChange = { draftTlsName = it },
-                label = { Text("TLS server name (optional)") },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-            )
+            if (draftKind == "DOT") {
+                OutlinedTextField(
+                    value = draftTlsName,
+                    onValueChange = { draftTlsName = it },
+                    label = { Text("TLS server name (optional)") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                )
+            }
+            if (draftKind == "DOH") {
+                OutlinedTextField(
+                    value = draftDohPath,
+                    onValueChange = { draftDohPath = it },
+                    label = { Text("DoH path") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_resolver_doh_path"),
+                    singleLine = true,
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -263,9 +321,13 @@ fun SettingsScreen(
                             portText = draftPort,
                             tlsServerName = draftTlsName,
                             enabled = draftEnabled,
+                            kind = draftKind,
+                            dohPath = draftDohPath,
                         )
                     if (resolverError == null) {
                         draftId = null
+                        draftKind = "DOT"
+                        draftDohPath = "/dns-query"
                         draftLabel = ""
                         draftHost = ""
                         draftPort = "853"
@@ -423,6 +485,51 @@ fun SettingsScreen(
                     onCheckedChange = vm::setDnssecEnabled,
                     modifier = Modifier.testTag("settings_dnssec_toggle"),
                 )
+            }
+
+            Text("Rate limit", style = MaterialTheme.typography.titleSmall)
+            Text(
+                "Pi-hole-style global query cap; the controller answers REFUSED above the cap. " +
+                    "0 disables. Pi-hole default is 1000 queries per 60 s.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = { vm.setRateLimitMax((rateLimitMax - 50).coerceAtLeast(0)) },
+                    modifier = Modifier.testTag("settings_rate_max_minus"),
+                ) { Text("−") }
+                Text(
+                    "Max: $rateLimitMax queries (0 = disabled)",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Button(
+                    onClick = { vm.setRateLimitMax(rateLimitMax + 50) },
+                    modifier = Modifier.testTag("settings_rate_max_plus"),
+                ) { Text("+") }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = { vm.setRateLimitWindowSeconds((rateLimitWindowSeconds - 10).coerceAtLeast(0)) },
+                    modifier = Modifier.testTag("settings_rate_window_minus"),
+                ) { Text("−") }
+                Text(
+                    "Window: ${rateLimitWindowSeconds}s",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f),
+                )
+                Button(
+                    onClick = { vm.setRateLimitWindowSeconds(rateLimitWindowSeconds + 10) },
+                    modifier = Modifier.testTag("settings_rate_window_plus"),
+                ) { Text("+") }
             }
 
             Text("Privacy", style = MaterialTheme.typography.titleSmall)

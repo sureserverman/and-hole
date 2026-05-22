@@ -33,6 +33,8 @@ class AppPreferences(private val context: Context) {
     private val dnssecEnabledKey = booleanPreferencesKey("dns_dnssec_enabled")
     private val pauseUntilEpochMsKey = longPreferencesKey("dns_pause_until_epoch_ms")
     private val privacyLevelKey = stringPreferencesKey("privacy_level")
+    private val rateLimitMaxKey = intPreferencesKey("rate_limit_max")
+    private val rateLimitWindowSecondsKey = intPreferencesKey("rate_limit_window_seconds")
 
     val dnsListenPort: Flow<Int> = context.dataStore.data.map { prefs ->
         prefs[dnsPort] ?: DEFAULT_DNS_PORT
@@ -112,6 +114,15 @@ class AppPreferences(private val context: Context) {
         prefs[privacyLevelKey] ?: DEFAULT_PRIVACY_LEVEL
     }
 
+    /** Pi-hole-style global query cap; 0 disables. */
+    val rateLimitMax: Flow<Int> = context.dataStore.data.map { prefs ->
+        prefs[rateLimitMaxKey] ?: DEFAULT_RATE_LIMIT_MAX
+    }
+
+    val rateLimitWindowSeconds: Flow<Int> = context.dataStore.data.map { prefs ->
+        prefs[rateLimitWindowSecondsKey] ?: DEFAULT_RATE_LIMIT_WINDOW_SECONDS
+    }
+
     suspend fun setDnsListenPort(port: Int) {
         context.dataStore.edit { it[dnsPort] = port }
     }
@@ -176,6 +187,14 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { it[privacyLevelKey] = level }
     }
 
+    suspend fun setRateLimitMax(max: Int) {
+        context.dataStore.edit { it[rateLimitMaxKey] = max.coerceIn(0, 1_000_000) }
+    }
+
+    suspend fun setRateLimitWindowSeconds(seconds: Int) {
+        context.dataStore.edit { it[rateLimitWindowSecondsKey] = seconds.coerceIn(0, 3_600) }
+    }
+
     companion object {
         const val DEFAULT_DNS_PORT: Int = 53_535
         const val DEFAULT_LOG_RETENTION_DAYS: Int = 7
@@ -187,5 +206,8 @@ class AppPreferences(private val context: Context) {
         const val PRIVACY_OFF: String = "OFF"
         const val PRIVACY_HIDE_DOMAINS: String = "HIDE_DOMAINS"
         const val PRIVACY_ANONYMOUS: String = "ANONYMOUS"
+        /** Off by default — single-device app rarely needs this; Pi-hole default 1000. */
+        const val DEFAULT_RATE_LIMIT_MAX: Int = 0
+        const val DEFAULT_RATE_LIMIT_WINDOW_SECONDS: Int = 60
     }
 }

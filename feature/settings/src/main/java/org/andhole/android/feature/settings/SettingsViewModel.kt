@@ -66,6 +66,20 @@ class SettingsViewModel(
             AppPreferences.DEFAULT_PRIVACY_LEVEL,
         )
 
+    val rateLimitMax: StateFlow<Int> =
+        prefs.rateLimitMax.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_RATE_LIMIT_MAX,
+        )
+
+    val rateLimitWindowSeconds: StateFlow<Int> =
+        prefs.rateLimitWindowSeconds.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            AppPreferences.DEFAULT_RATE_LIMIT_WINDOW_SECONDS,
+        )
+
     fun setBindAllInterfaces(enabled: Boolean) {
         viewModelScope.launch { prefs.setDnsBindAllInterfaces(enabled) }
     }
@@ -108,6 +122,14 @@ class SettingsViewModel(
 
     fun setPrivacyLevel(level: String) {
         viewModelScope.launch { prefs.setPrivacyLevel(level) }
+    }
+
+    fun setRateLimitMax(max: Int) {
+        viewModelScope.launch { prefs.setRateLimitMax(max) }
+    }
+
+    fun setRateLimitWindowSeconds(seconds: Int) {
+        viewModelScope.launch { prefs.setRateLimitWindowSeconds(seconds) }
     }
 }
 

@@ -19,6 +19,19 @@ object Migrations {
             }
         }
 
+    val MIGRATION_5_6: Migration =
+        object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Stage 6 transport variety: per-resolver kind + DoH path.
+                db.execSQL(
+                    "ALTER TABLE upstream_resolvers ADD COLUMN kind TEXT NOT NULL DEFAULT 'DOT'",
+                )
+                db.execSQL(
+                    "ALTER TABLE upstream_resolvers ADD COLUMN dohPath TEXT NOT NULL DEFAULT '/dns-query'",
+                )
+            }
+        }
+
     val MIGRATION_4_5: Migration =
         object : Migration(4, 5) {
             override fun migrate(db: SupportSQLiteDatabase) {

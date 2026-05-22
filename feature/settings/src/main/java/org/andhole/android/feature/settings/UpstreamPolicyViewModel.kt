@@ -54,22 +54,36 @@ class UpstreamPolicyViewModel(
         portText: String,
         tlsServerName: String,
         enabled: Boolean,
+        kind: String = "DOT",
+        dohPath: String = "/dns-query",
     ): String? {
         val normalizedLabel = label.trim()
         val normalizedHost = host.trim()
         val normalizedTls = tlsServerName.trim()
+        val normalizedKind = kind.trim().uppercase().ifBlank { "DOT" }
+        if (normalizedKind !in setOf("DOT", "DOH", "UDP")) return "Kind must be DOT / DOH / UDP"
+        val normalizedDohPath = dohPath.trim().ifBlank { "/dns-query" }
         if (normalizedLabel.isEmpty()) return "Label is required"
         if (normalizedHost.isEmpty()) return "Host is required"
         val port = portText.toIntOrNull() ?: return "Port must be a number"
         if (port !in 1..65535) return "Port must be in range 1..65535"
+        // TLS SNI only meaningful for DOT; for DOH/UDP it's ignored downstream but we keep the
+        // stored value so the user doesn't lose it when toggling kinds.
+        val tlsForStorage = if (normalizedKind == "DOT") {
+            normalizedTls.ifBlank { normalizedHost }
+        } else {
+            normalizedTls.ifBlank { null }
+        }
         viewModelScope.launch {
             if (id == null) {
                 repository.addResolver(
                     label = normalizedLabel,
                     host = normalizedHost,
                     port = port,
-                    tlsServerName = normalizedTls.ifBlank { normalizedHost },
+                    tlsServerName = tlsForStorage,
                     enabled = enabled,
+                    kind = normalizedKind,
+                    dohPath = normalizedDohPath,
                 )
             } else {
                 repository.updateResolver(
@@ -77,8 +91,10 @@ class UpstreamPolicyViewModel(
                     label = normalizedLabel,
                     host = normalizedHost,
                     port = port,
-                    tlsServerName = normalizedTls.ifBlank { normalizedHost },
+                    tlsServerName = tlsForStorage,
                     enabled = enabled,
+                    kind = normalizedKind,
+                    dohPath = normalizedDohPath,
                 )
             }
         }

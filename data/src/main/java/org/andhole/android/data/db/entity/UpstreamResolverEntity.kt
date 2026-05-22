@@ -12,4 +12,8 @@ data class UpstreamResolverEntity(
     val tlsServerName: String?,
     val enabled: Boolean,
     val sortOrder: Int,
+    /** Transport kind: "DOT" (default), "DOH", or "UDP". v6 schema bump. */
+    val kind: String = "DOT",
+    /** For DOH only: path under host (default "/dns-query"). Ignored for DOT/UDP. */
+    val dohPath: String = "/dns-query",
 )

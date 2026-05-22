@@ -26,7 +26,7 @@ import org.andhole.android.data.db.entity.UpstreamResolverEntity
         LocalDnsRecordEntity::class,
         UpstreamResolverEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {

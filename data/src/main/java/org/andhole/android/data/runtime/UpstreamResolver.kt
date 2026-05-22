@@ -8,6 +8,8 @@ data class UpstreamResolver(
     val tlsServerName: String?,
     val enabled: Boolean,
     val sortOrder: Int,
+    val kind: String = "DOT",
+    val dohPath: String = "/dns-query",
 ) {
     val tlsNameOrHost: String
         get() = tlsServerName?.takeIf { it.isNotBlank() } ?: host

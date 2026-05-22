@@ -32,6 +32,12 @@ class DnsServerController(
      * query so changes take effect without a controller rebuild. `Long.MAX_VALUE` = indefinite.
      */
     private val pauseUntilSupplier: () -> Long = { 0L },
+    /**
+     * Optional inbound rate cap evaluated on every query. When [QueryRateLimiter.tryAdmit] returns
+     * false, the controller answers REFUSED (RCode 5) without consulting the matcher or the
+     * upstream. Pi-hole default is 1000 queries / 60 s per client (here: global).
+     */
+    private val rateLimiter: QueryRateLimiter? = null,
 ) {
     private val bindLock = Any()
 
@@ -145,6 +151,24 @@ class DnsServerController(
                 fromCache = false,
             )
             return resp
+        }
+
+        if (rateLimiter?.tryAdmit(startedAt) == false) {
+            decisionStr = "rate_limited"
+            val refused = buildRefusedResponse(queryId, q)
+            responseCode = DNS_RCODE_REFUSED
+            emitQueryLogIfNeeded(
+                startedAt,
+                q.qname,
+                q.qtype,
+                decisionStr,
+                matchedRuleId,
+                matchedSourceId,
+                responseCode,
+                refused,
+                fromCache = false,
+            )
+            return refused
         }
 
         val pauseUntil = pauseUntilSupplier()
@@ -341,11 +365,31 @@ class DnsServerController(
         )
     }
 
+    private fun buildRefusedResponse(queryId: Int, question: org.andhole.android.core.dns.codec.DnsQuestion): ByteArray {
+        val qnameWire = DnsCodec.encodeName(question.qname)
+        val total = 12 + qnameWire.size + 4
+        val buf = java.nio.ByteBuffer.allocate(total).order(java.nio.ByteOrder.BIG_ENDIAN)
+        buf.putShort(queryId.toShort())
+        // QR=1, AA=0, RA=1, RCODE=REFUSED(5)
+        val flags = 0x8080 or DNS_RCODE_REFUSED
+        buf.putShort(flags.toShort())
+        buf.putShort(1)
+        buf.putShort(0)
+        buf.putShort(0)
+        buf.putShort(0)
+        buf.put(qnameWire)
+        buf.putShort(question.qtype.toShort())
+        buf.putShort(question.qclass.toShort())
+        return buf.array()
+    }
+
     companion object {
         /**
          * Sentinel attribution values used when the matcher can classify source class but has no DB IDs.
          */
         const val MATCHED_SUBSCRIBED_LIST_SENTINEL: Long = -1L
         const val MATCHED_CUSTOM_RULE_SENTINEL: Long = -2L
+
+        const val DNS_RCODE_REFUSED: Int = 5
     }
 }

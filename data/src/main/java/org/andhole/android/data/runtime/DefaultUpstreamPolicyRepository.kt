@@ -20,6 +20,8 @@ class DefaultUpstreamPolicyRepository(
         port: Int,
         tlsServerName: String?,
         enabled: Boolean,
+        kind: String,
+        dohPath: String,
     ): Long {
         val nextSortOrder = db.upstreamResolverDao().getAllOrdered().maxOfOrNull { it.sortOrder }?.plus(1) ?: 0
         return db.upstreamResolverDao().insert(
@@ -30,6 +32,8 @@ class DefaultUpstreamPolicyRepository(
                 tlsServerName = tlsServerName?.takeIf { it.isNotBlank() },
                 enabled = enabled,
                 sortOrder = nextSortOrder,
+                kind = kind,
+                dohPath = dohPath.ifBlank { "/dns-query" },
             ),
         )
     }
@@ -41,6 +45,8 @@ class DefaultUpstreamPolicyRepository(
         port: Int,
         tlsServerName: String?,
         enabled: Boolean,
+        kind: String,
+        dohPath: String,
     ) {
         val current = db.upstreamResolverDao().getById(id) ?: return
         db.upstreamResolverDao().update(
@@ -50,6 +56,8 @@ class DefaultUpstreamPolicyRepository(
                 port = port,
                 tlsServerName = tlsServerName?.takeIf { it.isNotBlank() },
                 enabled = enabled,
+                kind = kind,
+                dohPath = dohPath.ifBlank { "/dns-query" },
             ),
         )
     }
@@ -101,5 +109,7 @@ private fun UpstreamResolverEntity.toModel(): UpstreamResolver =
         tlsServerName = tlsServerName,
         enabled = enabled,
         sortOrder = sortOrder,
+        kind = kind,
+        dohPath = dohPath,
     )
 

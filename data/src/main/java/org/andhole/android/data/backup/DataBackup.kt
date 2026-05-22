@@ -93,6 +93,8 @@ object DataBackup {
                             put("tlsServerName", u.tlsServerName ?: JSONObject.NULL)
                             put("enabled", u.enabled)
                             put("sortOrder", u.sortOrder)
+                            put("kind", u.kind)
+                            put("dohPath", u.dohPath)
                         },
                     )
                 }
@@ -117,6 +119,8 @@ object DataBackup {
         put("cacheTtlSeconds", prefs.cacheTtlSeconds.first())
         put("dnssecEnabled", prefs.dnssecEnabled.first())
         put("privacyLevel", prefs.privacyLevel.first())
+        put("rateLimitMax", prefs.rateLimitMax.first())
+        put("rateLimitWindowSeconds", prefs.rateLimitWindowSeconds.first())
     }
 
     suspend fun importJson(db: AppDatabase, json: String): Result<Unit> =
@@ -188,6 +192,8 @@ object DataBackup {
                             tlsServerName = if (o.isNull("tlsServerName")) null else o.getString("tlsServerName"),
                             enabled = o.optBoolean("enabled", true),
                             sortOrder = o.optInt("sortOrder", i),
+                            kind = o.optString("kind", "DOT").ifBlank { "DOT" },
+                            dohPath = o.optString("dohPath", "/dns-query").ifBlank { "/dns-query" },
                         ),
                     )
                 }
@@ -210,6 +216,8 @@ object DataBackup {
         if (o.has("cacheTtlSeconds")) prefs.setCacheTtlSeconds(o.getInt("cacheTtlSeconds"))
         if (o.has("dnssecEnabled")) prefs.setDnssecEnabled(o.getBoolean("dnssecEnabled"))
         if (o.has("privacyLevel")) prefs.setPrivacyLevel(o.getString("privacyLevel"))
+        if (o.has("rateLimitMax")) prefs.setRateLimitMax(o.getInt("rateLimitMax"))
+        if (o.has("rateLimitWindowSeconds")) prefs.setRateLimitWindowSeconds(o.getInt("rateLimitWindowSeconds"))
     }
 }
 

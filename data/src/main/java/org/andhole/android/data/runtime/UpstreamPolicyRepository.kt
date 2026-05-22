@@ -13,6 +13,8 @@ interface UpstreamPolicyRepository {
         port: Int,
         tlsServerName: String?,
         enabled: Boolean,
+        kind: String = "DOT",
+        dohPath: String = "/dns-query",
     ): Long
 
     suspend fun updateResolver(
@@ -22,6 +24,8 @@ interface UpstreamPolicyRepository {
         port: Int,
         tlsServerName: String?,
         enabled: Boolean,
+        kind: String = "DOT",
+        dohPath: String = "/dns-query",
     )
 
     suspend fun deleteResolver(id: Long)

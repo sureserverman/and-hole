@@ -40,7 +40,7 @@ import org.andhole.android.data.runtime.DnsForegroundRuntimeState
 import org.andhole.android.data.runtime.DnsUpstreamStatus
 import org.andhole.android.data.runtime.UpstreamResolver
 import org.andhole.android.data.runtime.UpstreamResolverDefaults
-import org.andhole.android.resolver.DotDnsUpstream
+import org.andhole.android.resolver.MultiUpstreamFanout
 
 class DnsForegroundService : Service() {
 
@@ -68,7 +68,7 @@ class DnsForegroundService : Service() {
         AppPreferences.DEFAULT_PRIVACY_LEVEL,
     )
 
-    private lateinit var dnsUpstream: DotDnsUpstream
+    private lateinit var dnsUpstream: MultiUpstreamFanout
 
     private val _state = MutableStateFlow<ServiceState>(ServiceState.Idle)
     val state: StateFlow<ServiceState> = _state.asStateFlow()
@@ -105,6 +105,8 @@ class DnsForegroundService : Service() {
                         tlsServerName = it.tlsServerName,
                         enabled = it.enabled,
                         sortOrder = it.sortOrder,
+                        kind = it.kind,
+                        dohPath = it.dohPath,
                     )
                 }
             }
@@ -155,6 +157,8 @@ class DnsForegroundService : Service() {
                 prefs.blockingIpv6,
                 prefs.cacheMaxEntries,
                 prefs.cacheTtlSeconds,
+                prefs.rateLimitMax,
+                prefs.rateLimitWindowSeconds,
             ) { values: Array<Any?> ->
                 val latest = values[0] as CompiledSnapshotEntity?
                 @Suppress("UNCHECKED_CAST")
@@ -188,6 +192,8 @@ class DnsForegroundService : Service() {
                     blockingIpv6Literal = values[8] as String,
                     cacheMaxEntries = values[9] as Int,
                     cacheTtlSeconds = values[10] as Int,
+                    rateLimitMax = values[11] as Int,
+                    rateLimitWindowSeconds = values[12] as Int,
                 )
             }
                 .map { inputs ->
@@ -204,6 +210,8 @@ class DnsForegroundService : Service() {
                             inputs.blockingIpv6Literal,
                             inputs.cacheMaxEntries,
                             inputs.cacheTtlSeconds,
+                            inputs.rateLimitMax,
+                            inputs.rateLimitWindowSeconds,
                         )
                 }
                 .distinctUntilChanged { a, b -> a.second == b.second }
@@ -247,6 +255,14 @@ class DnsForegroundService : Service() {
                         .parseIpv6(inputs.blockingIpv6Literal)
                     val cacheMax = inputs.cacheMaxEntries.coerceAtLeast(0)
                     val cacheTtlMs = inputs.cacheTtlSeconds.coerceAtLeast(0).toLong() * 1000L
+                    val rateLimiter = if (inputs.rateLimitMax > 0 && inputs.rateLimitWindowSeconds > 0) {
+                        org.andhole.android.core.dns.server.QueryRateLimiter(
+                            maxPerWindow = inputs.rateLimitMax,
+                            windowMs = inputs.rateLimitWindowSeconds.toLong() * 1000L,
+                        )
+                    } else {
+                        null
+                    }
                     val controller =
                         DnsServerController(
                             serviceScope,
@@ -261,6 +277,7 @@ class DnsForegroundService : Service() {
                             cacheMaxEntries = cacheMax,
                             cacheTtlMs = cacheTtlMs,
                             pauseUntilSupplier = { pauseUntilEpochMs.get() },
+                            rateLimiter = rateLimiter,
                         )
                     dns = controller
                     try {
@@ -305,9 +322,8 @@ class DnsForegroundService : Service() {
     private fun maybePrewarmUpstream() {
         if (upstreamWarmupLaunched) return
         upstreamWarmupLaunched = true
-        serviceScope.launch(Dispatchers.IO) {
-            dnsUpstream.prewarm()
-        }
+        // No prewarm hook on MultiUpstreamFanout — DoT connection-pool warms on first query;
+        // DoH/UDP do not benefit from prewarm.
     }
 
     private fun rebuildUpstreamPolicy(resolvers: List<UpstreamResolver>) {
@@ -317,7 +333,7 @@ class DnsForegroundService : Service() {
         upstreamWarmupLaunched = false
         DnsUpstreamStatus.clear()
         dnsUpstream =
-            DotDnsUpstream(
+            MultiUpstreamFanout(
                 resolvers = resolvers,
                 directDialer = { DirectTcpStreamDialer() },
             )
@@ -399,6 +415,8 @@ private data class DnsInputs(
     val blockingIpv6Literal: String,
     val cacheMaxEntries: Int,
     val cacheTtlSeconds: Int,
+    val rateLimitMax: Int,
+    val rateLimitWindowSeconds: Int,
 )
 
 private data class MatcherReloadKey(
@@ -414,6 +432,8 @@ private data class MatcherReloadKey(
     val blockingIpv6: String,
     val cacheMaxEntries: Int,
     val cacheTtlSeconds: Int,
+    val rateLimitMaxKey: Int,
+    val rateLimitWindowSecondsKey: Int,
 )
 
 private fun matcherReloadKey(
@@ -428,6 +448,8 @@ private fun matcherReloadKey(
     blockingIpv6: String,
     cacheMaxEntries: Int,
     cacheTtlSeconds: Int,
+    rateLimitMax: Int,
+    rateLimitWindowSeconds: Int,
 ): MatcherReloadKey =
     MatcherReloadKey(
         snapshotId = latest?.id ?: -1L,
@@ -441,11 +463,13 @@ private fun matcherReloadKey(
         bindAllInterfaces = bindAllInterfaces,
         upstreamSig =
             upstreamResolvers.joinToString(" ") {
-                "${it.id}|${it.enabled}|${it.sortOrder}|${it.host}|${it.port}|${it.tlsServerName.orEmpty()}"
+                "${it.id}|${it.enabled}|${it.sortOrder}|${it.host}|${it.port}|${it.tlsServerName.orEmpty()}|${it.kind}|${it.dohPath}"
             },
         blockingMode = blockingMode,
         blockingIpv4 = blockingIpv4,
         blockingIpv6 = blockingIpv6,
         cacheMaxEntries = cacheMaxEntries,
         cacheTtlSeconds = cacheTtlSeconds,
+        rateLimitMaxKey = rateLimitMax,
+        rateLimitWindowSecondsKey = rateLimitWindowSeconds,
     )
