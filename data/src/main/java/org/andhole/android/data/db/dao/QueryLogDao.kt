@@ -50,6 +50,26 @@ interface QueryLogDao {
     @Query("SELECT * FROM query_log ORDER BY timestamp DESC LIMIT :limit")
     suspend fun listRecent(limit: Int): List<QueryLogEntity>
 
+    /**
+     * Filtered fetch for [LogsViewModel.export]: optional substring match on qname (empty string =
+     * match-all) and optional decision filter (empty string = any decision). Mirrors the UI filter
+     * chip semantics so what the user sees is what they export.
+     */
+    @Query(
+        """
+        SELECT * FROM query_log
+        WHERE (:needle = '' OR qname LIKE '%' || :needle || '%')
+          AND (:decision = '' OR decision = :decision)
+        ORDER BY timestamp DESC
+        LIMIT :limit
+        """,
+    )
+    suspend fun listFiltered(
+        needle: String,
+        decision: String,
+        limit: Int,
+    ): List<QueryLogEntity>
+
     @Query(
         """
         SELECT qname, COUNT(*) AS hits

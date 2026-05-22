@@ -79,8 +79,24 @@ class LogsViewModel(
         _decisionFilter.value = filter
     }
 
+    /**
+     * Export the rows currently visible under the UI's search + decision filters. Mirrors
+     * Pi-hole's "export filtered query log" affordance; passing no filters returns the full
+     * recent set up to [limit].
+     */
     fun export(format: LogsExportFormat, limit: Int = 5_000) = viewModelScope.launch {
-        val rows = appDb.queryLogDao().listRecent(limit)
+        val needle = _searchQuery.value.trim()
+        val decisionStr = when (_decisionFilter.value) {
+            LogDecisionFilter.ALL -> ""
+            LogDecisionFilter.BLOCKED -> "blocked"
+            LogDecisionFilter.ALLOWED -> "allowed"
+            LogDecisionFilter.PASS -> "pass"
+        }
+        val rows = if (needle.isEmpty() && decisionStr.isEmpty()) {
+            appDb.queryLogDao().listRecent(limit)
+        } else {
+            appDb.queryLogDao().listFiltered(needle = needle, decision = decisionStr, limit = limit)
+        }
         if (rows.isEmpty()) {
             _events.tryEmit(LogsUiEvent.ToastMessage("No logs to export yet"))
             return@launch
@@ -101,6 +117,7 @@ class LogsViewModel(
             rawValue = qname,
             comment = "from log (allow)",
         )
+        _events.tryEmit(LogsUiEvent.ToastMessage("Allowed: $qname"))
     }
 
     fun addExactDenyFromAllowed(qname: String) = viewModelScope.launch {
@@ -110,6 +127,7 @@ class LogsViewModel(
             rawValue = qname,
             comment = "from log (block)",
         )
+        _events.tryEmit(LogsUiEvent.ToastMessage("Blocked: $qname"))
     }
 
     companion object {
