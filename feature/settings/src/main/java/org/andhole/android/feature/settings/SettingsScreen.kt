@@ -124,8 +124,8 @@ fun SettingsScreen(
         containerColor = AhTheme.colors.bg,
         topBar = {
             AhAppBar(
-                title = "Settings",
-                sub = "preferences · upstream · privacy",
+                title = stringResource(R.string.settings_title),
+                sub = stringResource(R.string.settings_subtitle),
                 modifier = Modifier.testTag("settings_top_bar_title"),
             )
         },
@@ -139,10 +139,10 @@ fun SettingsScreen(
                 .padding(SettingsContentPadding),
             verticalArrangement = Arrangement.spacedBy(SettingsSectionGap),
         ) {
-            Text("DNS listener", style = MaterialTheme.typography.titleSmall)
+            val enabledDescription = stringResource(R.string.settings_enabled)
+            Text(stringResource(R.string.settings_dns_listener), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Start the foreground service to listen on 127.0.0.1 (see Home for port). " +
-                    "Use Stop when you no longer need loopback DNS.",
+                stringResource(R.string.settings_dns_listener_body),
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(stringResource(R.string.settings_oem_battery_title), style = MaterialTheme.typography.labelLarge)
@@ -159,30 +159,37 @@ fun SettingsScreen(
                         onClick = dnsActions.startListener,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Start DNS listener")
+                        Text(stringResource(R.string.settings_start_listener))
                     }
                     Button(
                         onClick = dnsActions.stopListener,
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text("Stop DNS listener")
+                        Text(stringResource(R.string.settings_stop_listener))
                     }
                 }
             } else {
                 Text(
-                    "DNS controls are unavailable in this build context.",
+                    stringResource(R.string.settings_dns_controls_unavailable),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
 
-            Text("Upstream resolvers (DoT)", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_upstream_resolvers), style = MaterialTheme.typography.titleSmall)
             if (upstreamState.resolvers.isEmpty()) {
-                Text("No resolvers configured.", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.settings_no_resolvers), style = MaterialTheme.typography.bodySmall)
             } else {
                 upstreamState.resolvers.forEachIndexed { index, resolver ->
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            "${index + 1}. ${resolver.label} — ${resolver.kind} · ${resolver.host}:${resolver.port}",
+                            stringResource(
+                                R.string.settings_resolver_summary,
+                                index + 1,
+                                resolver.label,
+                                resolver.kind,
+                                resolver.host,
+                                resolver.port,
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                         )
                         Row(
@@ -200,14 +207,14 @@ fun SettingsScreen(
                                 draftKind = resolver.kind
                                 draftDohPath = resolver.dohPath
                                 resolverError = null
-                            }) { Text("Edit") }
+                            }) { Text(stringResource(R.string.settings_edit)) }
                             OutlinedIconButton(
                                 onClick = { upstreamVm.moveUp(resolver.id) },
                                 modifier = Modifier.testTag("settings_resolver_move_up_${resolver.id}"),
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.KeyboardArrowUp,
-                                    contentDescription = "Move up",
+                                    contentDescription = stringResource(R.string.settings_move_up),
                                 )
                             }
                             OutlinedIconButton(
@@ -216,10 +223,10 @@ fun SettingsScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.KeyboardArrowDown,
-                                    contentDescription = "Move down",
+                                    contentDescription = stringResource(R.string.settings_move_down),
                                 )
                             }
-                            OutlinedButton(onClick = { upstreamVm.delete(resolver.id) }) { Text("Delete") }
+                            OutlinedButton(onClick = { upstreamVm.delete(resolver.id) }) { Text(stringResource(R.string.settings_delete)) }
                             Spacer(modifier = Modifier.weight(1f))
                             Switch(
                                 checked = resolver.enabled,
@@ -227,14 +234,14 @@ fun SettingsScreen(
                                 modifier =
                                     Modifier
                                         .testTag("settings_resolver_enabled_${resolver.id}")
-                                        .semantics { contentDescription = "Enabled" },
+                                        .semantics { contentDescription = enabledDescription },
                             )
                         }
                     }
                 }
             }
-            Text(if (draftId == null) "Add resolver" else "Edit resolver", style = MaterialTheme.typography.labelLarge)
-            Text("Transport kind", style = MaterialTheme.typography.bodySmall)
+            Text(if (draftId == null) stringResource(R.string.settings_add_resolver) else stringResource(R.string.settings_edit_resolver), style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.settings_transport_kind), style = MaterialTheme.typography.bodySmall)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -262,13 +269,13 @@ fun SettingsScreen(
                             .weight(1f)
                             .testTag("settings_resolver_kind_$kind"),
                     ) {
-                        Text(text = if (draftKind == kind) "● $kind" else kind, style = MaterialTheme.typography.bodySmall)
+                        Text(text = if (draftKind == kind) stringResource(R.string.settings_kind_active, kind) else kind, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
             if (draftKind == "UDP") {
                 Text(
-                    "⚠ Plain UDP DNS is unencrypted. Use only on a trusted network.",
+                    stringResource(R.string.settings_udp_warning),
                     style = MaterialTheme.typography.bodySmall,
                     color = AhTheme.colors.danger,
                 )
@@ -276,21 +283,21 @@ fun SettingsScreen(
             OutlinedTextField(
                 value = draftLabel,
                 onValueChange = { draftLabel = it },
-                label = { Text("Label") },
+                label = { Text(stringResource(R.string.settings_label)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
             OutlinedTextField(
                 value = draftHost,
                 onValueChange = { draftHost = it },
-                label = { Text("Host") },
+                label = { Text(stringResource(R.string.settings_host)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
             OutlinedTextField(
                 value = draftPort,
                 onValueChange = { draftPort = it },
-                label = { Text("Port") },
+                label = { Text(stringResource(R.string.settings_port)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
@@ -298,7 +305,7 @@ fun SettingsScreen(
                 OutlinedTextField(
                     value = draftTlsName,
                     onValueChange = { draftTlsName = it },
-                    label = { Text("TLS server name (optional)") },
+                    label = { Text(stringResource(R.string.settings_tls_server_name)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
@@ -307,7 +314,7 @@ fun SettingsScreen(
                 OutlinedTextField(
                     value = draftDohPath,
                     onValueChange = { draftDohPath = it },
-                    label = { Text("DoH path") },
+                    label = { Text(stringResource(R.string.settings_doh_path)) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("settings_resolver_doh_path"),
@@ -341,7 +348,7 @@ fun SettingsScreen(
                         draftTlsName = ""
                         draftEnabled = true
                     }
-                }) { Text(if (draftId == null) "Add resolver" else "Save resolver") }
+                }) { Text(if (draftId == null) stringResource(R.string.settings_add_resolver) else stringResource(R.string.settings_save_resolver)) }
                 OutlinedButton(onClick = {
                     draftId = null
                     draftLabel = ""
@@ -350,7 +357,7 @@ fun SettingsScreen(
                     draftTlsName = ""
                     draftEnabled = true
                     resolverError = null
-                }) { Text("Reset") }
+                }) { Text(stringResource(R.string.settings_reset)) }
                 Spacer(modifier = Modifier.weight(1f))
                 Switch(
                     checked = draftEnabled,
@@ -358,7 +365,7 @@ fun SettingsScreen(
                     modifier =
                         Modifier
                             .testTag("settings_draft_resolver_enabled")
-                            .semantics { contentDescription = "Enabled" },
+                            .semantics { contentDescription = enabledDescription },
                 )
             }
             resolverError?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
@@ -380,20 +387,19 @@ fun SettingsScreen(
                 )
             }
 
-            Text("DNS engine", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_dns_engine), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Pi-hole-aligned engine settings — blocking response shape, in-memory cache, " +
-                    "and DNSSEC opt-in. Changes apply on the next listener rebuild (within ~2 s).",
+                stringResource(R.string.settings_dns_engine_body),
                 style = MaterialTheme.typography.bodySmall,
             )
 
-            Text("Blocking response mode", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.settings_blocking_response_mode), style = MaterialTheme.typography.bodyMedium)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 listOf(
-                    "NULL" to "NOERROR · 0.0.0.0 / :: (default)",
-                    "NXDOMAIN" to "NXDOMAIN · no answer",
-                    "NODATA" to "NOERROR · no answer",
-                    "IP" to "NOERROR · configured A / AAAA literal",
+                    "NULL" to R.string.settings_blocking_mode_null_body,
+                    "NXDOMAIN" to R.string.settings_blocking_mode_nxdomain_body,
+                    "NODATA" to R.string.settings_blocking_mode_nodata_body,
+                    "IP" to R.string.settings_blocking_mode_ip_body,
                 ).forEach { (mode, body) ->
                     Row(
                         modifier =
@@ -409,7 +415,7 @@ fun SettingsScreen(
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(mode, style = MaterialTheme.typography.bodySmall)
-                            Text(body, style = MaterialTheme.typography.bodySmall, color = AhTheme.colors.textMute)
+                            Text(stringResource(body), style = MaterialTheme.typography.bodySmall, color = AhTheme.colors.textMute)
                         }
                     }
                 }
@@ -418,7 +424,7 @@ fun SettingsScreen(
                 OutlinedTextField(
                     value = blockingIpv4,
                     onValueChange = vm::setBlockingIpv4,
-                    label = { Text("IPv4 literal (e.g. 10.0.0.1)") },
+                    label = { Text(stringResource(R.string.settings_blocking_ipv4_label)) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("settings_blocking_ipv4"),
@@ -426,14 +432,14 @@ fun SettingsScreen(
                 OutlinedTextField(
                     value = blockingIpv6,
                     onValueChange = vm::setBlockingIpv6,
-                    label = { Text("IPv6 literal (e.g. fd00::1)") },
+                    label = { Text(stringResource(R.string.settings_blocking_ipv6_label)) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("settings_blocking_ipv6"),
                 )
             }
 
-            Text("DNS cache", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.settings_dns_cache), style = MaterialTheme.typography.bodyMedium)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -444,7 +450,7 @@ fun SettingsScreen(
                     modifier = Modifier.testTag("settings_cache_size_minus"),
                 ) { Text("−") }
                 Text(
-                    "Max entries: $cacheMaxEntries (0 = disabled)",
+                    stringResource(R.string.settings_cache_max_entries, cacheMaxEntries),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -463,7 +469,7 @@ fun SettingsScreen(
                     modifier = Modifier.testTag("settings_cache_ttl_minus"),
                 ) { Text("−") }
                 Text(
-                    "TTL ceiling: ${cacheTtlSeconds}s (0 = pass-through)",
+                    stringResource(R.string.settings_cache_ttl_ceiling, cacheTtlSeconds),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -479,11 +485,9 @@ fun SettingsScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("DNSSEC", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.settings_dnssec), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "Request DNSSEC-validated answers from upstream resolvers. Best-effort: " +
-                            "the on-device engine forwards the AD/DO bits but does not re-validate. " +
-                            "Trust depends on the upstream.",
+                        stringResource(R.string.settings_dnssec_body),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -494,10 +498,9 @@ fun SettingsScreen(
                 )
             }
 
-            Text("Rate limit", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_rate_limit), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Pi-hole-style global query cap; the controller answers REFUSED above the cap. " +
-                    "0 disables. Pi-hole default is 1000 queries per 60 s.",
+                stringResource(R.string.settings_rate_limit_body),
                 style = MaterialTheme.typography.bodySmall,
             )
             Row(
@@ -510,7 +513,7 @@ fun SettingsScreen(
                     modifier = Modifier.testTag("settings_rate_max_minus"),
                 ) { Text("−") }
                 Text(
-                    "Max: $rateLimitMax queries (0 = disabled)",
+                    stringResource(R.string.settings_rate_max, rateLimitMax),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -529,7 +532,7 @@ fun SettingsScreen(
                     modifier = Modifier.testTag("settings_rate_window_minus"),
                 ) { Text("−") }
                 Text(
-                    "Window: ${rateLimitWindowSeconds}s",
+                    stringResource(R.string.settings_rate_window, rateLimitWindowSeconds),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -539,18 +542,16 @@ fun SettingsScreen(
                 ) { Text("+") }
             }
 
-            Text("Privacy", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_privacy), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Control what the query log records. Pi-hole-aligned levels: OFF records " +
-                    "everything; HIDE_DOMAINS records every query but masks the qname as ***; " +
-                    "ANONYMOUS records nothing. Dashboard top-N also respects the level.",
+                stringResource(R.string.settings_privacy_body),
                 style = MaterialTheme.typography.bodySmall,
             )
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 listOf(
-                    "OFF" to "Record everything (default)",
-                    "HIDE_DOMAINS" to "Mask qname; counts and timing still recorded",
-                    "ANONYMOUS" to "Do not record any queries",
+                    "OFF" to R.string.settings_privacy_off_body,
+                    "HIDE_DOMAINS" to R.string.settings_privacy_hide_domains_body,
+                    "ANONYMOUS" to R.string.settings_privacy_anonymous_body,
                 ).forEach { (level, body) ->
                     Row(
                         modifier = Modifier
@@ -565,19 +566,19 @@ fun SettingsScreen(
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(level, style = MaterialTheme.typography.bodySmall)
-                            Text(body, style = MaterialTheme.typography.bodySmall, color = AhTheme.colors.textMute)
+                            Text(stringResource(body), style = MaterialTheme.typography.bodySmall, color = AhTheme.colors.textMute)
                         }
                     }
                 }
             }
 
-            Text("Theme", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleSmall)
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 listOf(
-                    "AUTO" to "Follow system",
-                    "LIGHT" to "Light",
-                    "DARK" to "Dark",
-                    "HIGH_CONTRAST" to "High contrast",
+                    "AUTO" to R.string.settings_theme_auto,
+                    "LIGHT" to R.string.settings_theme_light,
+                    "DARK" to R.string.settings_theme_dark,
+                    "HIGH_CONTRAST" to R.string.settings_theme_high_contrast,
                 ).forEach { (mode, body) ->
                     Row(
                         modifier = Modifier
@@ -590,12 +591,12 @@ fun SettingsScreen(
                             checked = themeMode == mode,
                             onCheckedChange = { if (it) vm.setThemeMode(mode) },
                         )
-                        Text(body, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                        Text(stringResource(body), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                     }
                 }
             }
 
-            Text("App lock", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_app_lock), style = MaterialTheme.typography.titleSmall)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top,
@@ -603,12 +604,11 @@ fun SettingsScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        "Require unlock to open app",
+                        stringResource(R.string.settings_app_lock_title),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     Text(
-                        "Prompts for biometric (or device PIN/pattern) before showing any " +
-                            "screen. Single-device analog of Pi-hole's web admin password.",
+                        stringResource(R.string.settings_app_lock_body),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -619,14 +619,14 @@ fun SettingsScreen(
                 )
             }
 
-            Text("Boot", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_boot), style = MaterialTheme.typography.titleSmall)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    "Start DNS listener automatically after device boot",
+                    stringResource(R.string.settings_boot_body),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f),
                 )
@@ -636,9 +636,9 @@ fun SettingsScreen(
                 )
             }
 
-            Text("Query log retention", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_query_log_retention), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Control how long query logs are kept on-device. Lower values reduce storage usage.",
+                stringResource(R.string.settings_query_log_retention_body),
                 style = MaterialTheme.typography.bodySmall,
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -652,7 +652,7 @@ fun SettingsScreen(
                         modifier = Modifier.testTag("settings_retention_days_minus"),
                     ) { Text("−") }
                     Text(
-                        "Keep days: $retentionDays (0 = forever)",
+                        stringResource(R.string.settings_keep_days, retentionDays),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f),
                     )
@@ -672,7 +672,7 @@ fun SettingsScreen(
                         modifier = Modifier.testTag("settings_log_max_rows_minus"),
                     ) { Text("−") }
                     Text(
-                        "Max rows: $maxRows (0 = unlimited)",
+                        stringResource(R.string.settings_max_rows, maxRows),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f),
                     )
@@ -683,17 +683,16 @@ fun SettingsScreen(
                 }
             }
 
-            Text("Diagnostics", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.settings_diagnostics), style = MaterialTheme.typography.titleSmall)
             Text(
-                "Live tail of the foreground DNS service and refresh engine. Cleared on app " +
-                    "restart. ${diagnosticEvents.size} event(s).",
+                stringResource(R.string.settings_diagnostics_body, diagnosticEvents.size),
                 style = MaterialTheme.typography.bodySmall,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { DiagnosticLog.clear() },
                     modifier = Modifier.testTag("settings_diagnostics_clear"),
-                ) { Text("Clear tail") }
+                ) { Text(stringResource(R.string.settings_clear_tail)) }
             }
             val timeFormat = remember { SimpleDateFormat("HH:mm:ss", Locale.US) }
             Column(
@@ -715,7 +714,7 @@ fun SettingsScreen(
                 }
                 if (diagnosticEvents.isEmpty()) {
                     Text(
-                        "No events yet — the DNS service and refresh engine will emit here as they run.",
+                        stringResource(R.string.settings_diagnostics_empty),
                         style = MaterialTheme.typography.bodySmall,
                         color = AhTheme.colors.textDim,
                     )

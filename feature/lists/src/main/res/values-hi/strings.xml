@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">सूचियाँ</string>
+    <string name="lists_enabled">सक्षम</string>
+    <string name="lists_add_source">सूची URL जोड़ें</string>
+    <string name="lists_refresh_now">सूचियाँ रीफ्रेश करें</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">जोड़ें</string>
+    <string name="lists_cancel">रद्द करें</string>
+    <string name="lists_save">सहेजें</string>
+    <string name="lists_delete">हटाएँ</string>
+    <string name="lists_empty">अभी कोई adlist स्रोत नहीं। ब्लॉकलिस्ट डाउनलोड करने के लिए एक URL जोड़ें।</string>
+    <string name="lists_invalid_url">एक http(s) URL दर्ज करें</string>
+    <string name="lists_last_ok">अंतिम सफल</string>
+    <string name="lists_needs_update">अपडेट आवश्यक</string>
+    <string name="lists_needs_update_detail_never">अभी तक सफलतापूर्वक लाया नहीं गया</string>
+    <string name="lists_needs_update_detail_stale">अंतिम सफल रीफ्रेश 7 दिन से अधिक पहले था</string>
+    <string name="lists_needs_update_detail_error">अंतिम रीफ्रेश विफल रहा; नीचे त्रुटि देखें</string>
+    <string name="lists_last_error_label">त्रुटि</string>
+    <string name="lists_last_result">परिणाम</string>
+    <string name="lists_refreshing">रीफ्रेश हो रहा है…</string>
+    <string name="lists_empty_hint">कस्टम सूची URL जोड़ने के लिए ऊपर + टैप करें, या बंडल डिफ़ॉल्ट (StevenBlack + क्यूरेटेड कैटलॉग) पुनर्स्थापित करें।</string>
+    <string name="lists_restore_defaults">डिफ़ॉल्ट कैटलॉग पुनर्स्थापित करें</string>
+    <string name="lists_composition">संरचना</string>
+    <string name="lists_active_count">%1$d सक्रिय</string>
+    <string name="lists_category_ads">विज्ञापन</string>
+    <string name="lists_category_trackers">ट्रैकर</string>
+    <string name="lists_category_malware">मालवेयर</string>
+    <string name="lists_status_off">बंद</string>
+    <string name="lists_status_failed">विफल</string>
+    <string name="lists_status_stale">पुराना</string>
+    <string name="lists_status_new">नई</string>
+    <string name="lists_status_healthy">स्वस्थ</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

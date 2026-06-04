@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -72,12 +73,12 @@ fun PauseBlockingCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Pause blocking",
+                    text = stringResource(R.string.home_pause_blocking),
                     style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                     color = AhTheme.colors.text,
                 )
                 Pill(
-                    text = if (paused) "Paused" else "Active",
+                    text = if (paused) stringResource(R.string.home_pause_paused) else stringResource(R.string.home_pause_active),
                     variant = if (paused) PillVariant.Solid else PillVariant.Mute,
                 )
             }
@@ -85,16 +86,16 @@ fun PauseBlockingCard(
             if (paused) {
                 Text(
                     text = if (pauseUntilEpochMs == INDEFINITE) {
-                        "Indefinitely — until you resume"
+                        stringResource(R.string.home_pause_indefinite_detail)
                     } else {
-                        "Resumes in ${formatCountdown(pauseUntilEpochMs - now)}"
+                        stringResource(R.string.home_pause_resumes_in, formatCountdown(pauseUntilEpochMs - now))
                     },
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textMute,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PausePill(
-                        label = "Resume now",
+                        label = stringResource(R.string.home_pause_resume_now),
                         primary = true,
                         onClick = onResume,
                         modifier = Modifier.testTag("home_pause_resume"),
@@ -102,7 +103,7 @@ fun PauseBlockingCard(
                 }
             } else {
                 Text(
-                    text = "Forward every query as-if no rule matched, for a short window.",
+                    text = stringResource(R.string.home_pause_description),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textMute,
                 )

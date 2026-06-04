@@ -90,15 +90,15 @@ fun LogsScreen(
         containerColor = AhTheme.colors.bg,
         topBar = {
             AhAppBar(
-                title = "Logs",
-                sub = "streaming · $totalToday seen",
+                title = stringResource(R.string.logs_title),
+                sub = stringResource(R.string.logs_subtitle_streaming, totalToday),
                 modifier = Modifier.testTag("logs_top_bar_title"),
                 right = {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        IconChip(icon = AhIcons.Export, label = "Export", testTag = "logs_export") {
+                        IconChip(icon = AhIcons.Export, label = stringResource(R.string.logs_export), testTag = "logs_export") {
                             showExportDialog = true
                         }
-                        IconChip(icon = AhIcons.Trash, label = "Clear", testTag = "logs_clear") {
+                        IconChip(icon = AhIcons.Trash, label = stringResource(R.string.logs_clear), testTag = "logs_clear") {
                             showClearConfirm = true
                         }
                     }
@@ -115,7 +115,7 @@ fun LogsScreen(
             ) {
                 PulseDot(color = AhTheme.colors.accent)
                 Text(
-                    text = "Tailing live stream",
+                    text = stringResource(R.string.logs_tailing),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -172,8 +172,8 @@ fun LogsScreen(
     if (showExportDialog) {
         AlertDialog(
             onDismissRequest = { showExportDialog = false },
-            title = { Text("Export logs") },
-            text = { Text("Choose a format to share.") },
+            title = { Text(stringResource(R.string.logs_export_dialog_title)) },
+            text = { Text(stringResource(R.string.logs_export_dialog_body)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -202,8 +202,8 @@ fun LogsScreen(
     if (showClearConfirm) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
-            title = { Text("Clear logs?") },
-            text = { Text("This will delete all saved query log entries on this device.") },
+            title = { Text(stringResource(R.string.logs_clear_dialog_title)) },
+            text = { Text(stringResource(R.string.logs_clear_dialog_body)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -212,7 +212,7 @@ fun LogsScreen(
                     },
                     modifier = Modifier.testTag("logs_clear_confirm"),
                 ) {
-                    Text("Clear")
+                    Text(stringResource(R.string.logs_clear_confirm))
                 }
             },
             dismissButton = {
@@ -220,7 +220,7 @@ fun LogsScreen(
                     onClick = { showClearConfirm = false },
                     modifier = Modifier.testTag("logs_clear_cancel"),
                 ) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.logs_cancel))
                 }
             },
         )
@@ -293,10 +293,10 @@ private fun StreamHeader(modifier: Modifier = Modifier) {
             .padding(top = 6.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = "Time", style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.width(58.dp))
-        Text(text = "Domain / source", style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.weight(1f))
-        Text(text = "Type", style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.width(40.dp))
-        Text(text = "Res", style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.width(50.dp))
+        Text(text = stringResource(R.string.logs_header_time), style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.width(58.dp))
+        Text(text = stringResource(R.string.logs_header_domain), style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.weight(1f))
+        Text(text = stringResource(R.string.logs_header_type), style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.width(40.dp))
+        Text(text = stringResource(R.string.logs_header_result), style = AhTheme.text.monoCaption, color = c.textDim, modifier = Modifier.width(50.dp))
     }
     Box(
         modifier = modifier

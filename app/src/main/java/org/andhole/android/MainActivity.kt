@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.andhole.android.core.designsystem.theme.AhThemeMode
@@ -57,7 +58,7 @@ class MainActivity : FragmentActivity() {
                     if (unlocked.value) {
                         AppNavHost()
                     } else {
-                        Text(text = "Unlock required.", modifier = Modifier.fillMaxSize())
+                        Text(text = stringResource(R.string.unlock_required), modifier = Modifier.fillMaxSize())
                     }
                 }
             }

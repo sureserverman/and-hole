@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_block_copy">复制</string>
+    <string name="status_orb_protected">已保护</string>
+    <string name="status_orb_idle">空闲</string>
+</resources>

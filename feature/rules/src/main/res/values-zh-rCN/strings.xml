@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_screen_title">规则</string>
+    <string name="rules_add">添加</string>
+    <string name="rules_empty">暂无自定义规则。点击"添加"，或从"日志"标签页中放行或拦截域名。</string>
+    <string name="rules_add_rule_title">添加规则</string>
+    <string name="rules_domain_hint">域名或正则表达式</string>
+    <string name="rules_exact">精确匹配</string>
+    <string name="rules_regex">正则表达式</string>
+    <string name="rules_section_custom">自定义规则</string>
+    <string name="rules_no_custom_rules">暂无自定义匹配规则。下方本地 DNS 仍然适用。</string>
+    <string name="rules_section_local">本地 DNS（A / AAAA）</string>
+    <string name="rules_local_help">在拦截列表和上游之前的静态答案。请使用主机名或 FQDN。</string>
+    <string name="rules_local_empty">暂无静态记录。</string>
+    <string name="rules_add_local_record">添加本地记录</string>
+    <string name="rules_add_local_title">添加本地记录</string>
+    <string name="rules_local_name_hint">名称（例如：router.lan）</string>
+    <string name="rules_local_value_hint">IPv4 或 IPv6 地址</string>
+    <string name="rules_local_ttl_hint">TTL（秒）</string>
+    <string name="rules_allow">放行</string>
+    <string name="rules_block">拦截</string>
+    <string name="rules_save">保存</string>
+    <string name="rules_cancel">取消</string>
+    <string name="rules_delete">删除</string>
+    <string name="rules_enabled">已启用</string>
+    <string name="rules_disabled">已禁用</string>
+    <string name="rules_wildcard_helper">通配符辅助</string>
+    <string name="rules_wildcard_on_hint">将您的输入包装为匹配顶级域名及任意子域名</string>
+    <string name="rules_wildcard_off_hint">原始正则表达式——必须匹配以 \'.\' 结尾的规范化 FQDN</string>
+    <string name="rules_wildcard_preview">将保存为：%1$s</string>
+    <string name="rules_bulk_add">批量添加</string>
+    <string name="rules_tab_local">本地 DNS</string>
+    <string name="rules_add_local_chip">+ 本地 DNS</string>
+    <string name="rules_add_allow_chip">+ 放行</string>
+    <string name="rules_add_deny_chip">+ 拒绝</string>
+    <string name="rules_deny">拒绝</string>
+    <string name="rules_rule_subtitle">%1$s · %2$s</string>
+    <string name="rules_rule_subtitle_comment"> · %1$s</string>
+    <string name="rules_local_value_ttl">%1$s · ttl=%2$d</string>
+</resources>

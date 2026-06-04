@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_block_copy">コピー</string>
+    <string name="status_orb_protected">保護中</string>
+    <string name="status_orb_idle">アイドル</string>
+</resources>

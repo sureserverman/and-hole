@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">列表</string>
+    <string name="lists_enabled">已启用</string>
+    <string name="lists_add_source">添加列表 URL</string>
+    <string name="lists_refresh_now">刷新列表</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">添加</string>
+    <string name="lists_cancel">取消</string>
+    <string name="lists_save">保存</string>
+    <string name="lists_delete">移除</string>
+    <string name="lists_empty">尚无广告列表来源。添加 URL 以下载拦截列表。</string>
+    <string name="lists_invalid_url">请输入 http(s) URL</string>
+    <string name="lists_last_ok">上次成功</string>
+    <string name="lists_needs_update">需要更新</string>
+    <string name="lists_needs_update_detail_never">尚未成功获取</string>
+    <string name="lists_needs_update_detail_stale">上次成功刷新超过 7 天</string>
+    <string name="lists_needs_update_detail_error">上次刷新失败；请查看下方错误信息</string>
+    <string name="lists_last_error_label">错误</string>
+    <string name="lists_last_result">结果</string>
+    <string name="lists_refreshing">刷新中…</string>
+    <string name="lists_empty_hint">点击上方 + 添加自定义列表 URL，或恢复内置默认列表（StevenBlack + 精选目录）。</string>
+    <string name="lists_restore_defaults">恢复默认目录</string>
+    <string name="lists_composition">组成</string>
+    <string name="lists_active_count">%1$d 个已激活</string>
+    <string name="lists_category_ads">广告</string>
+    <string name="lists_category_trackers">追踪器</string>
+    <string name="lists_category_malware">恶意软件</string>
+    <string name="lists_status_off">已关闭</string>
+    <string name="lists_status_failed">失败</string>
+    <string name="lists_status_stale">已过期</string>
+    <string name="lists_status_new">新建</string>
+    <string name="lists_status_healthy">正常</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s：%2$s</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">Sauvegarde &amp; restauration</string>
+    <string name="settings_backup_body">L\'export/import (manuel) inclut les URL des listes de blocage, les règles personnalisées et les enregistrements DNS locaux. La sauvegarde automatique de la plateforme exclut la base de données Room (journal des requêtes, instantanés compilés et caches) pour éviter de restaurer des données d\'exécution obsolètes. L\'import efface les données actuelles de la base de données avant d\'appliquer le fichier ; exécutez Listes → Actualiser après l\'import.</string>
+    <string name="settings_export">Exporter JSON</string>
+    <string name="settings_import">Importer JSON</string>
+    <string name="settings_oem_battery_title">Batterie / OEM</string>
+    <string name="settings_oem_battery_body">Si l\'écouteur s\'arrête après quelques minutes ou ne démarre jamais depuis le démarrage automatique, ouvrez Paramètres système → Applications → And-hole Android → Batterie et choisissez Sans restriction (libellé variable : MIUI « Aucune restriction », Samsung « Sans restriction »). Les économiseurs agressifs peuvent tuer les services en avant-plan. Notes détaillées : docs/OEM-FGS-RELIABILITY.md dans le dépôt, et MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">Clients VPN (avancé)</string>
+    <string name="settings_dns_bind_all_body">Écoute sur toutes les interfaces (0.0.0.0) au lieu de l\'interface de bouclage uniquement (127.0.0.1). À utiliser lorsqu\'une autre application (ex. sing-box) ne peut pas atteindre 127.0.0.1 sur ce port même si les journaux d\'And-hole affichent des requêtes — le routage Android VPN/tun peut envoyer le DNS vers une adresse tun locale tandis que les journaux affichent toujours 127.0.0.1. Avertissement : expose le DNS sur toutes les interfaces locales (Wi‑Fi/LAN si connecté) ; n\'activez que brièvement sur des réseaux de confiance.</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_subtitle">préférences · amont · confidentialité</string>
+    <string name="settings_dns_listener">Écouteur DNS</string>
+    <string name="settings_dns_listener_body">Démarrez le service en avant-plan pour écouter sur 127.0.0.1 (voir Accueil pour le port). Utilisez Arrêter lorsque vous n\'avez plus besoin du DNS en bouclage.</string>
+    <string name="settings_start_listener">Démarrer l\'écouteur DNS</string>
+    <string name="settings_stop_listener">Arrêter l\'écouteur DNS</string>
+    <string name="settings_dns_controls_unavailable">Les contrôles DNS ne sont pas disponibles dans ce contexte de build.</string>
+    <string name="settings_upstream_resolvers">Résolveurs amont (DoT)</string>
+    <string name="settings_no_resolvers">Aucun résolveur configuré.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Modifier</string>
+    <string name="settings_move_up">Monter</string>
+    <string name="settings_move_down">Descendre</string>
+    <string name="settings_delete">Supprimer</string>
+    <string name="settings_enabled">Activé</string>
+    <string name="settings_add_resolver">Ajouter un résolveur</string>
+    <string name="settings_edit_resolver">Modifier le résolveur</string>
+    <string name="settings_save_resolver">Enregistrer le résolveur</string>
+    <string name="settings_transport_kind">Type de transport</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ Le DNS UDP en clair n\'est pas chiffré. À utiliser uniquement sur un réseau de confiance.</string>
+    <string name="settings_label">Libellé</string>
+    <string name="settings_host">Hôte</string>
+    <string name="settings_port">Port</string>
+    <string name="settings_tls_server_name">Nom du serveur TLS (facultatif)</string>
+    <string name="settings_doh_path">Chemin DoH</string>
+    <string name="settings_reset">Réinitialiser</string>
+    <string name="settings_dns_engine">Moteur DNS</string>
+    <string name="settings_dns_engine_body">Paramètres du moteur alignés sur Pi-hole — forme de la réponse de blocage, cache en mémoire et option DNSSEC. Les modifications s\'appliquent lors de la prochaine reconstruction de l\'écouteur (sous ~2 s).</string>
+    <string name="settings_blocking_response_mode">Mode de réponse de blocage</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (défaut)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · aucune réponse</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · aucune réponse</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · littéral A / AAAA configuré</string>
+    <string name="settings_blocking_ipv4_label">Littéral IPv4 (ex. 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">Littéral IPv6 (ex. fd00::1)</string>
+    <string name="settings_dns_cache">Cache DNS</string>
+    <string name="settings_cache_max_entries">Entrées max : %1$d (0 = désactivé)</string>
+    <string name="settings_cache_ttl_ceiling">Plafond TTL : %1$ds (0 = transparent)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">Demande des réponses validées DNSSEC aux résolveurs amont. Au mieux : le moteur sur l\'appareil transmet les bits AD/DO mais ne revalide pas. La confiance dépend du serveur amont.</string>
+    <string name="settings_rate_limit">Limitation de débit</string>
+    <string name="settings_rate_limit_body">Plafond global de requêtes de style Pi-hole ; le contrôleur répond REFUSED au-delà du plafond. 0 désactive. La valeur par défaut de Pi-hole est de 1000 requêtes par 60 s.</string>
+    <string name="settings_rate_max">Max : %1$d requêtes (0 = désactivé)</string>
+    <string name="settings_rate_window">Fenêtre : %1$ds</string>
+    <string name="settings_privacy">Confidentialité</string>
+    <string name="settings_privacy_body">Contrôlez ce que le journal de requêtes enregistre. Niveaux alignés sur Pi-hole : OFF enregistre tout ; HIDE_DOMAINS enregistre chaque requête mais masque le qname par *** ; ANONYMOUS n\'enregistre rien. Le top-N du tableau de bord respecte également le niveau.</string>
+    <string name="settings_privacy_off_body">Tout enregistrer (défaut)</string>
+    <string name="settings_privacy_hide_domains_body">Masquer le qname ; compteurs et horodatages toujours enregistrés</string>
+    <string name="settings_privacy_anonymous_body">Ne pas enregistrer les requêtes</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_auto">Suivre le système</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_high_contrast">Contraste élevé</string>
+    <string name="settings_app_lock">Verrouillage de l\'application</string>
+    <string name="settings_app_lock_title">Exiger le déverrouillage à l\'ouverture</string>
+    <string name="settings_app_lock_body">Demande une authentification biométrique (ou code PIN/schéma de l\'appareil) avant d\'afficher tout écran. Équivalent monoposte du mot de passe d\'administration web de Pi-hole.</string>
+    <string name="settings_boot">Démarrage</string>
+    <string name="settings_boot_body">Démarrer automatiquement l\'écouteur DNS après le démarrage de l\'appareil</string>
+    <string name="settings_query_log_retention">Rétention du journal de requêtes</string>
+    <string name="settings_query_log_retention_body">Contrôlez la durée de conservation des journaux de requêtes sur l\'appareil. Des valeurs plus faibles réduisent l\'utilisation du stockage.</string>
+    <string name="settings_keep_days">Conserver (jours) : %1$d (0 = indéfiniment)</string>
+    <string name="settings_max_rows">Lignes max : %1$d (0 = illimité)</string>
+    <string name="settings_diagnostics">Diagnostics</string>
+    <string name="settings_diagnostics_body">Suivi en direct du service DNS en avant-plan et du moteur d\'actualisation. Effacé au redémarrage de l\'application. %1$d événement(s).</string>
+    <string name="settings_clear_tail">Effacer le suivi</string>
+    <string name="settings_diagnostics_empty">Aucun événement pour l\'instant — le service DNS et le moteur d\'actualisation émettront ici au fur et à mesure de leur exécution.</string>
+</resources>

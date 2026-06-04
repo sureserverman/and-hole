@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">ドメインを検索</string>
+    <string name="logs_filter_all">すべて</string>
+    <string name="logs_filter_blocked">ブロック済み</string>
+    <string name="logs_filter_allowed">許可済み</string>
+    <string name="logs_filter_pass">パス</string>
+    <string name="logs_title">ログ</string>
+    <string name="logs_subtitle_streaming">ストリーミング · %1$d 件確認</string>
+    <string name="logs_export">エクスポート</string>
+    <string name="logs_clear">クリア</string>
+    <string name="logs_tailing">ライブストリームを追跡中</string>
+    <string name="logs_export_dialog_title">ログをエクスポート</string>
+    <string name="logs_export_dialog_body">共有する形式を選択してください。</string>
+    <string name="logs_clear_dialog_title">ログをクリアしますか?</string>
+    <string name="logs_clear_dialog_body">このデバイスに保存されたクエリログエントリがすべて削除されます。</string>
+    <string name="logs_clear_confirm">クリア</string>
+    <string name="logs_cancel">キャンセル</string>
+    <string name="logs_header_time">時刻</string>
+    <string name="logs_header_domain">ドメイン / ソース</string>
+    <string name="logs_header_type">タイプ</string>
+    <string name="logs_header_result">結果</string>
+    <string name="logs_top_blocked_24h">ブロック上位（24時間）</string>
+    <string name="logs_decisions">判定</string>
+    <string name="logs_no_decisions_yet">まだ判定はありません</string>
+    <string name="logs_top_allowed">許可上位: %1$s</string>
+    <string name="logs_none">なし</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">Sicherung &amp; Wiederherstellung</string>
+    <string name="settings_backup_body">Exportieren/Importieren (manuell) umfasst Adlist-URLs, benutzerdefinierte Regeln und lokale DNS-Einträge. Die automatische Plattformsicherung schließt die Room-Datenbank (Anfrage-Protokoll, kompilierte Snapshots und Caches) aus, um veraltete Laufzeitdaten nicht wiederherzustellen. Der Import löscht die aktuellen Datenbankdaten vor dem Einspielen der Datei; führen Sie danach Listen → Aktualisieren aus.</string>
+    <string name="settings_export">JSON exportieren</string>
+    <string name="settings_import">JSON importieren</string>
+    <string name="settings_oem_battery_title">Akku / OEM</string>
+    <string name="settings_oem_battery_body">Falls der Listener nach wenigen Minuten stoppt oder beim automatischen Start nach dem Neustart nicht startet, öffnen Sie Systemeinstellungen → Apps → And-hole Android → Akku und wählen Sie Nicht eingeschränkt (Bezeichnung variiert: MIUI „Keine Einschränkungen", Samsung „Nicht eingeschränkt"). Aggressive Akkusparer können Vordergrunddienste beenden. Weitere Hinweise: docs/OEM-FGS-RELIABILITY.md im Repository und MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">VPN-Clients (erweitert)</string>
+    <string name="settings_dns_bind_all_body">Auf allen Interfaces lauschen (0.0.0.0) statt nur auf Loopback (127.0.0.1). Verwenden, wenn eine andere App (z. B. sing-box) 127.0.0.1 auf diesem Port nicht erreichen kann, obwohl And-hole-Protokolle Anfragen zeigen — Android VPN/tun-Routing kann DNS an eine lokale tun-Adresse senden, während Protokolle weiterhin 127.0.0.1 anzeigen. Warnung: Legt DNS auf allen lokalen Interfaces offen (WLAN/LAN wenn verbunden); nur kurzzeitig in vertrauenswürdigen Netzwerken aktivieren.</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_subtitle">Einstellungen · Upstream · Datenschutz</string>
+    <string name="settings_dns_listener">DNS-Listener</string>
+    <string name="settings_dns_listener_body">Vordergrunddienst starten, um auf 127.0.0.1 zu lauschen (Port siehe Startseite). Stop verwenden, wenn Loopback-DNS nicht mehr benötigt wird.</string>
+    <string name="settings_start_listener">DNS-Listener starten</string>
+    <string name="settings_stop_listener">DNS-Listener stoppen</string>
+    <string name="settings_dns_controls_unavailable">DNS-Steuerung ist in diesem Build-Kontext nicht verfügbar.</string>
+    <string name="settings_upstream_resolvers">Upstream-Resolver (DoT)</string>
+    <string name="settings_no_resolvers">Keine Resolver konfiguriert.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Bearbeiten</string>
+    <string name="settings_move_up">Nach oben</string>
+    <string name="settings_move_down">Nach unten</string>
+    <string name="settings_delete">Löschen</string>
+    <string name="settings_enabled">Aktiviert</string>
+    <string name="settings_add_resolver">Resolver hinzufügen</string>
+    <string name="settings_edit_resolver">Resolver bearbeiten</string>
+    <string name="settings_save_resolver">Resolver speichern</string>
+    <string name="settings_transport_kind">Transportart</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ Einfaches UDP-DNS ist unverschlüsselt. Nur in vertrauenswürdigen Netzwerken verwenden.</string>
+    <string name="settings_label">Bezeichnung</string>
+    <string name="settings_host">Host</string>
+    <string name="settings_port">Port</string>
+    <string name="settings_tls_server_name">TLS-Servername (optional)</string>
+    <string name="settings_doh_path">DoH-Pfad</string>
+    <string name="settings_reset">Zurücksetzen</string>
+    <string name="settings_dns_engine">DNS-Engine</string>
+    <string name="settings_dns_engine_body">Pi-hole-konforme Engine-Einstellungen — Sperrantwort-Format, In-Memory-Cache und DNSSEC-Opt-in. Änderungen gelten beim nächsten Listener-Neuaufbau (innerhalb von ca. 2 s).</string>
+    <string name="settings_blocking_response_mode">Sperrantwort-Modus</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (Standard)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · keine Antwort</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · keine Antwort</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · konfigurierter A-/AAAA-Literal</string>
+    <string name="settings_blocking_ipv4_label">IPv4-Literal (z. B. 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">IPv6-Literal (z. B. fd00::1)</string>
+    <string name="settings_dns_cache">DNS-Cache</string>
+    <string name="settings_cache_max_entries">Max. Einträge: %1$d (0 = deaktiviert)</string>
+    <string name="settings_cache_ttl_ceiling">TTL-Obergrenze: %1$d s (0 = Durchleitung)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">DNSSEC-validierte Antworten von Upstream-Resolvern anfordern. Best-Effort: Die On-Device-Engine leitet die AD/DO-Bits weiter, validiert jedoch nicht erneut. Vertrauen hängt vom Upstream ab.</string>
+    <string name="settings_rate_limit">Ratenbegrenzung</string>
+    <string name="settings_rate_limit_body">Pi-hole-artiges globales Anfragenlimit; der Controller antwortet mit REFUSED oberhalb des Limits. 0 deaktiviert. Pi-hole-Standard: 1000 Anfragen pro 60 s.</string>
+    <string name="settings_rate_max">Max.: %1$d Anfragen (0 = deaktiviert)</string>
+    <string name="settings_rate_window">Fenster: %1$d s</string>
+    <string name="settings_privacy">Datenschutz</string>
+    <string name="settings_privacy_body">Steuert, was das Anfrage-Protokoll aufzeichnet. Pi-hole-konforme Stufen: AUS zeichnet alles auf; HIDE_DOMAINS zeichnet jede Anfrage auf, maskiert aber den qname als ***; ANONYMOUS zeichnet nichts auf. Dashboard-Top-N respektiert ebenfalls die Stufe.</string>
+    <string name="settings_privacy_off_body">Alles aufzeichnen (Standard)</string>
+    <string name="settings_privacy_hide_domains_body">qname maskieren; Zählungen und Zeitstempel werden weiterhin aufgezeichnet</string>
+    <string name="settings_privacy_anonymous_body">Keine Anfragen aufzeichnen</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_theme_auto">Systemdesign folgen</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_theme_high_contrast">Hoher Kontrast</string>
+    <string name="settings_app_lock">App-Sperre</string>
+    <string name="settings_app_lock_title">Entsperrung zum Öffnen der App erforderlich</string>
+    <string name="settings_app_lock_body">Fordert biometrische Authentifizierung (oder Geräte-PIN/Muster) vor dem Anzeigen eines Bildschirms. Einzel-Gerät-Entsprechung zum Pi-hole\'s Web-Admin-Passwort.</string>
+    <string name="settings_boot">Start</string>
+    <string name="settings_boot_body">DNS-Listener automatisch nach dem Gerätestart starten</string>
+    <string name="settings_query_log_retention">Aufbewahrung des Anfrage-Protokolls</string>
+    <string name="settings_query_log_retention_body">Steuert, wie lange Anfrage-Protokolle auf dem Gerät aufbewahrt werden. Niedrigere Werte reduzieren den Speicherverbrauch.</string>
+    <string name="settings_keep_days">Aufbewahrungsdauer: %1$d Tage (0 = unbegrenzt)</string>
+    <string name="settings_max_rows">Max. Zeilen: %1$d (0 = unbegrenzt)</string>
+    <string name="settings_diagnostics">Diagnose</string>
+    <string name="settings_diagnostics_body">Live-Verfolgung des DNS-Vordergrunddienstes und der Aktualisierungs-Engine. Wird beim App-Neustart gelöscht. %1$d Ereignis(se).</string>
+    <string name="settings_clear_tail">Verfolgung löschen</string>
+    <string name="settings_diagnostics_empty">Noch keine Ereignisse — der DNS-Dienst und die Aktualisierungs-Engine werden hier ausgeben, wenn sie laufen.</string>
+</resources>

@@ -121,8 +121,7 @@ fun ListsScreen(
                             color = AhTheme.colors.textMute,
                         )
                         Text(
-                            text = "Tap the + above to add a custom list URL, or restore the " +
-                                "bundled defaults (StevenBlack + curated catalog).",
+                            text = stringResource(R.string.lists_empty_hint),
                             style = AhTheme.text.monoCaption,
                             color = AhTheme.colors.textDim,
                         )
@@ -134,7 +133,7 @@ fun ListsScreen(
                         .fillMaxWidth()
                         .testTag("lists_restore_defaults"),
                 ) {
-                    Text(text = "Restore default catalog")
+                    Text(text = stringResource(R.string.lists_restore_defaults))
                 }
             }
         } else {
@@ -254,12 +253,12 @@ private fun CompositionCard(sources: List<AdlistSourceEntity>) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Composition",
+                    text = stringResource(R.string.lists_composition),
                     style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                     color = c.text,
                 )
                 Text(
-                    text = "${active.size} active",
+                    text = stringResource(R.string.lists_active_count, active.size),
                     style = AhTheme.text.monoCaption,
                     color = c.textDim,
                 )
@@ -283,7 +282,11 @@ private fun CompositionCard(sources: List<AdlistSourceEntity>) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                listOf("ads", "trackers", "malware").forEachIndexed { i, label ->
+                listOf(
+                    R.string.lists_category_ads,
+                    R.string.lists_category_trackers,
+                    R.string.lists_category_malware,
+                ).forEachIndexed { i, label ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Box(
                             modifier = Modifier
@@ -291,7 +294,7 @@ private fun CompositionCard(sources: List<AdlistSourceEntity>) {
                                 .clip(CircleShape)
                                 .background(palette[i % palette.size]),
                         )
-                        Text(text = label, style = AhTheme.text.monoCaption, color = c.textMute)
+                        Text(text = stringResource(label), style = AhTheme.text.monoCaption, color = c.textMute)
                     }
                 }
             }
@@ -310,11 +313,11 @@ private fun AdlistSourceRow(
     val attention = attentionFor(entity, nowMs)
     val df = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
     val (statusText, statusVariant, statusColor) = when {
-        !entity.enabled -> Triple("Off", PillVariant.Mute, c.textMute)
-        attention == ListAttention.RefreshFailed -> Triple("Failed", PillVariant.Danger, c.danger)
-        attention == ListAttention.Stale -> Triple("Stale", PillVariant.Warn, c.warn)
-        attention == ListAttention.NeverFetched -> Triple("New", PillVariant.Mute, c.textMute)
-        else -> Triple("Healthy", PillVariant.Ghost, c.accent)
+        !entity.enabled -> Triple(stringResource(R.string.lists_status_off), PillVariant.Mute, c.textMute)
+        attention == ListAttention.RefreshFailed -> Triple(stringResource(R.string.lists_status_failed), PillVariant.Danger, c.danger)
+        attention == ListAttention.Stale -> Triple(stringResource(R.string.lists_status_stale), PillVariant.Warn, c.warn)
+        attention == ListAttention.NeverFetched -> Triple(stringResource(R.string.lists_status_new), PillVariant.Mute, c.textMute)
+        else -> Triple(stringResource(R.string.lists_status_healthy), PillVariant.Ghost, c.accent)
     }
 
     AhCard(
@@ -369,7 +372,7 @@ private fun AdlistSourceRow(
                         .background(c.border2),
                 )
                 Text(
-                    text = "↳ $err",
+                    text = stringResource(R.string.lists_error_prefix, err),
                     style = AhTheme.text.monoCaption,
                     color = c.danger,
                     modifier = Modifier.testTag("lists_source_error_${entity.id}"),
@@ -390,7 +393,7 @@ private fun AdlistSourceRow(
             }
             entity.lastResult?.let { r ->
                 Text(
-                    text = "${stringResource(R.string.lists_last_result)}: $r",
+                    text = stringResource(R.string.lists_last_result_value, stringResource(R.string.lists_last_result), r),
                     style = AhTheme.text.monoCaption,
                     color = c.textDim,
                     modifier = Modifier.testTag("lists_source_result_${entity.id}"),

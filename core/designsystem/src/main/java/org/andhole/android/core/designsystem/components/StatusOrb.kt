@@ -24,7 +24,9 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import org.andhole.android.core.designsystem.R
 import org.andhole.android.core.designsystem.icons.AhIcons
 import org.andhole.android.core.designsystem.theme.AhTheme
 
@@ -95,7 +97,7 @@ fun StatusOrb(
         ) {
             Icon(
                 imageVector = AhIcons.Shield,
-                contentDescription = if (protected) "Protected" else "Idle",
+                contentDescription = if (protected) stringResource(R.string.status_orb_protected) else stringResource(R.string.status_orb_idle),
                 tint = ringColor,
                 modifier = Modifier.size(40.dp),
             )

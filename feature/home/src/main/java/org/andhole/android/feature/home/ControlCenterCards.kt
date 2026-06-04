@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,17 +55,17 @@ fun ServiceStatusCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "DNS control center",
+                    text = stringResource(R.string.home_control_center),
                     style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                     color = AhTheme.colors.text,
                 )
                 Pill(
-                    text = if (running) "Running" else "Stopped",
+                    text = if (running) stringResource(R.string.home_running) else stringResource(R.string.home_stopped),
                     variant = if (running) PillVariant.Solid else PillVariant.Mute,
                 )
             }
             Text(
-                text = if (running) "Service: running" else "Service: stopped",
+                text = if (running) stringResource(R.string.home_service_running) else stringResource(R.string.home_service_stopped),
                 style = AhTheme.text.body,
                 color = AhTheme.colors.textMute,
                 modifier = Modifier.testTag("home_service_state"),
@@ -77,10 +78,10 @@ fun ServiceStatusCard(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                ActionPill(label = "Start", onClick = onStartListener, primary = !running, modifier = Modifier.testTag("home_action_start"))
-                ActionPill(label = "Stop", onClick = onStopListener, modifier = Modifier.testTag("home_action_stop"))
+                ActionPill(label = stringResource(R.string.home_action_start), onClick = onStartListener, primary = !running, modifier = Modifier.testTag("home_action_start"))
+                ActionPill(label = stringResource(R.string.home_action_stop), onClick = onStopListener, modifier = Modifier.testTag("home_action_stop"))
                 ActionPill(
-                    label = if (state.refreshing) "Refreshing…" else "Refresh lists",
+                    label = if (state.refreshing) stringResource(R.string.home_action_refreshing) else stringResource(R.string.home_action_refresh_lists),
                     onClick = onRefreshLists,
                     modifier = Modifier.testTag("home_action_refresh_lists"),
                 )
@@ -120,14 +121,18 @@ fun RuntimeSummaryCard(state: HomeUiState) {
     ) {
         Column {
             Text(
-                text = "Runtime",
+                text = stringResource(R.string.home_runtime),
                 style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                 color = AhTheme.colors.text,
                 modifier = Modifier.padding(bottom = 6.dp),
             )
             StatRow(
-                label = "Listener",
-                value = ":${state.listenerPort} · ${if (state.bindAllInterfaces) "all ifaces" else "loopback"}",
+                label = stringResource(R.string.home_listener),
+                value = stringResource(
+                    R.string.home_listener_value,
+                    state.listenerPort,
+                    if (state.bindAllInterfaces) stringResource(R.string.home_bind_all_ifaces) else stringResource(R.string.home_bind_loopback),
+                ),
                 valueMono = true,
             )
             if (state.dnsServiceDetail.isNotBlank()) {
@@ -151,22 +156,22 @@ fun DatasetSummaryCard(state: HomeUiState) {
     ) {
         Column {
             Text(
-                text = "Today",
+                text = stringResource(R.string.home_today),
                 style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                 color = AhTheme.colors.text,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 StatTile(
-                    title = "Adlists",
+                    title = stringResource(R.string.home_tile_adlists),
                     value = state.adlistCount.toString(),
-                    sub = "active sources",
+                    sub = stringResource(R.string.home_tile_adlists_sub),
                     modifier = Modifier.weight(1f),
                 )
                 StatTile(
-                    title = "Blocked",
+                    title = stringResource(R.string.home_tile_blocked),
                     value = state.recentBlockedDomains.size.toString(),
-                    sub = "recent",
+                    sub = stringResource(R.string.home_tile_blocked_recent_sub),
                     valueColor = AhTheme.colors.blocked,
                     modifier = Modifier.weight(1f),
                 )
@@ -176,15 +181,15 @@ fun DatasetSummaryCard(state: HomeUiState) {
                 modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
             ) {
                 StatTile(
-                    title = "Rules",
+                    title = stringResource(R.string.home_tile_rules),
                     value = state.customRuleCount.toString(),
-                    sub = "custom",
+                    sub = stringResource(R.string.home_tile_rules_sub),
                     modifier = Modifier.weight(1f),
                 )
                 StatTile(
-                    title = "Local DNS",
+                    title = stringResource(R.string.home_tile_local_dns),
                     value = state.localDnsCount.toString(),
-                    sub = "records",
+                    sub = stringResource(R.string.home_tile_local_dns_sub),
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -195,9 +200,9 @@ fun DatasetSummaryCard(state: HomeUiState) {
                 modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("activity 24h", style = AhTheme.text.monoCaption, color = AhTheme.colors.textDim)
+                Text(stringResource(R.string.home_activity_24h), style = AhTheme.text.monoCaption, color = AhTheme.colors.textDim)
                 Text(
-                    "peak ${sampleActivity.max()}",
+                    stringResource(R.string.home_activity_peak, sampleActivity.max()),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -262,19 +267,19 @@ fun RecentBlockedCard(state: HomeUiState) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Recent blocks",
+                    text = stringResource(R.string.home_recent_blocks),
                     style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                     color = AhTheme.colors.text,
                 )
                 Text(
-                    text = "last ${state.recentBlockedDomains.size}",
+                    text = stringResource(R.string.home_recent_blocks_last, state.recentBlockedDomains.size),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
             }
             if (state.recentBlockedDomains.isEmpty()) {
                 Text(
-                    text = "No blocked queries yet",
+                    text = stringResource(R.string.home_no_blocked_yet),
                     style = AhTheme.text.body,
                     color = AhTheme.colors.textMute,
                     modifier = Modifier.padding(top = 10.dp),
@@ -305,7 +310,7 @@ fun RecentBlockedCard(state: HomeUiState) {
                                 color = AhTheme.colors.text,
                             )
                         }
-                        Pill(text = "blocked", variant = PillVariant.Blocked)
+                        Pill(text = stringResource(R.string.home_pill_blocked), variant = PillVariant.Blocked)
                     }
                 }
             }

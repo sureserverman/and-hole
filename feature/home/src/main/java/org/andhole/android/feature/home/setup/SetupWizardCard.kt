@@ -16,10 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.andhole.android.feature.home.R
 import org.andhole.android.core.designsystem.components.AhCard
 import org.andhole.android.core.designsystem.theme.AhTheme
 
@@ -39,17 +41,21 @@ fun SetupWizardCard(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "STEP ${(done + 1).toString().padStart(2, '0')} • ${total.toString().padStart(2, '0')}",
+                text = stringResource(
+                    R.string.setup_wizard_step,
+                    (done + 1).toString().padStart(2, '0'),
+                    total.toString().padStart(2, '0'),
+                ),
                 style = AhTheme.text.monoEyebrow,
                 color = c.accent,
             )
             Text(
-                text = "Guided setup",
+                text = stringResource(R.string.setup_wizard_title),
                 style = AhTheme.text.pageTitle.copy(fontSize = 22.sp, fontWeight = FontWeight.SemiBold),
                 color = c.text,
             )
             Text(
-                text = "Finish the key setup steps so your device routes queries through the local DNS listener reliably.",
+                text = stringResource(R.string.setup_wizard_body),
                 style = AhTheme.text.body,
                 color = c.textMute,
             )
@@ -57,7 +63,7 @@ fun SetupWizardCard(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     state.recommendedActions.forEach { action ->
                         Text(
-                            text = "→ $action",
+                            text = stringResource(R.string.setup_wizard_action, action),
                             style = AhTheme.text.monoCaption,
                             color = c.textMute,
                         )
@@ -74,7 +80,7 @@ fun SetupWizardCard(
                     .testTag("setup_complete_button"),
             ) {
                 Text(
-                    text = "Mark complete →",
+                    text = stringResource(R.string.setup_wizard_mark_complete),
                     style = AhTheme.text.pill,
                     color = c.accentInk,
                     modifier = Modifier.fillMaxWidth(),

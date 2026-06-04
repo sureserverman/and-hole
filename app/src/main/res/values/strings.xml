@@ -5,4 +5,10 @@
     <string name="notification_channel_dns_description">Foreground resolver on loopback</string>
     <string name="notification_dns_running_title">DNS resolver running</string>
     <string name="notification_dns_running_text">Listening on loopback</string>
+    <string name="unlock_required">Unlock required.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_rules">Rules</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_lists">Lists</string>
+    <string name="nav_settings">Settings</string>
 </resources>

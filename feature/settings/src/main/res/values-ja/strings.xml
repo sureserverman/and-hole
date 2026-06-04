@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">バックアップ &amp; 復元</string>
+    <string name="settings_backup_body">エクスポート/インポート（手動）には、adリストの URL、カスタムルール、ローカル DNS レコードが含まれます。自動プラットフォームバックアップは、古いランタイムデータの復元を避けるため Room データベース（クエリログ、コンパイル済みスナップショット、キャッシュ）を除外します。インポートはファイルを適用する前に現在のデータベースデータをクリアします。インポート後は「リスト → 更新」を実行してください。</string>
+    <string name="settings_export">JSON をエクスポート</string>
+    <string name="settings_import">JSON をインポート</string>
+    <string name="settings_oem_battery_title">バッテリー / OEM</string>
+    <string name="settings_oem_battery_body">リスナーが数分後に停止したり、起動時の自動スタートから起動しない場合は、システム設定 → アプリ → And-hole Android → バッテリーを開き、「制限なし」を選択してください（表現はメーカーにより異なります: MIUI「制限なし」、Samsung「無制限」）。積極的なバッテリーセーバーはフォアグラウンドサービスを終了させることがあります。詳細はリポジトリの docs/OEM-FGS-RELIABILITY.md および MANUAL-VERIFICATION § OEM battery を参照してください。</string>
+    <string name="settings_dns_bind_all_title">VPN クライアント（上級者向け）</string>
+    <string name="settings_dns_bind_all_body">ループバックのみ（127.0.0.1）の代わりに、すべてのインターフェース（0.0.0.0）でリッスンします。And-hole のログにクエリが表示されているにもかかわらず、別のアプリ（例: sing-box）が 127.0.0.1 のこのポートに到達できない場合に使用してください — Android の VPN/tun ルーティングは、ログに 127.0.0.1 が表示されたままでも DNS をローカル tun アドレスに送信することがあります。警告: 接続中はすべてのローカルインターフェース（Wi‑Fi/LAN）に DNS が公開されます。信頼できるネットワーク上でのみ一時的に有効にしてください。</string>
+    <string name="settings_title">設定</string>
+    <string name="settings_subtitle">設定 · アップストリーム · プライバシー</string>
+    <string name="settings_dns_listener">DNS リスナー</string>
+    <string name="settings_dns_listener_body">フォアグラウンドサービスを起動して 127.0.0.1 でリッスンします（ポートはホーム画面を参照）。ループバック DNS が不要になったら「停止」を使用してください。</string>
+    <string name="settings_start_listener">DNS リスナーを起動</string>
+    <string name="settings_stop_listener">DNS リスナーを停止</string>
+    <string name="settings_dns_controls_unavailable">このビルドコンテキストでは DNS の制御は利用できません。</string>
+    <string name="settings_upstream_resolvers">アップストリームリゾルバー（DoT）</string>
+    <string name="settings_no_resolvers">リゾルバーが設定されていません。</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">編集</string>
+    <string name="settings_move_up">上へ移動</string>
+    <string name="settings_move_down">下へ移動</string>
+    <string name="settings_delete">削除</string>
+    <string name="settings_enabled">有効</string>
+    <string name="settings_add_resolver">リゾルバーを追加</string>
+    <string name="settings_edit_resolver">リゾルバーを編集</string>
+    <string name="settings_save_resolver">リゾルバーを保存</string>
+    <string name="settings_transport_kind">トランスポートの種類</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ プレーン UDP DNS は暗号化されていません。信頼できるネットワーク上でのみ使用してください。</string>
+    <string name="settings_label">ラベル</string>
+    <string name="settings_host">ホスト</string>
+    <string name="settings_port">ポート</string>
+    <string name="settings_tls_server_name">TLS サーバー名（省略可）</string>
+    <string name="settings_doh_path">DoH パス</string>
+    <string name="settings_reset">リセット</string>
+    <string name="settings_dns_engine">DNS エンジン</string>
+    <string name="settings_dns_engine_body">Pi-hole 準拠のエンジン設定 — ブロック応答の形式、インメモリキャッシュ、DNSSEC のオプトイン。変更は次回のリスナー再構築時（約2秒以内）に適用されます。</string>
+    <string name="settings_blocking_response_mode">ブロック応答モード</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / ::（デフォルト）</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · 回答なし</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · 回答なし</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · 設定済みの A / AAAA リテラル</string>
+    <string name="settings_blocking_ipv4_label">IPv4 リテラル（例: 10.0.0.1）</string>
+    <string name="settings_blocking_ipv6_label">IPv6 リテラル（例: fd00::1）</string>
+    <string name="settings_dns_cache">DNS キャッシュ</string>
+    <string name="settings_cache_max_entries">最大エントリ数: %1$d（0 = 無効）</string>
+    <string name="settings_cache_ttl_ceiling">TTL 上限: %1$d 秒（0 = パススルー）</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">アップストリームリゾルバーから DNSSEC 検証済みの回答をリクエストします。ベストエフォート: デバイス上のエンジンは AD/DO ビットを転送しますが、再検証は行いません。信頼性はアップストリームに依存します。</string>
+    <string name="settings_rate_limit">レート制限</string>
+    <string name="settings_rate_limit_body">Pi-hole スタイルのグローバルクエリ上限。上限を超えるとコントローラーは REFUSED を返します。0 で無効化。Pi-hole のデフォルトは 60 秒あたり 1000 クエリです。</string>
+    <string name="settings_rate_max">最大: %1$d クエリ（0 = 無効）</string>
+    <string name="settings_rate_window">ウィンドウ: %1$d 秒</string>
+    <string name="settings_privacy">プライバシー</string>
+    <string name="settings_privacy_body">クエリログの記録内容を制御します。Pi-hole 準拠のレベル: OFF はすべてを記録、HIDE_DOMAINS はすべてのクエリを記録しますが qname を *** でマスク、ANONYMOUS は何も記録しません。ダッシュボードの上位 N 件もこのレベルに従います。</string>
+    <string name="settings_privacy_off_body">すべてを記録（デフォルト）</string>
+    <string name="settings_privacy_hide_domains_body">qname をマスク。カウントとタイミングは引き続き記録</string>
+    <string name="settings_privacy_anonymous_body">クエリを一切記録しない</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_auto">システムに合わせる</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_theme_high_contrast">ハイコントラスト</string>
+    <string name="settings_app_lock">アプリロック</string>
+    <string name="settings_app_lock_title">アプリを開く際にロック解除を要求する</string>
+    <string name="settings_app_lock_body">画面を表示する前に生体認証（またはデバイスの PIN/パターン）を求めます。Pi-hole のウェブ管理パスワードに相当するシングルデバイス機能です。</string>
+    <string name="settings_boot">起動時</string>
+    <string name="settings_boot_body">デバイスの起動後に DNS リスナーを自動的に起動します</string>
+    <string name="settings_query_log_retention">クエリログの保持期間</string>
+    <string name="settings_query_log_retention_body">クエリログをデバイスに保持する期間を制御します。値を小さくするとストレージ使用量を削減できます。</string>
+    <string name="settings_keep_days">保持日数: %1$d（0 = 無期限）</string>
+    <string name="settings_max_rows">最大行数: %1$d（0 = 無制限）</string>
+    <string name="settings_diagnostics">診断</string>
+    <string name="settings_diagnostics_body">フォアグラウンド DNS サービスと更新エンジンのライブ追跡。アプリ再起動時にクリアされます。%1$d 件のイベント。</string>
+    <string name="settings_clear_tail">ログをクリア</string>
+    <string name="settings_diagnostics_empty">まだイベントはありません — DNS サービスと更新エンジンが動作するとここに出力されます。</string>
+</resources>

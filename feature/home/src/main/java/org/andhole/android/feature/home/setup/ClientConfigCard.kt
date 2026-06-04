@@ -14,8 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
+import org.andhole.android.feature.home.R
 
 @Composable
 fun ClientConfigCard(
@@ -39,20 +41,23 @@ fun ClientConfigCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Client mode", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.setup_client_mode), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { onSelectMode("sing_box") }, modifier = Modifier.testTag("setup_mode_sing_box")) {
                     Text("sing-box")
                 }
                 Button(onClick = { onSelectMode("android_private_dns") }, modifier = Modifier.testTag("setup_mode_private_dns")) {
-                    Text("Private DNS")
+                    Text(stringResource(R.string.setup_mode_private_dns))
                 }
                 Button(onClick = { onSelectMode("other") }, modifier = Modifier.testTag("setup_mode_other")) {
-                    Text("Other")
+                    Text(stringResource(R.string.setup_mode_other))
                 }
             }
             Text(
-                "Selected: ${state.selectedClientMode.ifBlank { "none" }}",
+                stringResource(
+                    R.string.setup_selected_mode,
+                    state.selectedClientMode.ifBlank { stringResource(R.string.setup_mode_none) },
+                ),
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
@@ -65,13 +70,13 @@ fun ClientConfigCard(
                     onClick = { clipboard.setText(AnnotatedString(state.generatedConfig)) },
                     modifier = Modifier.testTag("setup_copy_config"),
                 ) {
-                    Text("Copy config")
+                    Text(stringResource(R.string.setup_copy_config))
                 }
                 Button(
                     onClick = onDismissBindRecommendation,
                     modifier = Modifier.testTag("setup_dismiss_bind_recommendation"),
                 ) {
-                    Text("Dismiss bind-all hint")
+                    Text(stringResource(R.string.setup_dismiss_bind_hint))
                 }
             }
         }

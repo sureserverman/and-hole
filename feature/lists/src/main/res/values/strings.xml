@@ -19,4 +19,18 @@
     <string name="lists_last_error_label">Error</string>
     <string name="lists_last_result">Result</string>
     <string name="lists_refreshing">Refreshing…</string>
+    <string name="lists_empty_hint">Tap the + above to add a custom list URL, or restore the bundled defaults (StevenBlack + curated catalog).</string>
+    <string name="lists_restore_defaults">Restore default catalog</string>
+    <string name="lists_composition">Composition</string>
+    <string name="lists_active_count">%1$d active</string>
+    <string name="lists_category_ads">ads</string>
+    <string name="lists_category_trackers">trackers</string>
+    <string name="lists_category_malware">malware</string>
+    <string name="lists_status_off">Off</string>
+    <string name="lists_status_failed">Failed</string>
+    <string name="lists_status_stale">Stale</string>
+    <string name="lists_status_new">New</string>
+    <string name="lists_status_healthy">Healthy</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
 </resources>

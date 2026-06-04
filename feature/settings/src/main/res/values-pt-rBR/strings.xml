@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">Backup e restauração</string>
+    <string name="settings_backup_body">Exportar/importar (manual) inclui URLs de listas de anúncios, regras personalizadas e registros DNS locais. O backup automático da plataforma exclui o banco de dados Room (registro de consultas, snapshots compilados e caches) para evitar restaurar dados de execução desatualizados. Importar limpa os dados atuais do banco antes de aplicar o arquivo; execute Listas → Atualizar após a importação.</string>
+    <string name="settings_export">Exportar JSON</string>
+    <string name="settings_import">Importar JSON</string>
+    <string name="settings_oem_battery_title">Bateria / OEM</string>
+    <string name="settings_oem_battery_body">Se o listener parar após alguns minutos ou nunca iniciar com a inicialização automática, abra Configurações do sistema → Apps → And-hole Android → Bateria e escolha Sem restrições (wording varies: MIUI "Sem restrições", Samsung "Sem restrições"). Economizadores agressivos podem encerrar serviços em primeiro plano. Notas completas: docs/OEM-FGS-RELIABILITY.md no repositório e MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">Clientes VPN (avançado)</string>
+    <string name="settings_dns_bind_all_body">Escuta em todas as interfaces (0.0.0.0) em vez de apenas loopback (127.0.0.1). Use quando outro app (ex.: sing-box) não conseguir alcançar 127.0.0.1 nesta porta, mesmo que os registros do And-hole mostrem consultas — o roteamento Android VPN/tun pode enviar DNS para um endereço tun local enquanto os registros ainda exibem 127.0.0.1. Aviso: expõe o DNS em todas as interfaces locais (Wi‑Fi/LAN quando conectado); habilite apenas brevemente em redes confiáveis.</string>
+    <string name="settings_title">Configurações</string>
+    <string name="settings_subtitle">preferências · upstream · privacidade</string>
+    <string name="settings_dns_listener">Listener DNS</string>
+    <string name="settings_dns_listener_body">Inicie o serviço em primeiro plano para escutar em 127.0.0.1 (veja Início para a porta). Use Parar quando não precisar mais do DNS loopback.</string>
+    <string name="settings_start_listener">Iniciar listener DNS</string>
+    <string name="settings_stop_listener">Parar listener DNS</string>
+    <string name="settings_dns_controls_unavailable">Os controles DNS não estão disponíveis neste contexto de compilação.</string>
+    <string name="settings_upstream_resolvers">Resolvedores upstream (DoT)</string>
+    <string name="settings_no_resolvers">Nenhum resolvedor configurado.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Editar</string>
+    <string name="settings_move_up">Mover para cima</string>
+    <string name="settings_move_down">Mover para baixo</string>
+    <string name="settings_delete">Excluir</string>
+    <string name="settings_enabled">Habilitado</string>
+    <string name="settings_add_resolver">Adicionar resolvedor</string>
+    <string name="settings_edit_resolver">Editar resolvedor</string>
+    <string name="settings_save_resolver">Salvar resolvedor</string>
+    <string name="settings_transport_kind">Tipo de transporte</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ O DNS UDP simples não é criptografado. Use somente em redes confiáveis.</string>
+    <string name="settings_label">Rótulo</string>
+    <string name="settings_host">Host</string>
+    <string name="settings_port">Porta</string>
+    <string name="settings_tls_server_name">Nome do servidor TLS (opcional)</string>
+    <string name="settings_doh_path">Caminho DoH</string>
+    <string name="settings_reset">Redefinir</string>
+    <string name="settings_dns_engine">Mecanismo DNS</string>
+    <string name="settings_dns_engine_body">Configurações do mecanismo alinhadas ao Pi-hole — formato de resposta de bloqueio, cache em memória e opt-in de DNSSEC. As alterações são aplicadas na próxima reconstrução do listener (em ~2 s).</string>
+    <string name="settings_blocking_response_mode">Modo de resposta de bloqueio</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (padrão)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · sem resposta</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · sem resposta</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · literal A / AAAA configurado</string>
+    <string name="settings_blocking_ipv4_label">Literal IPv4 (ex.: 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">Literal IPv6 (ex.: fd00::1)</string>
+    <string name="settings_dns_cache">Cache DNS</string>
+    <string name="settings_cache_max_entries">Máx. de entradas: %1$d (0 = desabilitado)</string>
+    <string name="settings_cache_ttl_ceiling">Limite de TTL: %1$ds (0 = passagem)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">Solicita respostas validadas por DNSSEC dos resolvedores upstream. Melhor esforço: o mecanismo no dispositivo encaminha os bits AD/DO, mas não revalida. A confiança depende do upstream.</string>
+    <string name="settings_rate_limit">Limite de taxa</string>
+    <string name="settings_rate_limit_body">Limite global de consultas no estilo Pi-hole; o controlador responde REFUSED acima do limite. 0 desabilita. O padrão do Pi-hole é 1000 consultas por 60 s.</string>
+    <string name="settings_rate_max">Máx.: %1$d consultas (0 = desabilitado)</string>
+    <string name="settings_rate_window">Janela: %1$ds</string>
+    <string name="settings_privacy">Privacidade</string>
+    <string name="settings_privacy_body">Controla o que o registro de consultas grava. Níveis alinhados ao Pi-hole: OFF registra tudo; HIDE_DOMAINS registra cada consulta, mas mascara o qname como ***; ANONYMOUS não registra nada. O top-N do painel também respeita o nível.</string>
+    <string name="settings_privacy_off_body">Registrar tudo (padrão)</string>
+    <string name="settings_privacy_hide_domains_body">Mascarar qname; contagens e tempo ainda são registrados</string>
+    <string name="settings_privacy_anonymous_body">Não registrar nenhuma consulta</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_auto">Seguir sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_theme_high_contrast">Alto contraste</string>
+    <string name="settings_app_lock">Bloqueio do app</string>
+    <string name="settings_app_lock_title">Exigir desbloqueio para abrir o app</string>
+    <string name="settings_app_lock_body">Solicita biometria (ou PIN/padrão do dispositivo) antes de exibir qualquer tela. Equivalente individual do app ao Pi-hole\'s web admin password.</string>
+    <string name="settings_boot">Inicialização</string>
+    <string name="settings_boot_body">Iniciar o listener DNS automaticamente após a inicialização do dispositivo</string>
+    <string name="settings_query_log_retention">Retenção do registro de consultas</string>
+    <string name="settings_query_log_retention_body">Controla por quanto tempo os registros de consultas são mantidos no dispositivo. Valores menores reduzem o uso de armazenamento.</string>
+    <string name="settings_keep_days">Manter dias: %1$d (0 = sempre)</string>
+    <string name="settings_max_rows">Máx. de linhas: %1$d (0 = ilimitado)</string>
+    <string name="settings_diagnostics">Diagnósticos</string>
+    <string name="settings_diagnostics_body">Stream ao vivo do serviço DNS em primeiro plano e do mecanismo de atualização. Limpo ao reiniciar o app. %1$d evento(s).</string>
+    <string name="settings_clear_tail">Limpar tail</string>
+    <string name="settings_diagnostics_empty">Nenhum evento ainda — o serviço DNS e o mecanismo de atualização emitirão aqui durante a execução.</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">Copia de seguridad y restauración</string>
+    <string name="settings_backup_body">La exportación/importación (manual) incluye las URLs de listas de anuncios, las reglas personalizadas y los registros DNS locales. La copia de seguridad automática de la plataforma excluye la base de datos Room (registro de consultas, instantáneas compiladas y cachés) para evitar restaurar datos de ejecución obsoletos. La importación borra los datos actuales de la base de datos antes de aplicar el archivo; ejecuta Listas → Actualizar después de importar.</string>
+    <string name="settings_export">Exportar JSON</string>
+    <string name="settings_import">Importar JSON</string>
+    <string name="settings_oem_battery_title">Batería / OEM</string>
+    <string name="settings_oem_battery_body">Si el listener se detiene después de unos minutos o nunca arranca desde el inicio automático, abre los Ajustes del sistema → Apps → And-hole Android → Batería y elige Sin restricciones (el texto varía: MIUI «Sin restricciones», Samsung «Sin restricciones»). Los ahorradores agresivos pueden matar los servicios en primer plano. Notas adicionales: docs/OEM-FGS-RELIABILITY.md en el repositorio, y MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">Clientes VPN (avanzado)</string>
+    <string name="settings_dns_bind_all_body">Escucha en todas las interfaces (0.0.0.0) en lugar de solo en loopback (127.0.0.1). Úsalo cuando otra app (p. ej. sing-box) no pueda alcanzar 127.0.0.1 en este puerto aunque los registros de And-hole muestren consultas — el enrutamiento VPN/tun de Android puede enviar DNS a una dirección tun local mientras los registros siguen mostrando 127.0.0.1. Advertencia: expone el DNS en todas las interfaces locales (Wi‑Fi/LAN cuando está conectado); actívalo brevemente solo en redes de confianza.</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle">preferencias · upstream · privacidad</string>
+    <string name="settings_dns_listener">Listener DNS</string>
+    <string name="settings_dns_listener_body">Inicia el servicio en primer plano para escuchar en 127.0.0.1 (consulta el puerto en Inicio). Usa Detener cuando ya no necesites DNS en loopback.</string>
+    <string name="settings_start_listener">Iniciar listener DNS</string>
+    <string name="settings_stop_listener">Detener listener DNS</string>
+    <string name="settings_dns_controls_unavailable">Los controles DNS no están disponibles en este contexto de compilación.</string>
+    <string name="settings_upstream_resolvers">Resolvers upstream (DoT)</string>
+    <string name="settings_no_resolvers">No hay resolvers configurados.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Editar</string>
+    <string name="settings_move_up">Subir</string>
+    <string name="settings_move_down">Bajar</string>
+    <string name="settings_delete">Eliminar</string>
+    <string name="settings_enabled">Habilitado</string>
+    <string name="settings_add_resolver">Añadir resolver</string>
+    <string name="settings_edit_resolver">Editar resolver</string>
+    <string name="settings_save_resolver">Guardar resolver</string>
+    <string name="settings_transport_kind">Tipo de transporte</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ El DNS UDP sin cifrar no es seguro. Úsalo solo en redes de confianza.</string>
+    <string name="settings_label">Etiqueta</string>
+    <string name="settings_host">Host</string>
+    <string name="settings_port">Puerto</string>
+    <string name="settings_tls_server_name">Nombre de servidor TLS (opcional)</string>
+    <string name="settings_doh_path">Ruta DoH</string>
+    <string name="settings_reset">Restablecer</string>
+    <string name="settings_dns_engine">Motor DNS</string>
+    <string name="settings_dns_engine_body">Configuración del motor alineada con Pi-hole — forma de respuesta de bloqueo, caché en memoria y opt-in de DNSSEC. Los cambios se aplican en la próxima reconstrucción del listener (en ~2 s).</string>
+    <string name="settings_blocking_response_mode">Modo de respuesta de bloqueo</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (predeterminado)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · sin respuesta</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · sin respuesta</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · literal A / AAAA configurado</string>
+    <string name="settings_blocking_ipv4_label">Literal IPv4 (p. ej. 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">Literal IPv6 (p. ej. fd00::1)</string>
+    <string name="settings_dns_cache">Caché DNS</string>
+    <string name="settings_cache_max_entries">Máx. entradas: %1$d (0 = desactivado)</string>
+    <string name="settings_cache_ttl_ceiling">Techo TTL: %1$ds (0 = sin límite)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">Solicita respuestas validadas por DNSSEC a los resolvers upstream. Mejor esfuerzo: el motor del dispositivo reenvía los bits AD/DO pero no revalida. La confianza depende del upstream.</string>
+    <string name="settings_rate_limit">Límite de velocidad</string>
+    <string name="settings_rate_limit_body">Límite global de consultas al estilo Pi-hole; el controlador responde REFUSED por encima del límite. 0 desactiva. El valor predeterminado de Pi-hole es 1000 consultas por 60 s.</string>
+    <string name="settings_rate_max">Máx.: %1$d consultas (0 = desactivado)</string>
+    <string name="settings_rate_window">Ventana: %1$ds</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_privacy_body">Controla qué registra el log de consultas. Niveles alineados con Pi-hole: OFF registra todo; HIDE_DOMAINS registra cada consulta pero enmascara el qname como ***; ANONYMOUS no registra nada. El top-N del panel también respeta el nivel.</string>
+    <string name="settings_privacy_off_body">Registrar todo (predeterminado)</string>
+    <string name="settings_privacy_hide_domains_body">Enmascarar qname; se siguen registrando conteos y tiempos</string>
+    <string name="settings_privacy_anonymous_body">No registrar ninguna consulta</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_auto">Seguir el sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_high_contrast">Alto contraste</string>
+    <string name="settings_app_lock">Bloqueo de app</string>
+    <string name="settings_app_lock_title">Requerir desbloqueo para abrir la app</string>
+    <string name="settings_app_lock_body">Solicita biometría (o PIN/patrón del dispositivo) antes de mostrar cualquier pantalla. Equivalente de un solo dispositivo a la contraseña de administración web de Pi-hole\'s.</string>
+    <string name="settings_boot">Inicio automático</string>
+    <string name="settings_boot_body">Iniciar el listener DNS automáticamente tras el arranque del dispositivo</string>
+    <string name="settings_query_log_retention">Retención del registro de consultas</string>
+    <string name="settings_query_log_retention_body">Controla durante cuánto tiempo se conservan los registros de consultas en el dispositivo. Los valores más bajos reducen el uso de almacenamiento.</string>
+    <string name="settings_keep_days">Conservar días: %1$d (0 = para siempre)</string>
+    <string name="settings_max_rows">Máx. filas: %1$d (0 = ilimitado)</string>
+    <string name="settings_diagnostics">Diagnósticos</string>
+    <string name="settings_diagnostics_body">Seguimiento en vivo del servicio DNS en primer plano y del motor de actualización. Se borra al reiniciar la app. %1$d evento(s).</string>
+    <string name="settings_clear_tail">Borrar seguimiento</string>
+    <string name="settings_diagnostics_empty">Aún no hay eventos — el servicio DNS y el motor de actualización emitirán aquí mientras se ejecutan.</string>
+</resources>

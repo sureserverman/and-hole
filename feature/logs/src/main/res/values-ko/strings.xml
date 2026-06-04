@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">도메인 검색</string>
+    <string name="logs_filter_all">전체</string>
+    <string name="logs_filter_blocked">차단됨</string>
+    <string name="logs_filter_allowed">허용됨</string>
+    <string name="logs_filter_pass">통과</string>
+    <string name="logs_title">로그</string>
+    <string name="logs_subtitle_streaming">스트리밍 · %1$d 확인됨</string>
+    <string name="logs_export">내보내기</string>
+    <string name="logs_clear">지우기</string>
+    <string name="logs_tailing">실시간 스트림 추적 중</string>
+    <string name="logs_export_dialog_title">로그 내보내기</string>
+    <string name="logs_export_dialog_body">공유할 형식을 선택하세요.</string>
+    <string name="logs_clear_dialog_title">로그를 지우시겠습니까?</string>
+    <string name="logs_clear_dialog_body">이 기기의 저장된 쿼리 로그 항목이 모두 삭제됩니다.</string>
+    <string name="logs_clear_confirm">지우기</string>
+    <string name="logs_cancel">취소</string>
+    <string name="logs_header_time">시간</string>
+    <string name="logs_header_domain">도메인 / 소스</string>
+    <string name="logs_header_type">유형</string>
+    <string name="logs_header_result">결과</string>
+    <string name="logs_top_blocked_24h">상위 차단 항목 (24시간)</string>
+    <string name="logs_decisions">결정</string>
+    <string name="logs_no_decisions_yet">아직 결정 없음</string>
+    <string name="logs_top_allowed">상위 허용 항목: %1$s</string>
+    <string name="logs_none">없음</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

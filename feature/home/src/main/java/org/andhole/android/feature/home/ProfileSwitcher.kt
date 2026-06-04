@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.andhole.android.core.designsystem.components.AhCard
@@ -54,7 +55,7 @@ fun ProfileSwitcher(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Profile",
+                text = stringResource(R.string.home_profile),
                 style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                 color = AhTheme.colors.text,
             )
@@ -69,7 +70,7 @@ fun ProfileSwitcher(
                 }
                 items(listOf("__new__")) {
                     ProfileChip(
-                        label = "+ New",
+                        label = stringResource(R.string.home_profile_new),
                         active = false,
                         onClick = {
                             draftName = ""
@@ -85,12 +86,12 @@ fun ProfileSwitcher(
     if (showCreate) {
         AlertDialog(
             onDismissRequest = { showCreate = false },
-            title = { Text("New profile") },
+            title = { Text(stringResource(R.string.home_profile_dialog_title)) },
             text = {
                 OutlinedTextField(
                     value = draftName,
                     onValueChange = { draftName = it },
-                    label = { Text("Name (e.g. Work, Travel)") },
+                    label = { Text(stringResource(R.string.home_profile_name_label)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -107,10 +108,10 @@ fun ProfileSwitcher(
                         }
                     },
                     modifier = Modifier.testTag("profile_create_confirm"),
-                ) { Text("Create") }
+                ) { Text(stringResource(R.string.home_profile_create)) }
             },
             dismissButton = {
-                TextButton(onClick = { showCreate = false }) { Text("Cancel") }
+                TextButton(onClick = { showCreate = false }) { Text(stringResource(R.string.home_profile_cancel)) }
             },
         )
     }

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_screen_title">Règles</string>
+    <string name="rules_add">Ajouter</string>
+    <string name="rules_empty">Aucune règle personnalisée. Appuyez sur Ajouter, ou autorisez/bloquez des domaines depuis l\'onglet Journaux.</string>
+    <string name="rules_add_rule_title">Ajouter une règle</string>
+    <string name="rules_domain_hint">Domaine ou expression régulière</string>
+    <string name="rules_exact">Exact</string>
+    <string name="rules_regex">Regex</string>
+    <string name="rules_section_custom">Règles personnalisées</string>
+    <string name="rules_no_custom_rules">Aucune règle de correspondance personnalisée. Le DNS local ci-dessous s\'applique toujours.</string>
+    <string name="rules_section_local">DNS local (A / AAAA)</string>
+    <string name="rules_local_help">Réponses statiques avant les listes de blocage et le serveur amont. Utilisez un nom d\'hôte ou un FQDN.</string>
+    <string name="rules_local_empty">Aucun enregistrement statique.</string>
+    <string name="rules_add_local_record">Ajouter un enregistrement local</string>
+    <string name="rules_add_local_title">Ajouter un enregistrement local</string>
+    <string name="rules_local_name_hint">Nom (ex. router.lan)</string>
+    <string name="rules_local_value_hint">Adresse IPv4 ou IPv6</string>
+    <string name="rules_local_ttl_hint">TTL (secondes)</string>
+    <string name="rules_allow">Autoriser</string>
+    <string name="rules_block">Bloquer</string>
+    <string name="rules_save">Enregistrer</string>
+    <string name="rules_cancel">Annuler</string>
+    <string name="rules_delete">Supprimer</string>
+    <string name="rules_enabled">Activée</string>
+    <string name="rules_disabled">Désactivée</string>
+    <string name="rules_wildcard_helper">Assistant joker</string>
+    <string name="rules_wildcard_on_hint">Encapsule votre saisie pour qu\'elle corresponde à l\'apex et à tout sous-domaine</string>
+    <string name="rules_wildcard_off_hint">Regex brute — doit correspondre à un FQDN normalisé se terminant par \'.\'</string>
+    <string name="rules_wildcard_preview">Enregistré sous : %1$s</string>
+    <string name="rules_bulk_add">Ajout en masse</string>
+    <string name="rules_tab_local">DNS local</string>
+    <string name="rules_add_local_chip">+ DNS local</string>
+    <string name="rules_add_allow_chip">+ Autoriser</string>
+    <string name="rules_add_deny_chip">+ Refuser</string>
+    <string name="rules_deny">Refuser</string>
+    <string name="rules_rule_subtitle">%1$s · %2$s</string>
+    <string name="rules_rule_subtitle_comment"> · %1$s</string>
+    <string name="rules_local_value_ttl">%1$s · ttl=%2$d</string>
+</resources>

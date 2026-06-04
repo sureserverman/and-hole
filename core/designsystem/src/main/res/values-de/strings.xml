@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_block_copy">Kopieren</string>
+    <string name="status_orb_protected">Geschützt</string>
+    <string name="status_orb_idle">Inaktiv</string>
+</resources>

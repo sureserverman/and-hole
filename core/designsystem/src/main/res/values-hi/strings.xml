@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_block_copy">कॉपी करें</string>
+    <string name="status_orb_protected">सुरक्षित</string>
+    <string name="status_orb_idle">निष्क्रिय</string>
+</resources>

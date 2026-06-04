@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">Rechercher un domaine</string>
+    <string name="logs_filter_all">Tout</string>
+    <string name="logs_filter_blocked">Bloquées</string>
+    <string name="logs_filter_allowed">Autorisées</string>
+    <string name="logs_filter_pass">Passées</string>
+    <string name="logs_title">Journaux</string>
+    <string name="logs_subtitle_streaming">diffusion · %1$d vues</string>
+    <string name="logs_export">Exporter</string>
+    <string name="logs_clear">Effacer</string>
+    <string name="logs_tailing">Suivi du flux en direct</string>
+    <string name="logs_export_dialog_title">Exporter les journaux</string>
+    <string name="logs_export_dialog_body">Choisissez un format pour partager.</string>
+    <string name="logs_clear_dialog_title">Effacer les journaux ?</string>
+    <string name="logs_clear_dialog_body">Cela supprimera toutes les entrées de journal de requêtes enregistrées sur cet appareil.</string>
+    <string name="logs_clear_confirm">Effacer</string>
+    <string name="logs_cancel">Annuler</string>
+    <string name="logs_header_time">Heure</string>
+    <string name="logs_header_domain">Domaine / source</string>
+    <string name="logs_header_type">Type</string>
+    <string name="logs_header_result">Rés.</string>
+    <string name="logs_top_blocked_24h">Plus bloqués (24h)</string>
+    <string name="logs_decisions">décisions</string>
+    <string name="logs_no_decisions_yet">aucune décision pour l\'instant</string>
+    <string name="logs_top_allowed">Plus autorisés : %1$s</string>
+    <string name="logs_none">aucun</string>
+    <string name="logs_cache_upstream">cache=%1$d · amont=%2$d</string>
+</resources>

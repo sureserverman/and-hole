@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -28,26 +29,26 @@ fun DashboardTilesRow(state: HomeDashboardState, modifier: Modifier = Modifier) 
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         StatTile(
-            title = "Queries · 24h",
+            title = stringResource(R.string.home_tile_queries_24h),
             value = state.totalLast24h.toString(),
-            sub = "all decisions",
+            sub = stringResource(R.string.home_tile_queries_24h_sub),
             modifier = Modifier
                 .weight(1f)
                 .testTag("home_tile_total"),
         )
         StatTile(
-            title = "Blocked",
+            title = stringResource(R.string.home_tile_blocked),
             value = state.blockedLast24h.toString(),
-            sub = "of all queries",
+            sub = stringResource(R.string.home_tile_blocked_sub),
             valueColor = AhTheme.colors.blocked,
             modifier = Modifier
                 .weight(1f)
                 .testTag("home_tile_blocked"),
         )
         StatTile(
-            title = "% Blocked",
+            title = stringResource(R.string.home_tile_percent_blocked),
             value = "${state.percentBlocked}%",
-            sub = "share",
+            sub = stringResource(R.string.home_tile_percent_blocked_sub),
             modifier = Modifier
                 .weight(1f)
                 .testTag("home_tile_percent"),
@@ -71,12 +72,12 @@ fun QueriesOverTimeChartCard(state: HomeDashboardState, modifier: Modifier = Mod
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Queries over 24h",
+                    text = stringResource(R.string.home_chart_queries_over_24h),
                     style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                     color = AhTheme.colors.text,
                 )
                 Text(
-                    text = "blocked · $blockedSum",
+                    text = stringResource(R.string.home_chart_blocked_total, blockedSum),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textMute,
                     modifier = Modifier.testTag("home_queries_chart_blocked_total"),
@@ -84,7 +85,7 @@ fun QueriesOverTimeChartCard(state: HomeDashboardState, modifier: Modifier = Mod
             }
             if (totals.isEmpty()) {
                 Text(
-                    text = "No queries logged in the last 24 hours.",
+                    text = stringResource(R.string.home_chart_no_queries),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -109,7 +110,7 @@ fun QueriesOverTimeChartCard(state: HomeDashboardState, modifier: Modifier = Mod
 @Composable
 fun TopBlockedCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
     TopDomainCard(
-        title = "Top blocked",
+        title = stringResource(R.string.home_top_blocked),
         items = state.topBlocked,
         modifier = modifier.testTag("home_top_blocked_card"),
         emphasis = AhTheme.colors.blocked,
@@ -119,7 +120,7 @@ fun TopBlockedCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
 @Composable
 fun TopAllowedCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
     TopDomainCard(
-        title = "Top allowed",
+        title = stringResource(R.string.home_top_allowed),
         items = state.topAllowed,
         modifier = modifier.testTag("home_top_allowed_card"),
         emphasis = AhTheme.colors.accent,
@@ -143,7 +144,7 @@ private fun TopDomainCard(
             )
             if (items.isEmpty()) {
                 Text(
-                    text = "Nothing yet.",
+                    text = stringResource(R.string.home_nothing_yet),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -190,14 +191,13 @@ fun TopAppsCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Top apps",
+                text = stringResource(R.string.home_top_apps),
                 style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                 color = AhTheme.colors.text,
             )
             if (state.topApps.isEmpty()) {
                 Text(
-                    text = "No per-app attribution recorded yet. Most queries route through " +
-                        "Android's system resolver and are labeled \"system\".",
+                    text = stringResource(R.string.home_top_apps_empty),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -217,7 +217,7 @@ fun TopAppsCard(state: HomeDashboardState, modifier: Modifier = Modifier) {
                                 modifier = Modifier.weight(1f),
                             )
                             Text(
-                                text = "${app.hits} · ${app.blocked} blocked",
+                                text = stringResource(R.string.home_app_hits_blocked, app.hits, app.blocked),
                                 style = AhTheme.text.monoCaption,
                                 color = AhTheme.colors.textMute,
                             )
@@ -247,14 +247,13 @@ fun SuggestedRulesCard(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Suggested rules",
+                text = stringResource(R.string.home_suggested_rules),
                 style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                 color = AhTheme.colors.text,
             )
             if (state.suggestedRules.isEmpty()) {
                 Text(
-                    text = "Nothing suggested yet — domains forwarded ≥ 20 times in the last " +
-                        "24h that aren't already blocked will appear here.",
+                    text = stringResource(R.string.home_suggested_rules_empty),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -275,7 +274,7 @@ fun SuggestedRulesCard(
                                 maxLines = 1,
                             )
                             Text(
-                                text = "${hit.hits} hits in 24h",
+                                text = stringResource(R.string.home_hits_in_24h, hit.hits),
                                 style = AhTheme.text.monoCaption,
                                 color = AhTheme.colors.textMute,
                             )
@@ -284,7 +283,7 @@ fun SuggestedRulesCard(
                             onClick = { onDeny(hit.qname) },
                             modifier = Modifier.testTag("home_suggested_deny_${hit.qname}"),
                         ) {
-                            Text(text = "Block", style = AhTheme.text.pill)
+                            Text(text = stringResource(R.string.home_block), style = AhTheme.text.pill)
                         }
                     }
                 }
@@ -303,13 +302,13 @@ fun QtypeBreakdownCard(state: HomeDashboardState, modifier: Modifier = Modifier)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "Query types",
+                text = stringResource(R.string.home_query_types),
                 style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                 color = AhTheme.colors.text,
             )
             if (state.qtypeBreakdown.isEmpty()) {
                 Text(
-                    text = "No queries yet.",
+                    text = stringResource(R.string.home_no_queries_yet),
                     style = AhTheme.text.monoCaption,
                     color = AhTheme.colors.textDim,
                 )
@@ -327,7 +326,7 @@ fun QtypeBreakdownCard(state: HomeDashboardState, modifier: Modifier = Modifier)
                             modifier = Modifier.weight(1f),
                         )
                         Text(
-                            text = "${share.hits} · ${share.hits * 100 / total}%",
+                            text = stringResource(R.string.home_qtype_hits_percent, share.hits, share.hits * 100 / total),
                             style = AhTheme.text.monoCaption,
                             color = AhTheme.colors.textMute,
                         )

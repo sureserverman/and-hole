@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole</string>
+    <string name="notification_channel_dns_title">DNS सेवा</string>
+    <string name="notification_channel_dns_description">लूपबैक पर फ़ोरग्राउंड रिज़ॉल्वर</string>
+    <string name="notification_dns_running_title">DNS रिज़ॉल्वर चल रहा है</string>
+    <string name="notification_dns_running_text">लूपबैक पर सुन रहा है</string>
+    <string name="unlock_required">अनलॉक आवश्यक है।</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_rules">नियम</string>
+    <string name="nav_logs">लॉग</string>
+    <string name="nav_lists">सूचियाँ</string>
+    <string name="nav_settings">सेटिंग्स</string>
+</resources>

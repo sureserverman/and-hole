@@ -209,14 +209,14 @@ fun RulesScreen(vm: RulesViewModel) {
                             FilterChip(
                                 selected = draftWildcard,
                                 onClick = { draftWildcard = !draftWildcard },
-                                label = { Text("Wildcard helper") },
+                                label = { Text(stringResource(R.string.rules_wildcard_helper)) },
                                 modifier = Modifier.testTag("rules_add_wildcard"),
                             )
                             Text(
                                 text = if (draftWildcard) {
-                                    "Wraps your input so it matches the apex and any subdomain"
+                                    stringResource(R.string.rules_wildcard_on_hint)
                                 } else {
-                                    "Raw regex — must match a normalized FQDN ending in '.'"
+                                    stringResource(R.string.rules_wildcard_off_hint)
                                 },
                                 style = AhTheme.text.monoCaption,
                                 color = AhTheme.colors.textMute,
@@ -225,7 +225,7 @@ fun RulesScreen(vm: RulesViewModel) {
                         }
                         if (draftWildcard && draftValue.trim().isNotEmpty()) {
                             Text(
-                                text = "Saved as: ${wildcardWrap(draftValue.trim())}",
+                                text = stringResource(R.string.rules_wildcard_preview, wildcardWrap(draftValue.trim())),
                                 style = AhTheme.text.monoCaption,
                                 color = AhTheme.colors.textDim,
                                 modifier = Modifier.testTag("rules_add_wildcard_preview"),
@@ -251,7 +251,7 @@ fun RulesScreen(vm: RulesViewModel) {
                     enabled = draftValue.trim().isNotEmpty(),
                     modifier = Modifier.testTag("rules_add_confirm"),
                 ) {
-                    Text(if (multiLine) "Bulk add" else stringResource(R.string.rules_save))
+                    Text(if (multiLine) stringResource(R.string.rules_bulk_add) else stringResource(R.string.rules_save))
                 }
             },
             dismissButton = {
@@ -346,9 +346,9 @@ private fun TabRow(active: RulesTab, onSelect: (RulesTab) -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        TabItem(label = "Exact", selected = active == RulesTab.Exact) { onSelect(RulesTab.Exact) }
-        TabItem(label = "Regex", selected = active == RulesTab.Regex) { onSelect(RulesTab.Regex) }
-        TabItem(label = "Local DNS", selected = active == RulesTab.Local) { onSelect(RulesTab.Local) }
+        TabItem(label = stringResource(R.string.rules_exact), selected = active == RulesTab.Exact) { onSelect(RulesTab.Exact) }
+        TabItem(label = stringResource(R.string.rules_regex), selected = active == RulesTab.Regex) { onSelect(RulesTab.Regex) }
+        TabItem(label = stringResource(R.string.rules_tab_local), selected = active == RulesTab.Local) { onSelect(RulesTab.Local) }
     }
     Box(
         modifier = Modifier
@@ -396,14 +396,14 @@ private fun ActionChips(
     ) {
         if (tab == RulesTab.Local) {
             Pill(
-                text = "+ Local DNS",
+                text = stringResource(R.string.rules_add_local_chip),
                 variant = PillVariant.Ghost,
                 onClick = onAddLocal,
                 modifier = Modifier.testTag("rules_add_local_button"),
             )
         } else {
-            Pill(text = "+ Allow", variant = PillVariant.Ghost, onClick = onAllow)
-            Pill(text = "+ Deny", variant = PillVariant.Danger, onClick = onDeny)
+            Pill(text = stringResource(R.string.rules_add_allow_chip), variant = PillVariant.Ghost, onClick = onAllow)
+            Pill(text = stringResource(R.string.rules_add_deny_chip), variant = PillVariant.Danger, onClick = onDeny)
         }
     }
 }
@@ -487,8 +487,12 @@ private fun RuleRow(
                     color = c.text,
                     maxLines = 1,
                 )
+                val decision = if (isAllow) stringResource(R.string.rules_allow) else stringResource(R.string.rules_deny)
+                val kindLabel = rule.kind.removeSuffix("_allow").removeSuffix("_deny")
+                val commentSuffix = rule.comment?.takeIf { it.isNotBlank() }
+                    ?.let { stringResource(R.string.rules_rule_subtitle_comment, it) } ?: ""
                 Text(
-                    text = "${if (isAllow) "Allow" else "Deny"} · ${rule.kind.removeSuffix("_allow").removeSuffix("_deny")}${rule.comment?.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""}",
+                    text = stringResource(R.string.rules_rule_subtitle, decision, kindLabel) + commentSuffix,
                     style = AhTheme.text.monoCaption,
                     color = c.textMute,
                     maxLines = 1,
@@ -546,7 +550,7 @@ private fun LocalRow(
                     maxLines = 1,
                 )
                 Text(
-                    text = "${record.value} · ttl=${record.ttl}",
+                    text = stringResource(R.string.rules_local_value_ttl, record.value, record.ttl),
                     style = AhTheme.text.monoCaption,
                     color = c.textMute,
                     maxLines = 1,

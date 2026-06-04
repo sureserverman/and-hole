@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole (debug)</string>
+    <string name="notification_channel_dns_title">Service DNS</string>
+    <string name="notification_channel_dns_description">Résolveur en avant-plan sur l\'interface de bouclage</string>
+    <string name="notification_dns_running_title">Résolveur DNS en cours d\'exécution</string>
+    <string name="notification_dns_running_text">En écoute sur l\'interface de bouclage</string>
+    <string name="unlock_required">Déverrouillage requis.</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_rules">Règles</string>
+    <string name="nav_logs">Journaux</string>
+    <string name="nav_lists">Listes</string>
+    <string name="nav_settings">Paramètres</string>
+</resources>

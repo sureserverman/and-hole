@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole (debug)</string>
+    <string name="notification_channel_dns_title">Serviço DNS</string>
+    <string name="notification_channel_dns_description">Resolvedor em primeiro plano no loopback</string>
+    <string name="notification_dns_running_title">Resolvedor DNS em execução</string>
+    <string name="notification_dns_running_text">Aguardando conexões no loopback</string>
+    <string name="unlock_required">Desbloqueio necessário.</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_rules">Regras</string>
+    <string name="nav_logs">Registros</string>
+    <string name="nav_lists">Listas</string>
+    <string name="nav_settings">Configurações</string>
+</resources>

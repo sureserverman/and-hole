@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">Domain suchen</string>
+    <string name="logs_filter_all">Alle</string>
+    <string name="logs_filter_blocked">Gesperrt</string>
+    <string name="logs_filter_allowed">Erlaubt</string>
+    <string name="logs_filter_pass">Durchgeleitet</string>
+    <string name="logs_title">Protokolle</string>
+    <string name="logs_subtitle_streaming">streaming · %1$d gesehen</string>
+    <string name="logs_export">Exportieren</string>
+    <string name="logs_clear">Löschen</string>
+    <string name="logs_tailing">Live-Stream verfolgen</string>
+    <string name="logs_export_dialog_title">Protokolle exportieren</string>
+    <string name="logs_export_dialog_body">Format zum Teilen auswählen.</string>
+    <string name="logs_clear_dialog_title">Protokolle löschen?</string>
+    <string name="logs_clear_dialog_body">Alle gespeicherten Anfrage-Protokolleinträge auf diesem Gerät werden gelöscht.</string>
+    <string name="logs_clear_confirm">Löschen</string>
+    <string name="logs_cancel">Abbrechen</string>
+    <string name="logs_header_time">Zeit</string>
+    <string name="logs_header_domain">Domain / Quelle</string>
+    <string name="logs_header_type">Typ</string>
+    <string name="logs_header_result">Erg.</string>
+    <string name="logs_top_blocked_24h">Top gesperrt (24 h)</string>
+    <string name="logs_decisions">Entscheidungen</string>
+    <string name="logs_no_decisions_yet">noch keine Entscheidungen</string>
+    <string name="logs_top_allowed">Top erlaubt: %1$s</string>
+    <string name="logs_none">keine</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

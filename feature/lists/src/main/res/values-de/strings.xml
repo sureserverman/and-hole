@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">Listen</string>
+    <string name="lists_enabled">Aktiviert</string>
+    <string name="lists_add_source">Listen-URL hinzufügen</string>
+    <string name="lists_refresh_now">Listen aktualisieren</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">Hinzufügen</string>
+    <string name="lists_cancel">Abbrechen</string>
+    <string name="lists_save">Speichern</string>
+    <string name="lists_delete">Entfernen</string>
+    <string name="lists_empty">Noch keine Adlist-Quellen. URL hinzufügen, um Sperrlisten herunterzuladen.</string>
+    <string name="lists_invalid_url">Bitte eine http(s)-URL eingeben</string>
+    <string name="lists_last_ok">Zuletzt OK</string>
+    <string name="lists_needs_update">Aktualisierung erforderlich</string>
+    <string name="lists_needs_update_detail_never">Noch nicht erfolgreich abgerufen</string>
+    <string name="lists_needs_update_detail_stale">Letzte erfolgreiche Aktualisierung war vor mehr als 7 Tagen</string>
+    <string name="lists_needs_update_detail_error">Letzte Aktualisierung fehlgeschlagen; siehe Fehler unten</string>
+    <string name="lists_last_error_label">Fehler</string>
+    <string name="lists_last_result">Ergebnis</string>
+    <string name="lists_refreshing">Wird aktualisiert…</string>
+    <string name="lists_empty_hint">Tippen Sie oben auf +, um eine benutzerdefinierte Listen-URL hinzuzufügen, oder stellen Sie die mitgelieferten Standardlisten wieder her (StevenBlack + kuratierter Katalog).</string>
+    <string name="lists_restore_defaults">Standardkatalog wiederherstellen</string>
+    <string name="lists_composition">Zusammensetzung</string>
+    <string name="lists_active_count">%1$d aktiv</string>
+    <string name="lists_category_ads">Werbung</string>
+    <string name="lists_category_trackers">Tracker</string>
+    <string name="lists_category_malware">Schadsoftware</string>
+    <string name="lists_status_off">Aus</string>
+    <string name="lists_status_failed">Fehlgeschlagen</string>
+    <string name="lists_status_stale">Veraltet</string>
+    <string name="lists_status_new">Neu</string>
+    <string name="lists_status_healthy">In Ordnung</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

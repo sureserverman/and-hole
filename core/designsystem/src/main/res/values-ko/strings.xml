@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_block_copy">복사</string>
+    <string name="status_orb_protected">보호됨</string>
+    <string name="status_orb_idle">대기 중</string>
+</resources>

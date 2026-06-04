@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">البحث في النطاق</string>
+    <string name="logs_filter_all">الكل</string>
+    <string name="logs_filter_blocked">محظور</string>
+    <string name="logs_filter_allowed">مسموح</string>
+    <string name="logs_filter_pass">تمرير</string>
+    <string name="logs_title">السجلات</string>
+    <string name="logs_subtitle_streaming">بث مباشر · %1$d مُشاهَد</string>
+    <string name="logs_export">تصدير</string>
+    <string name="logs_clear">مسح</string>
+    <string name="logs_tailing">متابعة البث المباشر</string>
+    <string name="logs_export_dialog_title">تصدير السجلات</string>
+    <string name="logs_export_dialog_body">اختر تنسيقًا للمشاركة.</string>
+    <string name="logs_clear_dialog_title">مسح السجلات؟</string>
+    <string name="logs_clear_dialog_body">سيؤدي هذا إلى حذف جميع إدخالات سجل الاستعلامات المحفوظة على هذا الجهاز.</string>
+    <string name="logs_clear_confirm">مسح</string>
+    <string name="logs_cancel">إلغاء</string>
+    <string name="logs_header_time">الوقت</string>
+    <string name="logs_header_domain">النطاق / المصدر</string>
+    <string name="logs_header_type">النوع</string>
+    <string name="logs_header_result">النتيجة</string>
+    <string name="logs_top_blocked_24h">الأكثر حظرًا (24 ساعة)</string>
+    <string name="logs_decisions">القرارات</string>
+    <string name="logs_no_decisions_yet">لا توجد قرارات بعد</string>
+    <string name="logs_top_allowed">الأكثر سماحًا: %1$s</string>
+    <string name="logs_none">لا شيء</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

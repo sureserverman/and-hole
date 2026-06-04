@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.andhole.android.core.designsystem.components.AhCard
@@ -34,12 +35,12 @@ fun LogsInsightsCard(state: LogsInsightsUiState) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = "Top blocked (24h)",
+                    text = stringResource(R.string.logs_top_blocked_24h),
                     style = AhTheme.text.body.copy(fontWeight = FontWeight.SemiBold),
                     color = c.text,
                 )
                 Text(
-                    text = "decisions",
+                    text = stringResource(R.string.logs_decisions),
                     style = AhTheme.text.monoCaption,
                     color = c.textDim,
                 )
@@ -47,7 +48,7 @@ fun LogsInsightsCard(state: LogsInsightsUiState) {
 
             Text(
                 text = state.decisionCounts.joinToString("  ") { "${it.decision}=${it.hits}" }
-                    .ifBlank { "no decisions yet" },
+                    .ifBlank { stringResource(R.string.logs_no_decisions_yet) },
                 style = AhTheme.text.monoCaption,
                 color = c.textMute,
                 modifier = Modifier.testTag("logs_insights_decisions"),
@@ -94,18 +95,17 @@ fun LogsInsightsCard(state: LogsInsightsUiState) {
             }
 
             // Top allowed (compact)
+            val topAllowedSummary = state.topAllowedDomains.take(3)
+                .joinToString(", ") { "${it.qname} (${it.hits})" }
+                .ifBlank { stringResource(R.string.logs_none) }
             Text(
-                text = "Top allowed: ${
-                    state.topAllowedDomains.take(3)
-                        .joinToString(", ") { "${it.qname} (${it.hits})" }
-                        .ifBlank { "none" }
-                }",
+                text = stringResource(R.string.logs_top_allowed, topAllowedSummary),
                 style = AhTheme.text.monoCaption,
                 color = c.textMute,
                 modifier = Modifier.testTag("logs_insights_top_allowed"),
             )
             Text(
-                text = "cache=${state.cacheHits} · upstream=${state.upstreamPasses}",
+                text = stringResource(R.string.logs_cache_upstream, state.cacheHits, state.upstreamPasses),
                 style = AhTheme.text.monoCaption,
                 color = c.textDim,
                 modifier = Modifier.testTag("logs_insights_cache_upstream"),

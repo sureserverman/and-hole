@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">النسخ الاحتياطي والاستعادة</string>
+    <string name="settings_backup_body">التصدير/الاستيراد (يدوي) يشمل روابط قوائم الإعلانات والقواعد المخصصة وسجلات DNS المحلية. النسخ الاحتياطي التلقائي للمنصة يستثني قاعدة بيانات Room (سجل الاستعلامات واللقطات المجمَّعة والذاكرة المؤقتة) تجنبًا لاستعادة بيانات تشغيل قديمة. يمسح الاستيراد بيانات قاعدة البيانات الحالية قبل تطبيق الملف؛ شغِّل القوائم ← تحديث بعد الاستيراد.</string>
+    <string name="settings_export">تصدير JSON</string>
+    <string name="settings_import">استيراد JSON</string>
+    <string name="settings_oem_battery_title">البطارية / OEM</string>
+    <string name="settings_oem_battery_body">إذا توقف المستمع بعد دقائق قليلة أو لم يبدأ تلقائيًا عند التشغيل، افتح الإعدادات → التطبيقات → And-hole Android → البطارية واختر غير مقيَّد (الصياغة تختلف: MIUI "بدون قيود"، Samsung "غير مقيَّد"). قد تقتل موفِّرات الطاقة العدوانية الخدمات الأمامية. ملاحظات إضافية: docs/OEM-FGS-RELIABILITY.md في المستودع، وقسم MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">عملاء VPN (متقدم)</string>
+    <string name="settings_dns_bind_all_body">الاستماع على جميع الواجهات (0.0.0.0) بدلًا من الحلقة المحلية فقط (127.0.0.1). استخدم هذا الخيار عندما يتعذر على تطبيق آخر (مثل sing-box) الوصول إلى 127.0.0.1 على هذا المنفذ حتى وإن كانت سجلات And-hole تُظهر الاستعلامات — فقد يوجِّه توجيه VPN/tun في Android حركة DNS إلى عنوان tun محلي بينما تظل السجلات تعرض 127.0.0.1. تحذير: يكشف DNS على كل واجهة محلية (Wi-Fi/LAN عند الاتصال)؛ فعِّله لفترة وجيزة فقط على الشبكات الموثوقة.</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_subtitle">التفضيلات · الخادم الأعلى · الخصوصية</string>
+    <string name="settings_dns_listener">مستمع DNS</string>
+    <string name="settings_dns_listener_body">شغِّل الخدمة الأمامية للاستماع على 127.0.0.1 (راجع الرئيسية للمنفذ). استخدم إيقاف عندما لا تحتاج إلى DNS على الحلقة المحلية بعد الآن.</string>
+    <string name="settings_start_listener">تشغيل مستمع DNS</string>
+    <string name="settings_stop_listener">إيقاف مستمع DNS</string>
+    <string name="settings_dns_controls_unavailable">عناصر تحكم DNS غير متوفرة في سياق البناء هذا.</string>
+    <string name="settings_upstream_resolvers">محللات الخادم الأعلى (DoT)</string>
+    <string name="settings_no_resolvers">لا توجد محللات مضبوطة.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">تعديل</string>
+    <string name="settings_move_up">تحريك لأعلى</string>
+    <string name="settings_move_down">تحريك لأسفل</string>
+    <string name="settings_delete">حذف</string>
+    <string name="settings_enabled">مفعّل</string>
+    <string name="settings_add_resolver">إضافة محلل</string>
+    <string name="settings_edit_resolver">تعديل المحلل</string>
+    <string name="settings_save_resolver">حفظ المحلل</string>
+    <string name="settings_transport_kind">نوع النقل</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ DNS عبر UDP العادي غير مشفَّر. استخدمه فقط على شبكة موثوقة.</string>
+    <string name="settings_label">التسمية</string>
+    <string name="settings_host">المضيف</string>
+    <string name="settings_port">المنفذ</string>
+    <string name="settings_tls_server_name">اسم خادم TLS (اختياري)</string>
+    <string name="settings_doh_path">مسار DoH</string>
+    <string name="settings_reset">إعادة الضبط</string>
+    <string name="settings_dns_engine">محرك DNS</string>
+    <string name="settings_dns_engine_body">إعدادات المحرك المتوافقة مع Pi-hole — شكل استجابة الحظر والذاكرة المؤقتة في الذاكرة وتفعيل DNSSEC اختياريًا. تُطبَّق التغييرات عند إعادة بناء المستمع التالية (خلال ~2 ثانية).</string>
+    <string name="settings_blocking_response_mode">وضع استجابة الحظر</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (افتراضي)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · بلا إجابة</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · بلا إجابة</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · القيمة الحرفية A / AAAA المضبوطة</string>
+    <string name="settings_blocking_ipv4_label">قيمة IPv4 حرفية (مثل: 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">قيمة IPv6 حرفية (مثل: fd00::1)</string>
+    <string name="settings_dns_cache">ذاكرة DNS المؤقتة</string>
+    <string name="settings_cache_max_entries">الحد الأقصى للإدخالات: %1$d (0 = معطّل)</string>
+    <string name="settings_cache_ttl_ceiling">سقف TTL: %1$d ثانية (0 = تمرير مباشر)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">طلب إجابات مُتحقَّق منها بـ DNSSEC من محللات الخادم الأعلى. بجهد أفضل: يُعيد المحرك على الجهاز توجيه بتات AD/DO دون إعادة التحقق. تعتمد الثقة على الخادم الأعلى.</string>
+    <string name="settings_rate_limit">تحديد المعدل</string>
+    <string name="settings_rate_limit_body">سقف استعلام عالمي بأسلوب Pi-hole؛ يُجيب المتحكم بـ REFUSED عند تجاوز السقف. القيمة 0 تعطِّل الميزة. القيمة الافتراضية لـ Pi-hole هي 1000 استعلام كل 60 ثانية.</string>
+    <string name="settings_rate_max">الحد الأقصى: %1$d استعلام (0 = معطّل)</string>
+    <string name="settings_rate_window">النافذة: %1$d ثانية</string>
+    <string name="settings_privacy">الخصوصية</string>
+    <string name="settings_privacy_body">تحكم في ما يسجله سجل الاستعلامات. مستويات متوافقة مع Pi-hole: OFF يسجّل كل شيء؛ HIDE_DOMAINS يسجّل كل استعلام لكن يُخفي اسم الاستعلام بـ ***؛ ANONYMOUS لا يسجّل شيئًا. تراعي لوحة التحكم top-N المستوى أيضًا.</string>
+    <string name="settings_privacy_off_body">تسجيل كل شيء (افتراضي)</string>
+    <string name="settings_privacy_hide_domains_body">إخفاء اسم الاستعلام؛ تُسجَّل الأعداد والتوقيت</string>
+    <string name="settings_privacy_anonymous_body">عدم تسجيل أي استعلامات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_auto">متابعة النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_high_contrast">تباين عالٍ</string>
+    <string name="settings_app_lock">قفل التطبيق</string>
+    <string name="settings_app_lock_title">طلب فتح القفل لفتح التطبيق</string>
+    <string name="settings_app_lock_body">يطلب التحقق البيومتري (أو رمز PIN/النمط) قبل عرض أي شاشة. بديل أحادي الجهاز لكلمة مرور المشرف على الويب في Pi-hole.</string>
+    <string name="settings_boot">التشغيل</string>
+    <string name="settings_boot_body">تشغيل مستمع DNS تلقائيًا عند إقلاع الجهاز</string>
+    <string name="settings_query_log_retention">الاحتفاظ بسجل الاستعلامات</string>
+    <string name="settings_query_log_retention_body">تحكم في مدة الاحتفاظ بسجلات الاستعلامات على الجهاز. القيم المنخفضة تقلل استخدام التخزين.</string>
+    <string name="settings_keep_days">الاحتفاظ لأيام: %1$d (0 = للأبد)</string>
+    <string name="settings_max_rows">الحد الأقصى للصفوف: %1$d (0 = بلا حد)</string>
+    <string name="settings_diagnostics">التشخيصات</string>
+    <string name="settings_diagnostics_body">متابعة مباشرة لخدمة DNS الأمامية ومحرك التحديث. يُمسح عند إعادة تشغيل التطبيق. %1$d حدث(أحداث).</string>
+    <string name="settings_clear_tail">مسح المتابعة</string>
+    <string name="settings_diagnostics_empty">لا توجد أحداث بعد — ستُصدر خدمة DNS ومحرك التحديث إشعارات هنا أثناء تشغيلهما.</string>
+</resources>

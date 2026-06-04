@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole (debug)</string>
+    <string name="notification_channel_dns_title">DNS-служба</string>
+    <string name="notification_channel_dns_description">Резолвер переднего плана на loopback</string>
+    <string name="notification_dns_running_title">DNS-резолвер работает</string>
+    <string name="notification_dns_running_text">Прослушивание на loopback</string>
+    <string name="unlock_required">Требуется разблокировка.</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_rules">Правила</string>
+    <string name="nav_logs">Журналы</string>
+    <string name="nav_lists">Списки</string>
+    <string name="nav_settings">Настройки</string>
+</resources>

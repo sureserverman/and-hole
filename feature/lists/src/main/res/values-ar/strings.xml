@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">القوائم</string>
+    <string name="lists_enabled">مفعّل</string>
+    <string name="lists_add_source">إضافة رابط قائمة</string>
+    <string name="lists_refresh_now">تحديث القوائم</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">إضافة</string>
+    <string name="lists_cancel">إلغاء</string>
+    <string name="lists_save">حفظ</string>
+    <string name="lists_delete">إزالة</string>
+    <string name="lists_empty">لا توجد مصادر قوائم إعلانات بعد. أضف رابطًا لتنزيل قوائم الحظر.</string>
+    <string name="lists_invalid_url">أدخل رابط http(s)</string>
+    <string name="lists_last_ok">آخر نجاح</string>
+    <string name="lists_needs_update">يحتاج إلى تحديث</string>
+    <string name="lists_needs_update_detail_never">لم يُجلَب بنجاح بعد</string>
+    <string name="lists_needs_update_detail_stale">آخر تحديث ناجح كان منذ أكثر من 7 أيام</string>
+    <string name="lists_needs_update_detail_error">فشل آخر تحديث؛ راجع الخطأ أدناه</string>
+    <string name="lists_last_error_label">خطأ</string>
+    <string name="lists_last_result">النتيجة</string>
+    <string name="lists_refreshing">جارٍ التحديث…</string>
+    <string name="lists_empty_hint">اضغط على + أعلاه لإضافة رابط قائمة مخصص، أو استعادة القوائم الافتراضية المضمَّنة (StevenBlack + الكتالوج المنتقى).</string>
+    <string name="lists_restore_defaults">استعادة الكتالوج الافتراضي</string>
+    <string name="lists_composition">التركيبة</string>
+    <string name="lists_active_count">%1$d نشطة</string>
+    <string name="lists_category_ads">إعلانات</string>
+    <string name="lists_category_trackers">متتبعات</string>
+    <string name="lists_category_malware">برمجيات خبيثة</string>
+    <string name="lists_status_off">معطّل</string>
+    <string name="lists_status_failed">فشل</string>
+    <string name="lists_status_stale">قديم</string>
+    <string name="lists_status_new">جديد</string>
+    <string name="lists_status_healthy">سليم</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

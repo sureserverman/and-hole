@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">목록</string>
+    <string name="lists_enabled">활성화됨</string>
+    <string name="lists_add_source">목록 URL 추가</string>
+    <string name="lists_refresh_now">목록 새로고침</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">추가</string>
+    <string name="lists_cancel">취소</string>
+    <string name="lists_save">저장</string>
+    <string name="lists_delete">제거</string>
+    <string name="lists_empty">아직 광고 차단 목록 소스가 없습니다. URL을 추가하여 차단 목록을 다운로드하세요.</string>
+    <string name="lists_invalid_url">http(s) URL을 입력하세요</string>
+    <string name="lists_last_ok">마지막 성공</string>
+    <string name="lists_needs_update">업데이트 필요</string>
+    <string name="lists_needs_update_detail_never">아직 성공적으로 가져오지 못했습니다</string>
+    <string name="lists_needs_update_detail_stale">마지막으로 성공한 새로고침이 7일 이상 전입니다</string>
+    <string name="lists_needs_update_detail_error">마지막 새로고침 실패 — 아래 오류를 확인하세요</string>
+    <string name="lists_last_error_label">오류</string>
+    <string name="lists_last_result">결과</string>
+    <string name="lists_refreshing">새로고침 중…</string>
+    <string name="lists_empty_hint">위의 + 버튼을 눌러 사용자 지정 목록 URL을 추가하거나 기본 목록을 복원하세요 (StevenBlack + 선별된 카탈로그).</string>
+    <string name="lists_restore_defaults">기본 카탈로그 복원</string>
+    <string name="lists_composition">구성</string>
+    <string name="lists_active_count">%1$d 활성</string>
+    <string name="lists_category_ads">광고</string>
+    <string name="lists_category_trackers">트래커</string>
+    <string name="lists_category_malware">악성 코드</string>
+    <string name="lists_status_off">꺼짐</string>
+    <string name="lists_status_failed">실패</string>
+    <string name="lists_status_stale">오래됨</string>
+    <string name="lists_status_new">새로 추가됨</string>
+    <string name="lists_status_healthy">정상</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">リスト</string>
+    <string name="lists_enabled">有効</string>
+    <string name="lists_add_source">リストの URL を追加</string>
+    <string name="lists_refresh_now">リストを更新</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">追加</string>
+    <string name="lists_cancel">キャンセル</string>
+    <string name="lists_save">保存</string>
+    <string name="lists_delete">削除</string>
+    <string name="lists_empty">adリストのソースがまだありません。ブロックリストをダウンロードするには URL を追加してください。</string>
+    <string name="lists_invalid_url">http(s) URL を入力してください</string>
+    <string name="lists_last_ok">最終成功</string>
+    <string name="lists_needs_update">更新が必要</string>
+    <string name="lists_needs_update_detail_never">まだ正常に取得されていません</string>
+    <string name="lists_needs_update_detail_stale">前回の正常な更新から7日以上経過しています</string>
+    <string name="lists_needs_update_detail_error">前回の更新に失敗しました。以下のエラーを確認してください</string>
+    <string name="lists_last_error_label">エラー</string>
+    <string name="lists_last_result">結果</string>
+    <string name="lists_refreshing">更新中…</string>
+    <string name="lists_empty_hint">上の + をタップしてカスタムリスト URL を追加するか、バンドルされたデフォルト（StevenBlack + キュレーション済みカタログ）を復元してください。</string>
+    <string name="lists_restore_defaults">デフォルトカタログに戻す</string>
+    <string name="lists_composition">構成</string>
+    <string name="lists_active_count">%1$d 件が有効</string>
+    <string name="lists_category_ads">広告</string>
+    <string name="lists_category_trackers">トラッカー</string>
+    <string name="lists_category_malware">マルウェア</string>
+    <string name="lists_status_off">オフ</string>
+    <string name="lists_status_failed">失敗</string>
+    <string name="lists_status_stale">古い</string>
+    <string name="lists_status_new">新規</string>
+    <string name="lists_status_healthy">正常</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

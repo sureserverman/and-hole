@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">Пошук домену</string>
+    <string name="logs_filter_all">Усі</string>
+    <string name="logs_filter_blocked">Заблоковані</string>
+    <string name="logs_filter_allowed">Дозволені</string>
+    <string name="logs_filter_pass">Пропуск</string>
+    <string name="logs_title">Журнали</string>
+    <string name="logs_subtitle_streaming">потокова передача · %1$d переглянуто</string>
+    <string name="logs_export">Експорт</string>
+    <string name="logs_clear">Очистити</string>
+    <string name="logs_tailing">Перегляд живого потоку</string>
+    <string name="logs_export_dialog_title">Експорт журналів</string>
+    <string name="logs_export_dialog_body">Виберіть формат для надсилання.</string>
+    <string name="logs_clear_dialog_title">Очистити журнали?</string>
+    <string name="logs_clear_dialog_body">Це видалить всі збережені записи журналу запитів на цьому пристрої.</string>
+    <string name="logs_clear_confirm">Очистити</string>
+    <string name="logs_cancel">Скасувати</string>
+    <string name="logs_header_time">Час</string>
+    <string name="logs_header_domain">Домен / джерело</string>
+    <string name="logs_header_type">Тип</string>
+    <string name="logs_header_result">Рез.</string>
+    <string name="logs_top_blocked_24h">Топ заблокованих (24 год)</string>
+    <string name="logs_decisions">рішення</string>
+    <string name="logs_no_decisions_yet">рішень ще немає</string>
+    <string name="logs_top_allowed">Топ дозволених: %1$s</string>
+    <string name="logs_none">немає</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

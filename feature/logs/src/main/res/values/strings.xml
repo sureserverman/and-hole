@@ -5,4 +5,25 @@
     <string name="logs_filter_blocked">Blocked</string>
     <string name="logs_filter_allowed">Allowed</string>
     <string name="logs_filter_pass">Pass</string>
+    <string name="logs_title">Logs</string>
+    <string name="logs_subtitle_streaming">streaming · %1$d seen</string>
+    <string name="logs_export">Export</string>
+    <string name="logs_clear">Clear</string>
+    <string name="logs_tailing">Tailing live stream</string>
+    <string name="logs_export_dialog_title">Export logs</string>
+    <string name="logs_export_dialog_body">Choose a format to share.</string>
+    <string name="logs_clear_dialog_title">Clear logs?</string>
+    <string name="logs_clear_dialog_body">This will delete all saved query log entries on this device.</string>
+    <string name="logs_clear_confirm">Clear</string>
+    <string name="logs_cancel">Cancel</string>
+    <string name="logs_header_time">Time</string>
+    <string name="logs_header_domain">Domain / source</string>
+    <string name="logs_header_type">Type</string>
+    <string name="logs_header_result">Res</string>
+    <string name="logs_top_blocked_24h">Top blocked (24h)</string>
+    <string name="logs_decisions">decisions</string>
+    <string name="logs_no_decisions_yet">no decisions yet</string>
+    <string name="logs_top_allowed">Top allowed: %1$s</string>
+    <string name="logs_none">none</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
 </resources>

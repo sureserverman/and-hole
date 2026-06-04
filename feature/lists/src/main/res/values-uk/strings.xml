@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">Списки</string>
+    <string name="lists_enabled">Увімкнено</string>
+    <string name="lists_add_source">Додати URL списку</string>
+    <string name="lists_refresh_now">Оновити списки</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">Додати</string>
+    <string name="lists_cancel">Скасувати</string>
+    <string name="lists_save">Зберегти</string>
+    <string name="lists_delete">Видалити</string>
+    <string name="lists_empty">Джерел списків реклами ще немає. Додайте URL для завантаження списків блокування.</string>
+    <string name="lists_invalid_url">Введіть http(s) URL</string>
+    <string name="lists_last_ok">Останній успішний</string>
+    <string name="lists_needs_update">Потребує оновлення</string>
+    <string name="lists_needs_update_detail_never">Ще не отримано успішно</string>
+    <string name="lists_needs_update_detail_stale">Останнє успішне оновлення — більше 7 днів тому</string>
+    <string name="lists_needs_update_detail_error">Останнє оновлення не вдалося; дивіться помилку нижче</string>
+    <string name="lists_last_error_label">Помилка</string>
+    <string name="lists_last_result">Результат</string>
+    <string name="lists_refreshing">Оновлення…</string>
+    <string name="lists_empty_hint">Натисніть + вище, щоб додати власний URL списку, або відновіть стандартні (StevenBlack + підібраний каталог).</string>
+    <string name="lists_restore_defaults">Відновити стандартний каталог</string>
+    <string name="lists_composition">Склад</string>
+    <string name="lists_active_count">%1$d активних</string>
+    <string name="lists_category_ads">реклама</string>
+    <string name="lists_category_trackers">трекери</string>
+    <string name="lists_category_malware">шкідливе ПЗ</string>
+    <string name="lists_status_off">Вимк.</string>
+    <string name="lists_status_failed">Збій</string>
+    <string name="lists_status_stale">Застарілий</string>
+    <string name="lists_status_new">Новий</string>
+    <string name="lists_status_healthy">Справний</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

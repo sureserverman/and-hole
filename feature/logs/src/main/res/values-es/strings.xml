@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">Buscar dominio</string>
+    <string name="logs_filter_all">Todas</string>
+    <string name="logs_filter_blocked">Bloqueadas</string>
+    <string name="logs_filter_allowed">Permitidas</string>
+    <string name="logs_filter_pass">Pasar</string>
+    <string name="logs_title">Registros</string>
+    <string name="logs_subtitle_streaming">en streaming · %1$d vistas</string>
+    <string name="logs_export">Exportar</string>
+    <string name="logs_clear">Borrar</string>
+    <string name="logs_tailing">Siguiendo flujo en vivo</string>
+    <string name="logs_export_dialog_title">Exportar registros</string>
+    <string name="logs_export_dialog_body">Elige un formato para compartir.</string>
+    <string name="logs_clear_dialog_title">¿Borrar registros?</string>
+    <string name="logs_clear_dialog_body">Se eliminarán todas las entradas del registro de consultas guardadas en este dispositivo.</string>
+    <string name="logs_clear_confirm">Borrar</string>
+    <string name="logs_cancel">Cancelar</string>
+    <string name="logs_header_time">Hora</string>
+    <string name="logs_header_domain">Dominio / fuente</string>
+    <string name="logs_header_type">Tipo</string>
+    <string name="logs_header_result">Res</string>
+    <string name="logs_top_blocked_24h">Más bloqueadas (24h)</string>
+    <string name="logs_decisions">decisiones</string>
+    <string name="logs_no_decisions_yet">aún no hay decisiones</string>
+    <string name="logs_top_allowed">Más permitidas: %1$s</string>
+    <string name="logs_none">ninguno</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

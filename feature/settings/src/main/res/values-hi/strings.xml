@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">बैकअप &amp; पुनर्स्थापना</string>
+    <string name="settings_backup_body">निर्यात/आयात (मैन्युअल) में adlist URL, कस्टम नियम और स्थानीय DNS रिकॉर्ड शामिल हैं। स्वचालित प्लेटफ़ॉर्म बैकअप में Room डेटाबेस (क्वेरी लॉग, संकलित स्नैपशॉट और कैश) शामिल नहीं होता, ताकि पुराना रनटाइम डेटा पुनर्स्थापित न हो। आयात फ़ाइल लागू करने से पहले वर्तमान डेटाबेस डेटा साफ़ करता है; आयात के बाद Lists → Refresh चलाएँ।</string>
+    <string name="settings_export">JSON निर्यात करें</string>
+    <string name="settings_import">JSON आयात करें</string>
+    <string name="settings_oem_battery_title">बैटरी / OEM</string>
+    <string name="settings_oem_battery_body">यदि लिसनर कुछ मिनटों बाद बंद हो जाता है या बूट ऑटो-स्टार्ट से कभी शुरू नहीं होता, तो सिस्टम Settings → Apps → And-hole Android → Battery खोलें और Unrestricted चुनें (नाम अलग हो सकता है: MIUI में "No restrictions", Samsung में "Unrestricted")। आक्रामक बैटरी सेवर्स फ़ोरग्राउंड सेवाओं को बंद कर सकते हैं। अधिक जानकारी: रिपो में docs/OEM-FGS-RELIABILITY.md और MANUAL-VERIFICATION § OEM battery।</string>
+    <string name="settings_dns_bind_all_title">VPN क्लाइंट (उन्नत)</string>
+    <string name="settings_dns_bind_all_body">केवल लूपबैक (127.0.0.1) की बजाय सभी इंटरफ़ेस (0.0.0.0) पर सुनें। तब उपयोग करें जब कोई अन्य ऐप (जैसे sing-box) इस पोर्ट पर 127.0.0.1 तक नहीं पहुँच सकता, भले ही And-hole लॉग में क्वेरी दिखाई दें — Android VPN/tun रूटिंग DNS को एक स्थानीय tun पते पर भेज सकती है जबकि लॉग में अभी भी 127.0.0.1 दिखता है। चेतावनी: हर स्थानीय इंटरफ़ेस (कनेक्ट होने पर Wi‑Fi/LAN) पर DNS उजागर होता है; केवल विश्वसनीय नेटवर्क पर थोड़े समय के लिए सक्षम करें।</string>
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_subtitle">प्राथमिकताएँ · अपस्ट्रीम · गोपनीयता</string>
+    <string name="settings_dns_listener">DNS लिसनर</string>
+    <string name="settings_dns_listener_body">127.0.0.1 पर सुनने के लिए फ़ोरग्राउंड सेवा प्रारंभ करें (पोर्ट के लिए Home देखें)। जब लूपबैक DNS की ज़रूरत न हो तो Stop करें।</string>
+    <string name="settings_start_listener">DNS लिसनर शुरू करें</string>
+    <string name="settings_stop_listener">DNS लिसनर बंद करें</string>
+    <string name="settings_dns_controls_unavailable">इस बिल्ड संदर्भ में DNS नियंत्रण उपलब्ध नहीं हैं।</string>
+    <string name="settings_upstream_resolvers">अपस्ट्रीम रिज़ॉल्वर (DoT)</string>
+    <string name="settings_no_resolvers">कोई रिज़ॉल्वर कॉन्फ़िगर नहीं।</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">संपादित करें</string>
+    <string name="settings_move_up">ऊपर ले जाएँ</string>
+    <string name="settings_move_down">नीचे ले जाएँ</string>
+    <string name="settings_delete">हटाएँ</string>
+    <string name="settings_enabled">सक्षम</string>
+    <string name="settings_add_resolver">रिज़ॉल्वर जोड़ें</string>
+    <string name="settings_edit_resolver">रिज़ॉल्वर संपादित करें</string>
+    <string name="settings_save_resolver">रिज़ॉल्वर सहेजें</string>
+    <string name="settings_transport_kind">ट्रांसपोर्ट प्रकार</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ Plain UDP DNS अनएन्क्रिप्टेड है। केवल विश्वसनीय नेटवर्क पर उपयोग करें।</string>
+    <string name="settings_label">लेबल</string>
+    <string name="settings_host">होस्ट</string>
+    <string name="settings_port">पोर्ट</string>
+    <string name="settings_tls_server_name">TLS सर्वर नाम (वैकल्पिक)</string>
+    <string name="settings_doh_path">DoH पथ</string>
+    <string name="settings_reset">रीसेट</string>
+    <string name="settings_dns_engine">DNS इंजन</string>
+    <string name="settings_dns_engine_body">Pi-hole-aligned इंजन सेटिंग्स — ब्लॉकिंग रिस्पॉन्स आकार, इन-मेमोरी कैश और DNSSEC ऑप्ट-इन। परिवर्तन अगले लिसनर रीबिल्ड पर लागू होते हैं (~2 सेकंड में)।</string>
+    <string name="settings_blocking_response_mode">ब्लॉकिंग रिस्पॉन्स मोड</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (डिफ़ॉल्ट)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · कोई उत्तर नहीं</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · कोई उत्तर नहीं</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · कॉन्फ़िगर किया गया A / AAAA literal</string>
+    <string name="settings_blocking_ipv4_label">IPv4 literal (जैसे 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">IPv6 literal (जैसे fd00::1)</string>
+    <string name="settings_dns_cache">DNS कैश</string>
+    <string name="settings_cache_max_entries">अधिकतम प्रविष्टियाँ: %1$d (0 = अक्षम)</string>
+    <string name="settings_cache_ttl_ceiling">TTL सीमा: %1$ds (0 = पास-थ्रू)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">अपस्ट्रीम रिज़ॉल्वर से DNSSEC-सत्यापित उत्तरों का अनुरोध करें। बेस्ट-एफ़ॉर्ट: डिवाइस पर इंजन AD/DO बिट्स फ़ॉरवर्ड करता है लेकिन पुनः सत्यापित नहीं करता। विश्वास अपस्ट्रीम पर निर्भर है।</string>
+    <string name="settings_rate_limit">रेट सीमा</string>
+    <string name="settings_rate_limit_body">Pi-hole-style वैश्विक क्वेरी सीमा; नियंत्रक सीमा से अधिक पर REFUSED उत्तर देता है। 0 अक्षम करता है। Pi-hole डिफ़ॉल्ट 60 सेकंड में 1000 क्वेरी है।</string>
+    <string name="settings_rate_max">अधिकतम: %1$d क्वेरी (0 = अक्षम)</string>
+    <string name="settings_rate_window">विंडो: %1$ds</string>
+    <string name="settings_privacy">गोपनीयता</string>
+    <string name="settings_privacy_body">क्वेरी लॉग क्या रिकॉर्ड करे, यह नियंत्रित करें। Pi-hole-aligned स्तर: OFF सब कुछ रिकॉर्ड करता है; HIDE_DOMAINS हर क्वेरी रिकॉर्ड करता है लेकिन qname को *** से छुपाता है; ANONYMOUS कुछ भी रिकॉर्ड नहीं करता। डैशबोर्ड top-N भी इस स्तर का पालन करता है।</string>
+    <string name="settings_privacy_off_body">सब कुछ रिकॉर्ड करें (डिफ़ॉल्ट)</string>
+    <string name="settings_privacy_hide_domains_body">qname छुपाएँ; गिनती और समय फिर भी रिकॉर्ड होते हैं</string>
+    <string name="settings_privacy_anonymous_body">कोई भी क्वेरी रिकॉर्ड न करें</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_auto">सिस्टम अनुसार</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_theme_high_contrast">उच्च कंट्रास्ट</string>
+    <string name="settings_app_lock">ऐप लॉक</string>
+    <string name="settings_app_lock_title">ऐप खोलने के लिए अनलॉक आवश्यक</string>
+    <string name="settings_app_lock_body">कोई भी स्क्रीन दिखाने से पहले बायोमेट्रिक (या डिवाइस PIN/पैटर्न) के लिए प्रेरित करता है। Pi-hole के वेब एडमिन पासवर्ड का एकल-डिवाइस समकक्ष।</string>
+    <string name="settings_boot">बूट</string>
+    <string name="settings_boot_body">डिवाइस बूट के बाद DNS लिसनर स्वचालित रूप से शुरू करें</string>
+    <string name="settings_query_log_retention">क्वेरी लॉग रिटेंशन</string>
+    <string name="settings_query_log_retention_body">क्वेरी लॉग डिवाइस पर कितने समय तक रखे जाएँ, यह नियंत्रित करें। कम मान संग्रहण उपयोग कम करते हैं।</string>
+    <string name="settings_keep_days">दिन रखें: %1$d (0 = हमेशा)</string>
+    <string name="settings_max_rows">अधिकतम पंक्तियाँ: %1$d (0 = असीमित)</string>
+    <string name="settings_diagnostics">डायग्नोस्टिक्स</string>
+    <string name="settings_diagnostics_body">फ़ोरग्राउंड DNS सेवा और रीफ्रेश इंजन का लाइव टेल। ऐप पुनः प्रारंभ पर साफ़ होता है। %1$d ईवेंट।</string>
+    <string name="settings_clear_tail">टेल साफ़ करें</string>
+    <string name="settings_diagnostics_empty">अभी तक कोई ईवेंट नहीं — DNS सेवा और रीफ्रेश इंजन चलने पर यहाँ दिखाई देंगे।</string>
+</resources>

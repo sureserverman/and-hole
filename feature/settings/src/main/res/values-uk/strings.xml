@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">Резервна копія &amp; відновлення</string>
+    <string name="settings_backup_body">Експорт/імпорт (вручну) включає URL списків реклами, власні правила та записи локального DNS. Автоматичне резервне копіювання платформи виключає базу даних Room (журнал запитів, скомпільовані знімки та кеші), щоб уникнути відновлення застарілих даних. Імпорт очищає поточні дані бази перед застосуванням файлу; після імпорту запустіть Lists → Оновити.</string>
+    <string name="settings_export">Експорт JSON</string>
+    <string name="settings_import">Імпорт JSON</string>
+    <string name="settings_oem_battery_title">Батарея / OEM</string>
+    <string name="settings_oem_battery_body">Якщо обробник зупиняється через кілька хвилин або не запускається при автостарті після завантаження, відкрийте Налаштування системи → Застосунки → And-hole Android → Батарея і виберіть «Без обмежень» (формулювання залежить від виробника: MIUI — «Без обмежень», Samsung — «Без обмежень»). Агресивні режими економії можуть вбивати фонові служби. Детальніше: docs/OEM-FGS-RELIABILITY.md у репозиторії, а також MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">VPN-клієнти (розширені налаштування)</string>
+    <string name="settings_dns_bind_all_body">Прослуховування на всіх інтерфейсах (0.0.0.0) замість лише loopback (127.0.0.1). Використовуйте, коли інший застосунок (напр. sing-box) не може дістатися 127.0.0.1 на цьому порту, хоча журнали And-hole показують запити — маршрутизація VPN/tun Android може надсилати DNS на локальну tun-адресу, тоді як журнали все одно відображають 127.0.0.1. Увага: відкриває DNS на кожному локальному інтерфейсі (Wi‑Fi/LAN при підключенні); вмикайте ненадовго лише в довірених мережах.</string>
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_subtitle">параметри · upstream · конфіденційність</string>
+    <string name="settings_dns_listener">DNS-обробник</string>
+    <string name="settings_dns_listener_body">Запустіть фонову службу для прослуховування на 127.0.0.1 (порт — на головній). Зупиніть, коли loopback DNS більше не потрібен.</string>
+    <string name="settings_start_listener">Запустити DNS-обробник</string>
+    <string name="settings_stop_listener">Зупинити DNS-обробник</string>
+    <string name="settings_dns_controls_unavailable">Елементи керування DNS недоступні в цьому контексті збірки.</string>
+    <string name="settings_upstream_resolvers">Upstream-резолвери (DoT)</string>
+    <string name="settings_no_resolvers">Резолвери не налаштовані.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Редагувати</string>
+    <string name="settings_move_up">Перемістити вгору</string>
+    <string name="settings_move_down">Перемістити вниз</string>
+    <string name="settings_delete">Видалити</string>
+    <string name="settings_enabled">Увімкнено</string>
+    <string name="settings_add_resolver">Додати резолвер</string>
+    <string name="settings_edit_resolver">Редагувати резолвер</string>
+    <string name="settings_save_resolver">Зберегти резолвер</string>
+    <string name="settings_transport_kind">Тип транспорту</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ Звичайний UDP DNS не зашифровано. Використовуйте лише в довіреній мережі.</string>
+    <string name="settings_label">Мітка</string>
+    <string name="settings_host">Хост</string>
+    <string name="settings_port">Порт</string>
+    <string name="settings_tls_server_name">Ім\'я TLS-сервера (необов\'язково)</string>
+    <string name="settings_doh_path">Шлях DoH</string>
+    <string name="settings_reset">Скинути</string>
+    <string name="settings_dns_engine">DNS-рушій</string>
+    <string name="settings_dns_engine_body">Налаштування рушія, сумісні з Pi-hole, — форма відповіді при блокуванні, кеш у пам\'яті та підключення DNSSEC. Зміни застосовуються при наступному перезапуску обробника (протягом ~2 с).</string>
+    <string name="settings_blocking_response_mode">Режим відповіді при блокуванні</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (типово)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · без відповіді</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · без відповіді</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · налаштований літерал A / AAAA</string>
+    <string name="settings_blocking_ipv4_label">IPv4 літерал (напр. 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">IPv6 літерал (напр. fd00::1)</string>
+    <string name="settings_dns_cache">DNS-кеш</string>
+    <string name="settings_cache_max_entries">Макс. записів: %1$d (0 = вимкнено)</string>
+    <string name="settings_cache_ttl_ceiling">Стеля TTL: %1$dс (0 = наскрізний)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">Запитувати відповіді з перевіркою DNSSEC від upstream-резолверів. Найкраще зусилля: рушій на пристрої передає біти AD/DO, але не перевіряє заново. Довіра залежить від upstream.</string>
+    <string name="settings_rate_limit">Обмеження швидкості</string>
+    <string name="settings_rate_limit_body">Глобальний ліміт запитів у стилі Pi-hole; контролер відповідає REFUSED при перевищенні ліміту. 0 — вимкнено. Типове значення Pi-hole — 1000 запитів за 60 с.</string>
+    <string name="settings_rate_max">Макс.: %1$d запитів (0 = вимкнено)</string>
+    <string name="settings_rate_window">Вікно: %1$dс</string>
+    <string name="settings_privacy">Конфіденційність</string>
+    <string name="settings_privacy_body">Керуйте тим, що записує журнал запитів. Рівні, сумісні з Pi-hole: OFF — записує все; HIDE_DOMAINS — записує кожен запит, але маскує qname як ***; ANONYMOUS — нічого не записує. Топ-N на панелі також враховує рівень.</string>
+    <string name="settings_privacy_off_body">Записувати все (типово)</string>
+    <string name="settings_privacy_hide_domains_body">Маскувати qname; кількість та час все одно записуються</string>
+    <string name="settings_privacy_anonymous_body">Не записувати жодних запитів</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_auto">Слідувати системній</string>
+    <string name="settings_theme_light">Світла</string>
+    <string name="settings_theme_dark">Темна</string>
+    <string name="settings_theme_high_contrast">Висока контрастність</string>
+    <string name="settings_app_lock">Блокування застосунку</string>
+    <string name="settings_app_lock_title">Вимагати розблокування для відкриття застосунку</string>
+    <string name="settings_app_lock_body">Запитує біометрію (або PIN/графічний ключ пристрою) перед показом будь-якого екрана. Аналог пароля веб-адміна Pi-hole для одного пристрою.</string>
+    <string name="settings_boot">Завантаження</string>
+    <string name="settings_boot_body">Автоматично запускати DNS-обробник після завантаження пристрою</string>
+    <string name="settings_query_log_retention">Зберігання журналу запитів</string>
+    <string name="settings_query_log_retention_body">Керуйте тривалістю зберігання журналів запитів на пристрої. Менші значення зменшують обсяг сховища.</string>
+    <string name="settings_keep_days">Зберігати днів: %1$d (0 = завжди)</string>
+    <string name="settings_max_rows">Макс. рядків: %1$d (0 = необмежено)</string>
+    <string name="settings_diagnostics">Діагностика</string>
+    <string name="settings_diagnostics_body">Перегляд живого потоку фонової DNS-служби та рушія оновлення. Очищається при перезапуску застосунку. %1$d подій.</string>
+    <string name="settings_clear_tail">Очистити потік</string>
+    <string name="settings_diagnostics_empty">Подій ще немає — DNS-служба та рушій оновлення відображатимуть їх тут під час роботи.</string>
+</resources>

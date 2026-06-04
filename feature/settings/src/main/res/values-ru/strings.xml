@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">Резервная копия &amp; восстановление</string>
+    <string name="settings_backup_body">Экспорт/импорт (вручную) включает URL списков рекламы, пользовательские правила и локальные DNS-записи. Автоматическое резервное копирование платформы исключает базу данных Room (журнал запросов, скомпилированные снимки и кэши), чтобы не восстанавливать устаревшие рабочие данные. Импорт очищает текущие данные базы данных перед применением файла; после импорта выполните «Списки → Обновить».</string>
+    <string name="settings_export">Экспорт JSON</string>
+    <string name="settings_import">Импорт JSON</string>
+    <string name="settings_oem_battery_title">Батарея / OEM</string>
+    <string name="settings_oem_battery_body">Если слушатель останавливается через несколько минут или не запускается при загрузке, откройте системные Настройки → Приложения → And-hole Android → Батарея и выберите «Без ограничений» (формулировки различаются: MIUI «Без ограничений», Samsung «Без ограничений»). Агрессивные режимы экономии могут завершать фоновые службы. Подробнее: docs/OEM-FGS-RELIABILITY.md в репозитории и MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">VPN-клиенты (дополнительно)</string>
+    <string name="settings_dns_bind_all_body">Прослушивать все интерфейсы (0.0.0.0) вместо только loopback (127.0.0.1). Используйте, если другое приложение (например, sing-box) не может достучаться до 127.0.0.1 на этом порту, хотя журналы And-hole показывают запросы — маршрутизация Android VPN/tun может направлять DNS на локальный адрес tun, тогда как журналы по-прежнему отображают 127.0.0.1. Внимание: DNS будет открыт на всех локальных интерфейсах (Wi‑Fi/LAN при подключении); включайте ненадолго только в доверенных сетях.</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_subtitle">параметры · upstream · конфиденциальность</string>
+    <string name="settings_dns_listener">DNS-слушатель</string>
+    <string name="settings_dns_listener_body">Запустите фоновую службу для прослушивания на 127.0.0.1 (порт см. на главной). Нажмите «Стоп», когда loopback DNS больше не нужен.</string>
+    <string name="settings_start_listener">Запустить DNS-слушатель</string>
+    <string name="settings_stop_listener">Остановить DNS-слушатель</string>
+    <string name="settings_dns_controls_unavailable">Управление DNS недоступно в данном контексте сборки.</string>
+    <string name="settings_upstream_resolvers">Upstream-резолверы (DoT)</string>
+    <string name="settings_no_resolvers">Резолверы не настроены.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Изменить</string>
+    <string name="settings_move_up">Переместить вверх</string>
+    <string name="settings_move_down">Переместить вниз</string>
+    <string name="settings_delete">Удалить</string>
+    <string name="settings_enabled">Включено</string>
+    <string name="settings_add_resolver">Добавить резолвер</string>
+    <string name="settings_edit_resolver">Изменить резолвер</string>
+    <string name="settings_save_resolver">Сохранить резолвер</string>
+    <string name="settings_transport_kind">Тип транспорта</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ DNS через обычный UDP не шифруется. Используйте только в доверенной сети.</string>
+    <string name="settings_label">Метка</string>
+    <string name="settings_host">Хост</string>
+    <string name="settings_port">Порт</string>
+    <string name="settings_tls_server_name">Имя TLS-сервера (необязательно)</string>
+    <string name="settings_doh_path">Путь DoH</string>
+    <string name="settings_reset">Сбросить</string>
+    <string name="settings_dns_engine">DNS-движок</string>
+    <string name="settings_dns_engine_body">Параметры движка в стиле Pi-hole — форма ответа блокировки, кэш в памяти и DNSSEC. Изменения применяются при следующей перестройке слушателя (в течение ~2 с).</string>
+    <string name="settings_blocking_response_mode">Режим ответа при блокировке</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (по умолчанию)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · нет ответа</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · нет ответа</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · настроенный литерал A / AAAA</string>
+    <string name="settings_blocking_ipv4_label">IPv4-литерал (например, 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">IPv6-литерал (например, fd00::1)</string>
+    <string name="settings_dns_cache">DNS-кэш</string>
+    <string name="settings_cache_max_entries">Макс. записей: %1$d (0 = отключено)</string>
+    <string name="settings_cache_ttl_ceiling">Потолок TTL: %1$dс (0 = без ограничений)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">Запрашивать ответы с валидацией DNSSEC у upstream-резолверов. По возможности: локальный движок передаёт биты AD/DO, но сам не перепроверяет. Доверие зависит от upstream.</string>
+    <string name="settings_rate_limit">Ограничение скорости</string>
+    <string name="settings_rate_limit_body">Глобальный лимит запросов в стиле Pi-hole; контроллер отвечает REFUSED при превышении. 0 — отключено. Значение Pi-hole по умолчанию: 1000 запросов за 60 с.</string>
+    <string name="settings_rate_max">Макс.: %1$d запросов (0 = отключено)</string>
+    <string name="settings_rate_window">Окно: %1$dс</string>
+    <string name="settings_privacy">Конфиденциальность</string>
+    <string name="settings_privacy_body">Управление тем, что записывает журнал запросов. Уровни в стиле Pi-hole: OFF записывает всё; HIDE_DOMAINS записывает каждый запрос, но маскирует qname как ***; ANONYMOUS не записывает ничего. Топ-N на дашборде также учитывает уровень.</string>
+    <string name="settings_privacy_off_body">Записывать всё (по умолчанию)</string>
+    <string name="settings_privacy_hide_domains_body">Маскировать qname; счётчики и тайминг по-прежнему записываются</string>
+    <string name="settings_privacy_anonymous_body">Не записывать запросы</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_auto">По системным настройкам</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_theme_high_contrast">Высокий контраст</string>
+    <string name="settings_app_lock">Блокировка приложения</string>
+    <string name="settings_app_lock_title">Требовать разблокировку при открытии</string>
+    <string name="settings_app_lock_body">Запрашивает биометрию (или PIN/графический ключ) перед показом любого экрана. Аналог пароля веб-администратора Pi-hole для одного устройства.</string>
+    <string name="settings_boot">Загрузка</string>
+    <string name="settings_boot_body">Запускать DNS-слушатель автоматически после загрузки устройства</string>
+    <string name="settings_query_log_retention">Хранение журнала запросов</string>
+    <string name="settings_query_log_retention_body">Управление сроком хранения журналов запросов на устройстве. Меньшие значения снижают использование хранилища.</string>
+    <string name="settings_keep_days">Хранить дней: %1$d (0 = бессрочно)</string>
+    <string name="settings_max_rows">Макс. строк: %1$d (0 = без ограничений)</string>
+    <string name="settings_diagnostics">Диагностика</string>
+    <string name="settings_diagnostics_body">Живой лог DNS-службы переднего плана и движка обновления. Очищается при перезапуске приложения. %1$d событий.</string>
+    <string name="settings_clear_tail">Очистить лог</string>
+    <string name="settings_diagnostics_empty">Событий пока нет — DNS-служба и движок обновления будут выводить сообщения здесь по мере работы.</string>
+</resources>

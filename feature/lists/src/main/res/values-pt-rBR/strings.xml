@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">Listas</string>
+    <string name="lists_enabled">Habilitado</string>
+    <string name="lists_add_source">Adicionar URL de lista</string>
+    <string name="lists_refresh_now">Atualizar listas</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">Adicionar</string>
+    <string name="lists_cancel">Cancelar</string>
+    <string name="lists_save">Salvar</string>
+    <string name="lists_delete">Remover</string>
+    <string name="lists_empty">Nenhuma fonte de lista de anúncios ainda. Adicione uma URL para baixar listas de bloqueio.</string>
+    <string name="lists_invalid_url">Insira uma URL http(s)</string>
+    <string name="lists_last_ok">Último OK</string>
+    <string name="lists_needs_update">Requer atualização</string>
+    <string name="lists_needs_update_detail_never">Ainda não foi obtida com sucesso</string>
+    <string name="lists_needs_update_detail_stale">A última atualização bem-sucedida foi há mais de 7 dias</string>
+    <string name="lists_needs_update_detail_error">A última atualização falhou; veja o erro abaixo</string>
+    <string name="lists_last_error_label">Erro</string>
+    <string name="lists_last_result">Resultado</string>
+    <string name="lists_refreshing">Atualizando…</string>
+    <string name="lists_empty_hint">Toque em + acima para adicionar uma URL de lista personalizada, ou restaure os padrões incluídos (StevenBlack + catálogo selecionado).</string>
+    <string name="lists_restore_defaults">Restaurar catálogo padrão</string>
+    <string name="lists_composition">Composição</string>
+    <string name="lists_active_count">%1$d ativo(s)</string>
+    <string name="lists_category_ads">anúncios</string>
+    <string name="lists_category_trackers">rastreadores</string>
+    <string name="lists_category_malware">malware</string>
+    <string name="lists_status_off">Desativado</string>
+    <string name="lists_status_failed">Falhou</string>
+    <string name="lists_status_stale">Desatualizado</string>
+    <string name="lists_status_new">Novo</string>
+    <string name="lists_status_healthy">Saudável</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s: %2$s</string>
+</resources>

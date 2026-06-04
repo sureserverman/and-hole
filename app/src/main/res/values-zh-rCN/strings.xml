@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole（调试版）</string>
+    <string name="notification_channel_dns_title">DNS 服务</string>
+    <string name="notification_channel_dns_description">本地回环上的前台解析器</string>
+    <string name="notification_dns_running_title">DNS 解析器正在运行</string>
+    <string name="notification_dns_running_text">正在监听回环接口</string>
+    <string name="unlock_required">需要解锁。</string>
+    <string name="nav_home">主页</string>
+    <string name="nav_rules">规则</string>
+    <string name="nav_logs">日志</string>
+    <string name="nav_lists">列表</string>
+    <string name="nav_settings">设置</string>
+</resources>

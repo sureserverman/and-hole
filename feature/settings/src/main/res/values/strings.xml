@@ -8,4 +8,72 @@
     <string name="settings_oem_battery_body">If the listener stops after a few minutes or never starts from boot auto-start, open system Settings → Apps → And-hole Android → Battery and choose Unrestricted (wording varies: MIUI “No restrictions”, Samsung “Unrestricted”). Aggressive savers can kill foreground services. Longer notes: docs/OEM-FGS-RELIABILITY.md in the repo, and MANUAL-VERIFICATION § OEM battery.</string>
     <string name="settings_dns_bind_all_title">VPN clients (advanced)</string>
     <string name="settings_dns_bind_all_body">Listen on all interfaces (0.0.0.0) instead of loopback-only (127.0.0.1). Use when another app (e.g. sing-box) cannot reach 127.0.0.1 on this port even though And-hole logs show queries — Android VPN/tun routing can send DNS to a local tun address while logs still display 127.0.0.1. Warning: exposes DNS on every local interface (Wi‑Fi/LAN when connected); only enable briefly on trusted networks.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">preferences · upstream · privacy</string>
+    <string name="settings_dns_listener">DNS listener</string>
+    <string name="settings_dns_listener_body">Start the foreground service to listen on 127.0.0.1 (see Home for port). Use Stop when you no longer need loopback DNS.</string>
+    <string name="settings_start_listener">Start DNS listener</string>
+    <string name="settings_stop_listener">Stop DNS listener</string>
+    <string name="settings_dns_controls_unavailable">DNS controls are unavailable in this build context.</string>
+    <string name="settings_upstream_resolvers">Upstream resolvers (DoT)</string>
+    <string name="settings_no_resolvers">No resolvers configured.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">Edit</string>
+    <string name="settings_move_up">Move up</string>
+    <string name="settings_move_down">Move down</string>
+    <string name="settings_delete">Delete</string>
+    <string name="settings_enabled">Enabled</string>
+    <string name="settings_add_resolver">Add resolver</string>
+    <string name="settings_edit_resolver">Edit resolver</string>
+    <string name="settings_save_resolver">Save resolver</string>
+    <string name="settings_transport_kind">Transport kind</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ Plain UDP DNS is unencrypted. Use only on a trusted network.</string>
+    <string name="settings_label">Label</string>
+    <string name="settings_host">Host</string>
+    <string name="settings_port">Port</string>
+    <string name="settings_tls_server_name">TLS server name (optional)</string>
+    <string name="settings_doh_path">DoH path</string>
+    <string name="settings_reset">Reset</string>
+    <string name="settings_dns_engine">DNS engine</string>
+    <string name="settings_dns_engine_body">Pi-hole-aligned engine settings — blocking response shape, in-memory cache, and DNSSEC opt-in. Changes apply on the next listener rebuild (within ~2 s).</string>
+    <string name="settings_blocking_response_mode">Blocking response mode</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (default)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · no answer</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · no answer</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · configured A / AAAA literal</string>
+    <string name="settings_blocking_ipv4_label">IPv4 literal (e.g. 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">IPv6 literal (e.g. fd00::1)</string>
+    <string name="settings_dns_cache">DNS cache</string>
+    <string name="settings_cache_max_entries">Max entries: %1$d (0 = disabled)</string>
+    <string name="settings_cache_ttl_ceiling">TTL ceiling: %1$ds (0 = pass-through)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">Request DNSSEC-validated answers from upstream resolvers. Best-effort: the on-device engine forwards the AD/DO bits but does not re-validate. Trust depends on the upstream.</string>
+    <string name="settings_rate_limit">Rate limit</string>
+    <string name="settings_rate_limit_body">Pi-hole-style global query cap; the controller answers REFUSED above the cap. 0 disables. Pi-hole default is 1000 queries per 60 s.</string>
+    <string name="settings_rate_max">Max: %1$d queries (0 = disabled)</string>
+    <string name="settings_rate_window">Window: %1$ds</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_body">Control what the query log records. Pi-hole-aligned levels: OFF records everything; HIDE_DOMAINS records every query but masks the qname as ***; ANONYMOUS records nothing. Dashboard top-N also respects the level.</string>
+    <string name="settings_privacy_off_body">Record everything (default)</string>
+    <string name="settings_privacy_hide_domains_body">Mask qname; counts and timing still recorded</string>
+    <string name="settings_privacy_anonymous_body">Do not record any queries</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_auto">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_high_contrast">High contrast</string>
+    <string name="settings_app_lock">App lock</string>
+    <string name="settings_app_lock_title">Require unlock to open app</string>
+    <string name="settings_app_lock_body">Prompts for biometric (or device PIN/pattern) before showing any screen. Single-device analog of Pi-hole\'s web admin password.</string>
+    <string name="settings_boot">Boot</string>
+    <string name="settings_boot_body">Start DNS listener automatically after device boot</string>
+    <string name="settings_query_log_retention">Query log retention</string>
+    <string name="settings_query_log_retention_body">Control how long query logs are kept on-device. Lower values reduce storage usage.</string>
+    <string name="settings_keep_days">Keep days: %1$d (0 = forever)</string>
+    <string name="settings_max_rows">Max rows: %1$d (0 = unlimited)</string>
+    <string name="settings_diagnostics">Diagnostics</string>
+    <string name="settings_diagnostics_body">Live tail of the foreground DNS service and refresh engine. Cleared on app restart. %1$d event(s).</string>
+    <string name="settings_clear_tail">Clear tail</string>
+    <string name="settings_diagnostics_empty">No events yet — the DNS service and refresh engine will emit here as they run.</string>
 </resources>

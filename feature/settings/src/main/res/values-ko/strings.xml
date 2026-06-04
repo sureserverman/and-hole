@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">백업 &amp; 복원</string>
+    <string name="settings_backup_body">내보내기/가져오기 (수동)에는 광고 차단 목록 URL, 사용자 지정 규칙, 로컬 DNS 레코드가 포함됩니다. 자동 플랫폼 백업은 오래된 런타임 데이터 복원을 방지하기 위해 Room 데이터베이스(쿼리 로그, 컴파일된 스냅샷, 캐시)를 제외합니다. 가져오기를 하면 파일을 적용하기 전에 현재 데이터베이스 데이터가 지워집니다. 가져오기 후 목록 → 새로고침을 실행하세요.</string>
+    <string name="settings_export">JSON 내보내기</string>
+    <string name="settings_import">JSON 가져오기</string>
+    <string name="settings_oem_battery_title">배터리 / OEM</string>
+    <string name="settings_oem_battery_body">리스너가 몇 분 후에 중지되거나 부팅 자동 시작에서 시작되지 않는 경우 시스템 설정 → 앱 → And-hole Android → 배터리를 열고 무제한을 선택하세요 (표현 방식이 다를 수 있음: MIUI "제한 없음", Samsung "무제한"). 적극적인 배터리 절약 기능은 포그라운드 서비스를 종료할 수 있습니다. 자세한 내용: 저장소의 docs/OEM-FGS-RELIABILITY.md 및 MANUAL-VERIFICATION § OEM battery.</string>
+    <string name="settings_dns_bind_all_title">VPN 클라이언트 (고급)</string>
+    <string name="settings_dns_bind_all_body">루프백 전용(127.0.0.1) 대신 모든 인터페이스(0.0.0.0)에서 수신합니다. And-hole 로그에 쿼리가 표시되더라도 다른 앱(예: sing-box)이 이 포트의 127.0.0.1에 접근할 수 없는 경우 사용하세요 — Android VPN/tun 라우팅은 DNS를 로컬 tun 주소로 보내면서 로그에는 127.0.0.1을 표시할 수 있습니다. 경고: 연결된 모든 로컬 인터페이스(Wi‑Fi/LAN)에서 DNS가 노출됩니다. 신뢰할 수 있는 네트워크에서만 일시적으로 활성화하세요.</string>
+    <string name="settings_title">설정</string>
+    <string name="settings_subtitle">환경설정 · 업스트림 · 개인정보</string>
+    <string name="settings_dns_listener">DNS 리스너</string>
+    <string name="settings_dns_listener_body">포그라운드 서비스를 시작하여 127.0.0.1에서 수신합니다(포트는 홈 참조). 루프백 DNS가 더 이상 필요하지 않을 때 중지를 사용하세요.</string>
+    <string name="settings_start_listener">DNS 리스너 시작</string>
+    <string name="settings_stop_listener">DNS 리스너 중지</string>
+    <string name="settings_dns_controls_unavailable">이 빌드 컨텍스트에서는 DNS 제어를 사용할 수 없습니다.</string>
+    <string name="settings_upstream_resolvers">업스트림 리졸버 (DoT)</string>
+    <string name="settings_no_resolvers">구성된 리졸버가 없습니다.</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">편집</string>
+    <string name="settings_move_up">위로 이동</string>
+    <string name="settings_move_down">아래로 이동</string>
+    <string name="settings_delete">삭제</string>
+    <string name="settings_enabled">활성화됨</string>
+    <string name="settings_add_resolver">리졸버 추가</string>
+    <string name="settings_edit_resolver">리졸버 편집</string>
+    <string name="settings_save_resolver">리졸버 저장</string>
+    <string name="settings_transport_kind">전송 방식</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ 일반 UDP DNS는 암호화되지 않습니다. 신뢰할 수 있는 네트워크에서만 사용하세요.</string>
+    <string name="settings_label">레이블</string>
+    <string name="settings_host">호스트</string>
+    <string name="settings_port">포트</string>
+    <string name="settings_tls_server_name">TLS 서버 이름 (선택 사항)</string>
+    <string name="settings_doh_path">DoH 경로</string>
+    <string name="settings_reset">초기화</string>
+    <string name="settings_dns_engine">DNS 엔진</string>
+    <string name="settings_dns_engine_body">Pi-hole 호환 엔진 설정 — 차단 응답 형식, 메모리 내 캐시, DNSSEC 선택 활성화. 변경 사항은 다음 리스너 재빌드 시(약 2초 이내) 적용됩니다.</string>
+    <string name="settings_blocking_response_mode">차단 응답 모드</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / :: (기본값)</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · 응답 없음</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · 응답 없음</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · 구성된 A / AAAA 리터럴</string>
+    <string name="settings_blocking_ipv4_label">IPv4 리터럴 (예: 10.0.0.1)</string>
+    <string name="settings_blocking_ipv6_label">IPv6 리터럴 (예: fd00::1)</string>
+    <string name="settings_dns_cache">DNS 캐시</string>
+    <string name="settings_cache_max_entries">최대 항목: %1$d (0 = 비활성화)</string>
+    <string name="settings_cache_ttl_ceiling">TTL 상한: %1$d초 (0 = 패스스루)</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">업스트림 리졸버에 DNSSEC 검증된 응답을 요청합니다. 최선 노력: 기기 내 엔진은 AD/DO 비트를 전달하지만 재검증하지는 않습니다. 신뢰 여부는 업스트림에 달려 있습니다.</string>
+    <string name="settings_rate_limit">속도 제한</string>
+    <string name="settings_rate_limit_body">Pi-hole 방식의 전역 쿼리 한도 — 컨트롤러는 한도를 초과하면 REFUSED로 응답합니다. 0이면 비활성화됩니다. Pi-hole 기본값은 60초당 1000개의 쿼리입니다.</string>
+    <string name="settings_rate_max">최대: %1$d 쿼리 (0 = 비활성화)</string>
+    <string name="settings_rate_window">창: %1$d초</string>
+    <string name="settings_privacy">개인정보</string>
+    <string name="settings_privacy_body">쿼리 로그가 기록하는 내용을 제어합니다. Pi-hole 호환 수준: OFF는 모든 것을 기록하고, HIDE_DOMAINS는 모든 쿼리를 기록하지만 qname을 ***로 마스킹하며, ANONYMOUS는 아무것도 기록하지 않습니다. 대시보드 상위 N개도 이 수준을 따릅니다.</string>
+    <string name="settings_privacy_off_body">모든 것 기록 (기본값)</string>
+    <string name="settings_privacy_hide_domains_body">qname 마스킹 — 횟수 및 타이밍은 계속 기록됨</string>
+    <string name="settings_privacy_anonymous_body">쿼리를 기록하지 않음</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_theme_auto">시스템 따르기</string>
+    <string name="settings_theme_light">밝게</string>
+    <string name="settings_theme_dark">어둡게</string>
+    <string name="settings_theme_high_contrast">고대비</string>
+    <string name="settings_app_lock">앱 잠금</string>
+    <string name="settings_app_lock_title">앱 열기 전 잠금 해제 필요</string>
+    <string name="settings_app_lock_body">화면을 표시하기 전에 생체 인식(또는 기기 PIN/패턴)을 요청합니다. Pi-hole\'s 웹 관리자 비밀번호의 단일 기기 버전입니다.</string>
+    <string name="settings_boot">부팅</string>
+    <string name="settings_boot_body">기기 부팅 후 자동으로 DNS 리스너 시작</string>
+    <string name="settings_query_log_retention">쿼리 로그 보존</string>
+    <string name="settings_query_log_retention_body">기기에 쿼리 로그를 얼마나 오래 보관할지 제어합니다. 낮은 값은 저장 공간 사용을 줄입니다.</string>
+    <string name="settings_keep_days">보관 일수: %1$d (0 = 영구 보관)</string>
+    <string name="settings_max_rows">최대 행 수: %1$d (0 = 무제한)</string>
+    <string name="settings_diagnostics">진단</string>
+    <string name="settings_diagnostics_body">포그라운드 DNS 서비스 및 새로고침 엔진의 실시간 추적. 앱 재시작 시 초기화됩니다. %1$d개의 이벤트.</string>
+    <string name="settings_clear_tail">추적 지우기</string>
+    <string name="settings_diagnostics_empty">아직 이벤트가 없습니다 — DNS 서비스 및 새로고침 엔진이 실행되면 여기에 표시됩니다.</string>
+</resources>

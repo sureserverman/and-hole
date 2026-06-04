@@ -18,11 +18,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,20 +55,18 @@ fun HomeScreen(
         .collectAsStateWithLifecycle()
 
     val protectedNow = uiState.listenerState == DnsForegroundRuntimeState.Running
-    val sub = remember(uiState.adlistCount) {
-        "protection · ${uiState.adlistCount} adlists"
-    }
+    val sub = stringResource(R.string.home_subtitle_protection_adlists, uiState.adlistCount)
 
     Scaffold(
         containerColor = AhTheme.colors.bg,
         topBar = {
             AhAppBar(
-                title = "Home",
+                title = stringResource(R.string.home_title),
                 sub = sub,
                 modifier = Modifier.testTag("home_top_bar_title"),
                 right = {
                     Pill(
-                        text = if (protectedNow) "Live" else "Idle",
+                        text = if (protectedNow) stringResource(R.string.home_pill_live) else stringResource(R.string.home_pill_idle),
                         variant = if (protectedNow) PillVariant.Solid else PillVariant.Mute,
                     )
                 },
@@ -140,7 +138,7 @@ fun HomeScreen(
                 RecentBlockedCard(uiState)
 
                 Text(
-                    text = "sing-box quick snippet",
+                    text = stringResource(R.string.home_sing_box_snippet_header),
                     style = AhTheme.text.sectionLabel,
                     color = AhTheme.colors.textMute,
                     modifier = Modifier
@@ -189,16 +187,16 @@ private fun HeroBlock(protected: Boolean, uiState: HomeUiState) {
                     .background(if (protected) c.accent else c.textDim),
             )
             Text(
-                text = if (protected) "Protection active" else "Protection idle",
+                text = if (protected) stringResource(R.string.home_protection_active) else stringResource(R.string.home_protection_idle),
                 style = AhTheme.text.body,
                 color = c.textMute,
             )
         }
         Text(
             text = if (protected) {
-                "${uiState.adlistCount} adlists active"
+                stringResource(R.string.home_adlists_active, uiState.adlistCount)
             } else {
-                "Start the listener to begin filtering DNS"
+                stringResource(R.string.home_start_listener_prompt)
             },
             style = AhTheme.text.monoCaption,
             color = c.textDim,
@@ -211,7 +209,7 @@ private fun HeroBlock(protected: Boolean, uiState: HomeUiState) {
             ) {
                 PulseDot(color = c.accent, sizeDp = 6)
                 Text(
-                    text = "live · last block ${uiState.recentBlockedDomains.first()}",
+                    text = stringResource(R.string.home_live_last_block, uiState.recentBlockedDomains.first()),
                     style = AhTheme.text.monoCaption,
                     color = c.textDim,
                 )

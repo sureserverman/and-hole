@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lists_screen_title">Listes</string>
+    <string name="lists_enabled">Activée</string>
+    <string name="lists_add_source">Ajouter l\'URL d\'une liste</string>
+    <string name="lists_refresh_now">Actualiser les listes</string>
+    <string name="lists_url_hint">https://…</string>
+    <string name="lists_add">Ajouter</string>
+    <string name="lists_cancel">Annuler</string>
+    <string name="lists_save">Enregistrer</string>
+    <string name="lists_delete">Supprimer</string>
+    <string name="lists_empty">Aucune source de liste de blocage. Ajoutez une URL pour télécharger des listes de blocage.</string>
+    <string name="lists_invalid_url">Saisissez une URL http(s)</string>
+    <string name="lists_last_ok">Dernière réussite</string>
+    <string name="lists_needs_update">Mise à jour requise</string>
+    <string name="lists_needs_update_detail_never">Jamais récupérée avec succès</string>
+    <string name="lists_needs_update_detail_stale">La dernière actualisation réussie date de plus de 7 jours</string>
+    <string name="lists_needs_update_detail_error">La dernière actualisation a échoué ; voir l\'erreur ci-dessous</string>
+    <string name="lists_last_error_label">Erreur</string>
+    <string name="lists_last_result">Résultat</string>
+    <string name="lists_refreshing">Actualisation…</string>
+    <string name="lists_empty_hint">Appuyez sur + ci-dessus pour ajouter une URL de liste personnalisée, ou restaurez les valeurs par défaut intégrées (StevenBlack + catalogue organisé).</string>
+    <string name="lists_restore_defaults">Restaurer le catalogue par défaut</string>
+    <string name="lists_composition">Composition</string>
+    <string name="lists_active_count">%1$d active(s)</string>
+    <string name="lists_category_ads">publicités</string>
+    <string name="lists_category_trackers">traceurs</string>
+    <string name="lists_category_malware">logiciels malveillants</string>
+    <string name="lists_status_off">Désactivée</string>
+    <string name="lists_status_failed">Échec</string>
+    <string name="lists_status_stale">Obsolète</string>
+    <string name="lists_status_new">Nouvelle</string>
+    <string name="lists_status_healthy">Saine</string>
+    <string name="lists_error_prefix">↳ %1$s</string>
+    <string name="lists_last_result_value">%1$s : %2$s</string>
+</resources>

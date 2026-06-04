@@ -25,8 +25,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.andhole.android.core.designsystem.R
 import org.andhole.android.core.designsystem.icons.AhIcons
 import org.andhole.android.core.designsystem.theme.AhTheme
 
@@ -79,7 +81,7 @@ fun CodeBlockCard(
                     modifier = Modifier.size(12.dp),
                 )
                 Text(
-                    text = "Copy",
+                    text = stringResource(R.string.code_block_copy),
                     style = AhTheme.text.body.copy(fontSize = 11.sp),
                     color = c.textMute,
                 )

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole (debug)</string>
+    <string name="notification_channel_dns_title">خدمة DNS</string>
+    <string name="notification_channel_dns_description">محلل DNS في المقدمة على الحلقة المحلية</string>
+    <string name="notification_dns_running_title">محلل DNS يعمل</string>
+    <string name="notification_dns_running_text">يستمع على الحلقة المحلية</string>
+    <string name="unlock_required">يلزم فتح القفل.</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_rules">القواعد</string>
+    <string name="nav_logs">السجلات</string>
+    <string name="nav_lists">القوائم</string>
+    <string name="nav_settings">الإعدادات</string>
+</resources>

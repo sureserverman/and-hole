@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">搜索域名</string>
+    <string name="logs_filter_all">全部</string>
+    <string name="logs_filter_blocked">已拦截</string>
+    <string name="logs_filter_allowed">已放行</string>
+    <string name="logs_filter_pass">通过</string>
+    <string name="logs_title">日志</string>
+    <string name="logs_subtitle_streaming">流式传输 · 已查看 %1$d 条</string>
+    <string name="logs_export">导出</string>
+    <string name="logs_clear">清除</string>
+    <string name="logs_tailing">跟踪实时流</string>
+    <string name="logs_export_dialog_title">导出日志</string>
+    <string name="logs_export_dialog_body">选择分享格式。</string>
+    <string name="logs_clear_dialog_title">清除日志？</string>
+    <string name="logs_clear_dialog_body">此操作将删除本设备上所有已保存的查询日志条目。</string>
+    <string name="logs_clear_confirm">清除</string>
+    <string name="logs_cancel">取消</string>
+    <string name="logs_header_time">时间</string>
+    <string name="logs_header_domain">域名 / 来源</string>
+    <string name="logs_header_type">类型</string>
+    <string name="logs_header_result">结果</string>
+    <string name="logs_top_blocked_24h">24h 拦截最多</string>
+    <string name="logs_decisions">决策</string>
+    <string name="logs_no_decisions_yet">暂无决策</string>
+    <string name="logs_top_allowed">放行最多：%1$s</string>
+    <string name="logs_none">无</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>

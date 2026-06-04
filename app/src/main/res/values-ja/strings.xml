@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">And-hole (debug)</string>
+    <string name="notification_channel_dns_title">DNSサービス</string>
+    <string name="notification_channel_dns_description">ループバック上のフォアグラウンドリゾルバー</string>
+    <string name="notification_dns_running_title">DNSリゾルバー稼働中</string>
+    <string name="notification_dns_running_text">ループバックで待機中</string>
+    <string name="unlock_required">ロック解除が必要です。</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_rules">ルール</string>
+    <string name="nav_logs">ログ</string>
+    <string name="nav_lists">リスト</string>
+    <string name="nav_settings">設定</string>
+</resources>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_title">备份与恢复</string>
+    <string name="settings_backup_body">导出/导入（手动）包含广告列表 URL、自定义规则和本地 DNS 记录。自动平台备份不包含 Room 数据库（查询日志、已编译快照和缓存），以避免恢复过时的运行时数据。导入前会清除当前数据库数据；导入后请执行"列表 → 刷新"。</string>
+    <string name="settings_export">导出 JSON</string>
+    <string name="settings_import">导入 JSON</string>
+    <string name="settings_oem_battery_title">电池 / OEM</string>
+    <string name="settings_oem_battery_body">如果监听器在几分钟后停止或从启动自动启动中无法启动，请打开系统"设置 → 应用 → And-hole Android → 电池"，选择"无限制"（措辞因厂商而异：MIUI 为"无限制"，Samsung 为"Unrestricted"）。激进的省电策略可能会终止前台服务。更多说明请参见代码仓库中的 docs/OEM-FGS-RELIABILITY.md 及 MANUAL-VERIFICATION § OEM battery。</string>
+    <string name="settings_dns_bind_all_title">VPN 客户端（高级）</string>
+    <string name="settings_dns_bind_all_body">在所有接口（0.0.0.0）上监听，而非仅在回环接口（127.0.0.1）上监听。当另一个应用（例如 sing-box）无法访问此端口上的 127.0.0.1，但 And-hole 日志中显示有查询时使用——Android VPN/tun 路由可能将 DNS 发送到本地 tun 地址，而日志仍显示 127.0.0.1。警告：这会在所有本地接口上暴露 DNS（连接时包括 Wi-Fi/LAN）；请仅在受信任网络上短暂启用。</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_subtitle">首选项 · 上游 · 隐私</string>
+    <string name="settings_dns_listener">DNS 监听器</string>
+    <string name="settings_dns_listener_body">启动前台服务以监听 127.0.0.1（端口见主页）。不再需要回环 DNS 时请使用"停止"。</string>
+    <string name="settings_start_listener">启动 DNS 监听器</string>
+    <string name="settings_stop_listener">停止 DNS 监听器</string>
+    <string name="settings_dns_controls_unavailable">此构建环境中 DNS 控制不可用。</string>
+    <string name="settings_upstream_resolvers">上游解析器（DoT）</string>
+    <string name="settings_no_resolvers">未配置任何解析器。</string>
+    <string name="settings_resolver_summary">%1$d. %2$s — %3$s · %4$s:%5$d</string>
+    <string name="settings_edit">编辑</string>
+    <string name="settings_move_up">上移</string>
+    <string name="settings_move_down">下移</string>
+    <string name="settings_delete">删除</string>
+    <string name="settings_enabled">已启用</string>
+    <string name="settings_add_resolver">添加解析器</string>
+    <string name="settings_edit_resolver">编辑解析器</string>
+    <string name="settings_save_resolver">保存解析器</string>
+    <string name="settings_transport_kind">传输类型</string>
+    <string name="settings_kind_active">● %1$s</string>
+    <string name="settings_udp_warning">⚠ 明文 UDP DNS 未加密。请仅在受信任的网络上使用。</string>
+    <string name="settings_label">标签</string>
+    <string name="settings_host">主机</string>
+    <string name="settings_port">端口</string>
+    <string name="settings_tls_server_name">TLS 服务器名称（可选）</string>
+    <string name="settings_doh_path">DoH 路径</string>
+    <string name="settings_reset">重置</string>
+    <string name="settings_dns_engine">DNS 引擎</string>
+    <string name="settings_dns_engine_body">与 Pi-hole 对齐的引擎设置——拦截响应形式、内存缓存和 DNSSEC 可选项。更改将在下次监听器重建时生效（约 2 秒内）。</string>
+    <string name="settings_blocking_response_mode">拦截响应模式</string>
+    <string name="settings_blocking_mode_null_body">NOERROR · 0.0.0.0 / ::（默认）</string>
+    <string name="settings_blocking_mode_nxdomain_body">NXDOMAIN · 无应答</string>
+    <string name="settings_blocking_mode_nodata_body">NOERROR · 无应答</string>
+    <string name="settings_blocking_mode_ip_body">NOERROR · 已配置的 A / AAAA 字面值</string>
+    <string name="settings_blocking_ipv4_label">IPv4 字面值（例如：10.0.0.1）</string>
+    <string name="settings_blocking_ipv6_label">IPv6 字面值（例如：fd00::1）</string>
+    <string name="settings_dns_cache">DNS 缓存</string>
+    <string name="settings_cache_max_entries">最大条目数：%1$d（0 = 禁用）</string>
+    <string name="settings_cache_ttl_ceiling">TTL 上限：%1$d 秒（0 = 直通）</string>
+    <string name="settings_dnssec">DNSSEC</string>
+    <string name="settings_dnssec_body">向上游解析器请求经 DNSSEC 验证的答案。尽力而为：设备端引擎转发 AD/DO 标志位，但不重新验证。信任级别取决于上游。</string>
+    <string name="settings_rate_limit">速率限制</string>
+    <string name="settings_rate_limit_body">Pi-hole 风格的全局查询上限；超出上限时控制器回复 REFUSED。0 表示禁用。Pi-hole 默认值为每 60 秒 1000 次查询。</string>
+    <string name="settings_rate_max">最大：%1$d 次查询（0 = 禁用）</string>
+    <string name="settings_rate_window">窗口：%1$d 秒</string>
+    <string name="settings_privacy">隐私</string>
+    <string name="settings_privacy_body">控制查询日志的记录内容。与 Pi-hole 对齐的级别：OFF 记录所有内容；HIDE_DOMAINS 记录每次查询但将查询名称掩码为 ***；ANONYMOUS 不记录任何内容。仪表盘 top-N 也遵循该级别。</string>
+    <string name="settings_privacy_off_body">记录所有内容（默认）</string>
+    <string name="settings_privacy_hide_domains_body">掩码查询名称；仍记录计数和时序</string>
+    <string name="settings_privacy_anonymous_body">不记录任何查询</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_auto">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_theme_high_contrast">高对比度</string>
+    <string name="settings_app_lock">应用锁</string>
+    <string name="settings_app_lock_title">打开应用前需要解锁</string>
+    <string name="settings_app_lock_body">在显示任何界面之前提示生物识别（或设备 PIN/图案）。相当于 Pi-hole 网页管理密码的单设备模拟。</string>
+    <string name="settings_boot">开机自启</string>
+    <string name="settings_boot_body">设备启动后自动启动 DNS 监听器</string>
+    <string name="settings_query_log_retention">查询日志保留</string>
+    <string name="settings_query_log_retention_body">控制查询日志在设备上的保留时长。较低的值可减少存储占用。</string>
+    <string name="settings_keep_days">保留天数：%1$d（0 = 永久）</string>
+    <string name="settings_max_rows">最大行数：%1$d（0 = 不限）</string>
+    <string name="settings_diagnostics">诊断</string>
+    <string name="settings_diagnostics_body">前台 DNS 服务和刷新引擎的实时日志尾部。应用重启后清除。共 %1$d 个事件。</string>
+    <string name="settings_clear_tail">清除尾部日志</string>
+    <string name="settings_diagnostics_empty">暂无事件——DNS 服务和刷新引擎运行时将在此处输出。</string>
+</resources>

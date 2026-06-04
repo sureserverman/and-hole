@@ -7,11 +7,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.annotation.StringRes
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -21,6 +23,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.andhole.android.App
+import org.andhole.android.R
 import org.andhole.android.core.designsystem.components.AhNavBar
 import org.andhole.android.core.designsystem.components.AhNavItem
 import org.andhole.android.core.designsystem.icons.AhIcons
@@ -44,14 +47,14 @@ import org.andhole.android.service.DnsForegroundService
 
 private sealed class TopLevelDestination(
     val route: String,
-    val label: String,
+    @StringRes val label: Int,
     val icon: ImageVector,
 ) {
-    data object Home : TopLevelDestination("home", "Home", AhIcons.Home)
-    data object Rules : TopLevelDestination("rules", "Rules", AhIcons.Rules)
-    data object Logs : TopLevelDestination("logs", "Logs", AhIcons.Search)
-    data object Lists : TopLevelDestination("lists", "Lists", AhIcons.ListIcon)
-    data object Settings : TopLevelDestination("settings", "Settings", AhIcons.Settings)
+    data object Home : TopLevelDestination("home", R.string.nav_home, AhIcons.Home)
+    data object Rules : TopLevelDestination("rules", R.string.nav_rules, AhIcons.Rules)
+    data object Logs : TopLevelDestination("logs", R.string.nav_logs, AhIcons.Search)
+    data object Lists : TopLevelDestination("lists", R.string.nav_lists, AhIcons.ListIcon)
+    data object Settings : TopLevelDestination("settings", R.string.nav_settings, AhIcons.Settings)
 }
 
 @Composable
@@ -95,7 +98,7 @@ fun AppNavHost() {
         TopLevelDestination.Rules,
         TopLevelDestination.Settings,
     )
-    val navItems = destinations.map { AhNavItem(it.route, it.label, it.icon) }
+    val navItems = destinations.map { AhNavItem(it.route, stringResource(it.label), it.icon) }
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     val selectedKey = destinations.firstOrNull { dest ->

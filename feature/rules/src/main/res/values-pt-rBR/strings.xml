@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rules_screen_title">Regras</string>
+    <string name="rules_add">Adicionar</string>
+    <string name="rules_empty">Nenhuma regra personalizada ainda. Toque em Adicionar ou permita/bloqueie domínios na aba Registros.</string>
+    <string name="rules_add_rule_title">Adicionar regra</string>
+    <string name="rules_domain_hint">Domínio ou padrão regex</string>
+    <string name="rules_exact">Exato</string>
+    <string name="rules_regex">Regex</string>
+    <string name="rules_section_custom">Regras personalizadas</string>
+    <string name="rules_no_custom_rules">Nenhuma regra de correspondência personalizada. DNS local abaixo ainda se aplica.</string>
+    <string name="rules_section_local">DNS local (A / AAAA)</string>
+    <string name="rules_local_help">Respostas estáticas antes das listas de bloqueio e upstream. Use um hostname ou FQDN.</string>
+    <string name="rules_local_empty">Nenhum registro estático.</string>
+    <string name="rules_add_local_record">Adicionar registro local</string>
+    <string name="rules_add_local_title">Adicionar registro local</string>
+    <string name="rules_local_name_hint">Nome (ex.: router.lan)</string>
+    <string name="rules_local_value_hint">Endereço IPv4 ou IPv6</string>
+    <string name="rules_local_ttl_hint">TTL (segundos)</string>
+    <string name="rules_allow">Permitir</string>
+    <string name="rules_block">Bloquear</string>
+    <string name="rules_save">Salvar</string>
+    <string name="rules_cancel">Cancelar</string>
+    <string name="rules_delete">Excluir</string>
+    <string name="rules_enabled">Habilitado</string>
+    <string name="rules_disabled">Desabilitado</string>
+    <string name="rules_wildcard_helper">Assistente de curinga</string>
+    <string name="rules_wildcard_on_hint">Envolve sua entrada para corresponder ao apex e a qualquer subdomínio</string>
+    <string name="rules_wildcard_off_hint">Regex puro — deve corresponder a um FQDN normalizado terminando em \'.\'</string>
+    <string name="rules_wildcard_preview">Salvo como: %1$s</string>
+    <string name="rules_bulk_add">Adição em massa</string>
+    <string name="rules_tab_local">DNS local</string>
+    <string name="rules_add_local_chip">+ DNS local</string>
+    <string name="rules_add_allow_chip">+ Permitir</string>
+    <string name="rules_add_deny_chip">+ Negar</string>
+    <string name="rules_deny">Negar</string>
+    <string name="rules_rule_subtitle">%1$s · %2$s</string>
+    <string name="rules_rule_subtitle_comment"> · %1$s</string>
+    <string name="rules_local_value_ttl">%1$s · ttl=%2$d</string>
+</resources>

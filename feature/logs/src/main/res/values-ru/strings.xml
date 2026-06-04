@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="logs_search_hint">Поиск домена</string>
+    <string name="logs_filter_all">Все</string>
+    <string name="logs_filter_blocked">Заблокированные</string>
+    <string name="logs_filter_allowed">Разрешённые</string>
+    <string name="logs_filter_pass">Пропущенные</string>
+    <string name="logs_title">Журналы</string>
+    <string name="logs_subtitle_streaming">потоковый режим · %1$d записей</string>
+    <string name="logs_export">Экспорт</string>
+    <string name="logs_clear">Очистить</string>
+    <string name="logs_tailing">Чтение живого потока</string>
+    <string name="logs_export_dialog_title">Экспорт журналов</string>
+    <string name="logs_export_dialog_body">Выберите формат для передачи.</string>
+    <string name="logs_clear_dialog_title">Очистить журналы?</string>
+    <string name="logs_clear_dialog_body">Все сохранённые записи журнала запросов на этом устройстве будут удалены.</string>
+    <string name="logs_clear_confirm">Очистить</string>
+    <string name="logs_cancel">Отмена</string>
+    <string name="logs_header_time">Время</string>
+    <string name="logs_header_domain">Домен / источник</string>
+    <string name="logs_header_type">Тип</string>
+    <string name="logs_header_result">Рез.</string>
+    <string name="logs_top_blocked_24h">Топ заблокированных (24ч)</string>
+    <string name="logs_decisions">решения</string>
+    <string name="logs_no_decisions_yet">решений пока нет</string>
+    <string name="logs_top_allowed">Топ разрешённых: %1$s</string>
+    <string name="logs_none">нет</string>
+    <string name="logs_cache_upstream">cache=%1$d · upstream=%2$d</string>
+</resources>
