@@ -4,6 +4,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
+import org.andhole.android.core.upstream.tls.TlsNamedGroups
 
 /**
  * RFC 8484 DNS-over-HTTPS client. POSTs the raw wire-format DNS query as the body with
@@ -13,6 +14,9 @@ import javax.net.ssl.HttpsURLConnection
  * Stateless: one connection per query. Connection pooling is handled by the JDK via the global
  * `sun.net.www.protocol.http.KeepAliveCache`. For high-RPS use we'd swap to OkHttp; today the
  * single-device app is well under that bar.
+ *
+ * On API 37+, TLS named groups are set via a wrapping [javax.net.ssl.SSLSocketFactory] so the
+ * ClientHello prefers `X25519MLKEM768` (see [TlsNamedGroups]).
  */
 class DohClient(
     private val host: String,
@@ -37,6 +41,7 @@ class DohClient(
             setRequestProperty("Content-Type", "application/dns-message")
             setRequestProperty("Accept", "application/dns-message")
             setFixedLengthStreamingMode(query.size)
+            TlsNamedGroups.installOn(this)
         }
         try {
             conn.outputStream.use { it.write(query) }
