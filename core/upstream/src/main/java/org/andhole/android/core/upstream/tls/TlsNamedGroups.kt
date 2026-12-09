@@ -22,6 +22,10 @@ object TlsNamedGroups {
     /** Preferred named groups, most preferred first. */
     val PREFERRED: Array<String> = arrayOf("X25519MLKEM768", "X25519", "P-256")
 
+    private val cacheLock = Any()
+    private var cachedWrapper: NamedGroupsSslSocketFactory? = null
+    private var cachedDelegate: SSLSocketFactory? = null
+
     fun isSupported(sdkInt: Int = Build.VERSION.SDK_INT): Boolean = sdkInt >= MIN_SDK
 
     /**
@@ -40,6 +44,11 @@ object TlsNamedGroups {
     /**
      * Installs a socket-factory wrapper that applies [PREFERRED] on each new SSL socket when
      * running on API 37+. No-op on older API levels.
+     *
+     * The wrapper is cached per underlying factory identity so successive DoH
+     * `HttpsURLConnection`s share one factory instance. Android's HTTP stack keys the
+     * keep-alive pool partly on SSLSocketFactory identity; a fresh wrapper per request
+     * would force a new TCP/TLS handshake every query.
      */
     fun installOn(connection: HttpsURLConnection, sdkInt: Int = Build.VERSION.SDK_INT) {
         if (!isSupported(sdkInt)) return
@@ -48,6 +57,23 @@ object TlsNamedGroups {
         connection.sslSocketFactory = wrapSocketFactory(current)
     }
 
-    fun wrapSocketFactory(delegate: SSLSocketFactory): SSLSocketFactory =
-        NamedGroupsSslSocketFactory(delegate)
+    fun wrapSocketFactory(delegate: SSLSocketFactory): SSLSocketFactory {
+        if (delegate is NamedGroupsSslSocketFactory) return delegate
+        synchronized(cacheLock) {
+            val cached = cachedWrapper
+            if (cached != null && cachedDelegate === delegate) return cached
+            return NamedGroupsSslSocketFactory(delegate).also {
+                cachedWrapper = it
+                cachedDelegate = delegate
+            }
+        }
+    }
+
+    /** Test-only: drop the cached wrapper so cases can assert fresh wrapping behaviour. */
+    internal fun clearWrapperCacheForTests() {
+        synchronized(cacheLock) {
+            cachedWrapper = null
+            cachedDelegate = null
+        }
+    }
 }

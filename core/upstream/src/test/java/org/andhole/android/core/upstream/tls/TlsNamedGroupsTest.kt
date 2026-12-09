@@ -45,6 +45,7 @@ class TlsNamedGroupsTest {
 
     @Test
     fun wrapSocketFactory_appliesNamedGroupsOnCreatedSockets() {
+        TlsNamedGroups.clearWrapperCacheForTests()
         val fakeSocket = RecordingSslSocket()
         val factory = TlsNamedGroups.wrapSocketFactory(FixedSocketFactory(fakeSocket))
 
@@ -54,6 +55,23 @@ class TlsNamedGroupsTest {
         assertThat(created.sslParameters.namedGroups!!.toList())
             .containsExactly("X25519MLKEM768", "X25519", "P-256")
             .inOrder()
+    }
+
+    @Test
+    fun wrapSocketFactory_reusesWrapperForSameDelegate() {
+        TlsNamedGroups.clearWrapperCacheForTests()
+        val delegate = FixedSocketFactory(RecordingSslSocket())
+        val first = TlsNamedGroups.wrapSocketFactory(delegate)
+        val second = TlsNamedGroups.wrapSocketFactory(delegate)
+        assertThat(first).isSameInstanceAs(second)
+    }
+
+    @Test
+    fun wrapSocketFactory_newWrapperWhenDelegateChanges() {
+        TlsNamedGroups.clearWrapperCacheForTests()
+        val first = TlsNamedGroups.wrapSocketFactory(FixedSocketFactory(RecordingSslSocket()))
+        val second = TlsNamedGroups.wrapSocketFactory(FixedSocketFactory(RecordingSslSocket()))
+        assertThat(first).isNotSameInstanceAs(second)
     }
 
     @Test
