@@ -4,6 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import java.nio.ByteBuffer
 import java.security.Principal
 import java.security.cert.Certificate
+import javax.net.ssl.SNIHostName
 import javax.net.ssl.SSLSession
 import javax.net.ssl.SSLEngine
 import javax.net.ssl.SSLEngineResult
@@ -37,6 +38,28 @@ class SsLEngineTlsChannelTest {
             listOf<Byte>(0x00, 0x02, 0xAA.toByte(), 0xBB.toByte()),
         ).inOrder()
         assertThat(reply.toList()).isEqualTo(listOf<Byte>(0x00, 0x02, 0xCC.toByte(), 0xDD.toByte()))
+    }
+
+    @Test
+    fun channel_configuresSniOnEngine() {
+        val engine = FakeTlsEngine()
+        SsLEngineTlsChannel(
+            host = "resolver.example",
+            port = 853,
+            transport =
+                FakeBidirectionalStream(
+                    reads = ArrayDeque(listOf(0x22.toByte())),
+                ),
+            engineFactory = { _: String, _: Int -> engine },
+        )
+        val serverNames = engine.sslParameters.serverNames
+        assertThat(serverNames).isNotNull()
+        assertThat((serverNames!!.single() as SNIHostName).asciiName).isEqualTo("resolver.example")
+        // Unit-test JVM typically reports SDK_INT below 37, so named groups stay unset here.
+        // API 37+ application of groups is covered by TlsNamedGroupsTest.
+        if (!TlsNamedGroups.isSupported()) {
+            assertThat(engine.sslParameters.namedGroups).isNull()
+        }
     }
 
     private class FakeBidirectionalStream(

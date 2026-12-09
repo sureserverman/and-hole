@@ -175,6 +175,8 @@ class SsLEngineTlsChannel(
         sslParameters =
             SSLParameters().also { params ->
                 params.serverNames = listOf(SNIHostName(host))
+                // API 37+: offer hybrid PQ group first; no-op on older platforms.
+                TlsNamedGroups.applyPreferredNamedGroups(params)
             }
     }
 
