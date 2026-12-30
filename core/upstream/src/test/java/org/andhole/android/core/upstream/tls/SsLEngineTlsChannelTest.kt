@@ -41,7 +41,7 @@ class SsLEngineTlsChannelTest {
     }
 
     @Test
-    fun channel_configuresSniOnEngine() {
+    fun channel_configuresSniAndHostnameVerificationOnEngine() {
         val engine = FakeTlsEngine()
         SsLEngineTlsChannel(
             host = "resolver.example",
@@ -52,14 +52,11 @@ class SsLEngineTlsChannelTest {
                 ),
             engineFactory = { _: String, _: Int -> engine },
         )
-        val serverNames = engine.sslParameters.serverNames
+        val params = engine.sslParameters
+        val serverNames = params.serverNames
         assertThat(serverNames).isNotNull()
         assertThat((serverNames!!.single() as SNIHostName).asciiName).isEqualTo("resolver.example")
-        // Unit-test JVM typically reports SDK_INT below 37, so named groups stay unset here.
-        // API 37+ application of groups is covered by TlsNamedGroupsTest.
-        if (!TlsNamedGroups.isSupported()) {
-            assertThat(engine.sslParameters.namedGroups).isNull()
-        }
+        assertThat(params.endpointIdentificationAlgorithm).isEqualTo("HTTPS")
     }
 
     private class FakeBidirectionalStream(
